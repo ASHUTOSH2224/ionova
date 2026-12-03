@@ -59,11 +59,16 @@ This project is built with:
 - React
 - shadcn-ui
 - Tailwind CSS
-- Ghost CMS (for blog content)
 
-### Ghost CMS Integration
+### Blog
 
-This project includes Ghost CMS integration for blog posts. See [GHOST_SETUP.md](./GHOST_SETUP.md) for detailed setup instructions.
+Blog posts live in this repo, not in a CMS:
+
+- `src/data/blog/posts.json` — one metadata entry per post (title, slug, excerpt, dates, tags, cover image)
+- `src/data/blog/posts/<slug>.html` — the post body
+- `public/assets/blog/` — post images, served from `/assets/blog/`
+
+To publish a post, add its body file, its entry in `posts.json` and its images, then deploy. The build fails if a post has metadata without a body file, or a body file without metadata.
 
 ## How can I deploy this project?
 

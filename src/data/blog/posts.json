@@ -1,0 +1,503 @@
+[
+  {
+    "slug": "iso-20022-structured-address-deadline",
+    "title": "ISO 20022 structured addresses: postponed, not paused",
+    "excerpt": "Swift moved the date and, at Sibos, told banks not to wait. The time it bought is the chance to do it right, do it once and do it fully — and compliance gains most.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-09-23T18:29:30.000+00:00",
+    "updatedAt": "2026-10-08T11:12:57.000+00:00",
+    "readingTime": 16,
+    "tags": [
+      "ISO 20022",
+      "November 2026",
+      "Address Intelligence",
+      "Structured Addresses",
+      "CBPR+",
+      "Payments Compliance"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/08-00/banner-selected.webp",
+      "width": 1536,
+      "height": 864,
+      "srcset": "/assets/blog/08-00/banner-selected-w600.webp 600w, /assets/blog/08-00/banner-selected-w1000.webp 1000w, /assets/blog/08-00/banner-selected.webp 1536w",
+      "og": "/assets/blog/08-00/banner-selected-og.jpg",
+      "assetId": "08-00"
+    },
+    "headInjection": ""
+  },
+  {
+    "slug": "iso-20022-deadline-2026-action-plan",
+    "title": "The ISO 20022 deadline that's still ahead — and the 2–4-week path that meets it, use case by use case",
+    "excerpt": "Unstructured addresses must be gone by 14 November 2026; the structured-address rule takes effect 15 November 2026 — here is the use-case-by-use-case 2–4-week path.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-07-29T06:40:58.000+00:00",
+    "updatedAt": "2026-07-30T09:48:13.000+00:00",
+    "readingTime": 21,
+    "tags": [
+      "ISO 20022",
+      "November 2026",
+      "Address Intelligence",
+      "Structured Addresses",
+      "CBPR+",
+      "Payments Compliance"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/05-00/banner-option-1-2.webp",
+      "width": 1536,
+      "height": 864,
+      "srcset": "/assets/blog/05-00/banner-option-1-2-w600.webp 600w, /assets/blog/05-00/banner-option-1-2-w1000.webp 1000w, /assets/blog/05-00/banner-option-1-2.webp 1536w",
+      "og": "/assets/blog/05-00/banner-option-1-2-og.jpg",
+      "assetId": "05-00"
+    },
+    "headInjection": ""
+  },
+  {
+    "slug": "how-to-evaluate-iso-20022-address-solution",
+    "title": "How to Evaluate an ISO 20022 Address Solution: The 25-Criterion Framework",
+    "excerpt": "Every address-solution vendor scores itself 5/5. Here is the open 25-criterion framework — with a 70-question evidence protocol and risk-adjustment model — to evaluate any ISO 20022 address solution before the 15 November 2026 deadline.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-07-07T17:39:40.000+00:00",
+    "updatedAt": "2026-07-22T17:55:27.000+00:00",
+    "readingTime": 19,
+    "tags": [
+      "ISO 20022",
+      "Sanctions Screening",
+      "AML",
+      "KYC",
+      "Travel Rule",
+      "FATF",
+      "CBPR+"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/03-00/banner-option-1-1.webp",
+      "width": 1536,
+      "height": 864,
+      "srcset": "/assets/blog/03-00/banner-option-1-1-w600.webp 600w, /assets/blog/03-00/banner-option-1-1-w1000.webp 1000w, /assets/blog/03-00/banner-option-1-1.webp 1536w",
+      "og": "/assets/blog/03-00/banner-option-1-1-og.jpg",
+      "assetId": "03-00"
+    },
+    "headInjection": ""
+  },
+  {
+    "slug": "iso-20022-address-solution-four-paths",
+    "title": "The Anatomy of an ISO 20022 Address Solution: Four Paths, Four Building Blocks, One Deadline",
+    "excerpt": "97% of payment traffic runs on MX, but ~60% of addresses are still unstructured. Four paths to ISO 20022 compliance before the 15 Nov 2026 deadline.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-06-23T20:05:30.000+00:00",
+    "updatedAt": "2026-06-24T23:12:53.000+00:00",
+    "readingTime": 11,
+    "tags": [
+      "ISO 20022",
+      "Sanctions Screening",
+      "AML",
+      "KYC",
+      "Travel Rule",
+      "FATF",
+      "CBPR+"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/04-00/banner-1.webp",
+      "width": 1536,
+      "height": 864,
+      "srcset": "/assets/blog/04-00/banner-1-w600.webp 600w, /assets/blog/04-00/banner-1-w1000.webp 1000w, /assets/blog/04-00/banner-1.webp 1536w",
+      "og": "/assets/blog/04-00/banner-1-og.jpg",
+      "assetId": "04-00"
+    },
+    "headInjection": ""
+  },
+  {
+    "slug": "six-months-out-iso-20022-data-quality",
+    "title": "Six Months Out: ISO 20022 Address Data Just Stopped Being a Bank Problem",
+    "excerpt": "Between February and May 2026, the PMPG quietly reframed the November 2026 cutover. Compliance is the easy part. The hard part is bank-corporate data quality — and it's now a shared problem.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-06-02T10:00:00.000+00:00",
+    "updatedAt": "2026-06-20T13:27:33.000+00:00",
+    "readingTime": 14,
+    "tags": [
+      "ISO 20022",
+      "Sanctions Screening",
+      "AML",
+      "KYC",
+      "Travel Rule",
+      "FATF",
+      "CBPR+"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/15-00/banner-4.webp",
+      "width": 1536,
+      "height": 864,
+      "srcset": "/assets/blog/15-00/banner-4-w600.webp 600w, /assets/blog/15-00/banner-4-w1000.webp 1000w, /assets/blog/15-00/banner-4.webp 1536w",
+      "og": "/assets/blog/15-00/banner-4-og.jpg",
+      "assetId": "15-00"
+    },
+    "headInjection": "<meta property=\"article:publisher\" content=\"https://ionova.ai\">"
+  },
+  {
+    "slug": "iso-20022-pstladr-decoded",
+    "title": "ISO 20022 Structured Address (PstlAdr): 14 Elements & 6 Rules",
+    "excerpt": "The ISO 20022 structured address decoded: the 14 PstlAdr elements CBPR+ regulates, 3 compliant address modes, and the 6 validation rules every pipeline must enforce before the Nov 2026 cutover.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-05-26T10:00:00.000+00:00",
+    "updatedAt": "2026-06-20T13:27:34.000+00:00",
+    "readingTime": 15,
+    "tags": [
+      "ISO 20022",
+      "Sanctions Screening",
+      "AML",
+      "KYC",
+      "Travel Rule",
+      "FATF",
+      "CBPR+"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/07-00/banner-3.webp",
+      "width": 1200,
+      "height": 675,
+      "srcset": "/assets/blog/07-00/banner-3-w600.webp 600w, /assets/blog/07-00/banner-3-w1000.webp 1000w, /assets/blog/07-00/banner-3.webp 1200w",
+      "og": "/assets/blog/07-00/banner-3-og.jpg",
+      "assetId": "07-00"
+    },
+    "headInjection": "<meta property=\"article:publisher\" content=\"https://ionova.ai\">"
+  },
+  {
+    "slug": "iso-20022-postal-address-fields-pstladr-twnnm-ctry-adrline",
+    "title": "ISO 20022 Postal Address Fields (PstlAdr): TwnNm, Ctry, and AdrLine Reference",
+    "excerpt": "Sanctions, AML, KYC, Travel Rule — how ISO 20022 structured addresses cut false positives 25–30%, expose shell company networks, and transform audit evidence.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-05-19T10:00:00.000+00:00",
+    "updatedAt": "2026-06-20T13:27:35.000+00:00",
+    "readingTime": 62,
+    "tags": [
+      "ISO 20022",
+      "Sanctions Screening",
+      "AML",
+      "KYC",
+      "Travel Rule",
+      "FATF",
+      "CBPR+"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/06-00/ChatGPT-Image-May-26--2026--10_00_37-PM.webp",
+      "width": 1672,
+      "height": 941,
+      "srcset": "/assets/blog/06-00/ChatGPT-Image-May-26--2026--10_00_37-PM-w600.webp 600w, /assets/blog/06-00/ChatGPT-Image-May-26--2026--10_00_37-PM-w1000.webp 1000w, /assets/blog/06-00/ChatGPT-Image-May-26--2026--10_00_37-PM-w1600.webp 1600w, /assets/blog/06-00/ChatGPT-Image-May-26--2026--10_00_37-PM.webp 1672w",
+      "og": "/assets/blog/06-00/ChatGPT-Image-May-26--2026--10_00_37-PM-og.jpg",
+      "assetId": "06-00"
+    },
+    "headInjection": "<meta property=\"article:publisher\" content=\"https://ionova.ai\">\n\n<!-- Article Schema -->\n\n\n<!-- FAQPage Schema -->"
+  },
+  {
+    "slug": "sanctions-false-positives",
+    "title": "Why 99% of Sanctions Screening Alerts Are False Positives",
+    "excerpt": "99% of sanctions screening alerts are false positives. Poor address data quality is the root cause most guides miss — and structured ISO 20022 addresses cut them 25–30%.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-05-12T10:00:00.000+00:00",
+    "updatedAt": "2026-06-20T13:27:36.000+00:00",
+    "readingTime": 11,
+    "tags": [
+      "ISO 20022",
+      "Sanctions Screening",
+      "AML",
+      "KYC",
+      "Travel Rule",
+      "FATF",
+      "CBPR+"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/14-00/banner-11.webp",
+      "width": 1536,
+      "height": 864,
+      "srcset": "/assets/blog/14-00/banner-11-w600.webp 600w, /assets/blog/14-00/banner-11-w1000.webp 1000w, /assets/blog/14-00/banner-11.webp 1536w",
+      "og": "/assets/blog/14-00/banner-11-og.jpg",
+      "assetId": "14-00"
+    },
+    "headInjection": "<meta property=\"article:publisher\" content=\"https://ionova.ai\">"
+  },
+  {
+    "slug": "from-40-to-98-stp-what-the-numbers-mean",
+    "title": "Cross-Border STP Rate: From 40% to 98% (What It Means)",
+    "excerpt": "The industry-average straight-through processing rate for cross-border payments is 40%. What climbing to 98%+ STP means in dollars, headcount, and compliance.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-05-05T10:00:00.000+00:00",
+    "updatedAt": "2026-06-20T13:27:36.000+00:00",
+    "readingTime": 9,
+    "tags": [
+      "ISO 20022",
+      "Sanctions Screening",
+      "AML",
+      "KYC",
+      "Travel Rule",
+      "FATF",
+      "CBPR+"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/02-00/stp-rate-40-to-98-cross-border.webp",
+      "width": 1536,
+      "height": 864,
+      "srcset": "/assets/blog/02-00/stp-rate-40-to-98-cross-border-w600.webp 600w, /assets/blog/02-00/stp-rate-40-to-98-cross-border-w1000.webp 1000w, /assets/blog/02-00/stp-rate-40-to-98-cross-border.webp 1536w",
+      "og": "/assets/blog/02-00/stp-rate-40-to-98-cross-border-og.jpg",
+      "assetId": "02-00"
+    },
+    "headInjection": "<meta property=\"article:publisher\" content=\"https://ionova.ai\">"
+  },
+  {
+    "slug": "compliance-dividend-iso-20022-structured-addresses",
+    "title": "The Compliance Dividend: How ISO 20022 Structured Addresses Transform Financial Crime Compliance",
+    "excerpt": "Sanctions, AML, KYC, Travel Rule — how ISO 20022 structured addresses cut false positives 25–30%, expose shell company networks, and transform audit evidence.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-04-28T10:00:00.000+00:00",
+    "updatedAt": "2026-06-20T13:27:37.000+00:00",
+    "readingTime": 17,
+    "tags": [
+      "ISO 20022",
+      "Sanctions Screening",
+      "AML",
+      "KYC",
+      "Travel Rule",
+      "FATF",
+      "CBPR+"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/01-00/Reference-Inspired_Background_In_a_digital_security_style_flowing_orange_lines_k-F6nO6-1.webp",
+      "width": 1536,
+      "height": 864,
+      "srcset": "/assets/blog/01-00/Reference-Inspired_Background_In_a_digital_security_style_flowing_orange_lines_k-F6nO6-1-w600.webp 600w, /assets/blog/01-00/Reference-Inspired_Background_In_a_digital_security_style_flowing_orange_lines_k-F6nO6-1-w1000.webp 1000w, /assets/blog/01-00/Reference-Inspired_Background_In_a_digital_security_style_flowing_orange_lines_k-F6nO6-1.webp 1536w",
+      "og": "/assets/blog/01-00/Reference-Inspired_Background_In_a_digital_security_style_flowing_orange_lines_k-F6nO6-1-og.jpg",
+      "assetId": "01-00"
+    },
+    "headInjection": "<meta property=\"article:publisher\" content=\"https://ionova.ai\">"
+  },
+  {
+    "slug": "payment-exception-costs-address-data",
+    "title": "The $8–12 Billion Address Problem in Global Payments",
+    "excerpt": "What address-related payment exceptions actually cost — and the path from 40% to 98%+ STP",
+    "author": "Parth Desai",
+    "publishedAt": "2026-04-21T10:00:00.000+00:00",
+    "updatedAt": "2026-06-20T13:27:38.000+00:00",
+    "readingTime": 13,
+    "tags": [
+      "ISO 20022",
+      "STP",
+      "Payment Operations",
+      "CBPR+",
+      "Address Data Quality",
+      "Sanctions Screening",
+      "AML",
+      "KYC",
+      "Travel Rule",
+      "FATF"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/13-00/banner-9.webp",
+      "width": 1200,
+      "height": 675,
+      "srcset": "/assets/blog/13-00/banner-9-w600.webp 600w, /assets/blog/13-00/banner-9-w1000.webp 1000w, /assets/blog/13-00/banner-9.webp 1200w",
+      "og": "/assets/blog/13-00/banner-9-og.jpg",
+      "assetId": "13-00"
+    },
+    "headInjection": "<meta property=\"article:publisher\" content=\"https://ionova.ai\">"
+  },
+  {
+    "slug": "one-integration-full-iso-20022-compliance",
+    "title": "ISO 20022 Sidecar Architecture: One Integration, Full Compliance",
+    "excerpt": "The sidecar architecture that delivers ISO 20022 structured addresses without core banking changes. Same integration, configurable output. 10–16 weeks to production.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-04-14T10:00:00.000+00:00",
+    "updatedAt": "2026-06-20T13:27:39.000+00:00",
+    "readingTime": 12,
+    "tags": [
+      "ISO 20022",
+      "Sanctions Screening",
+      "AML",
+      "KYC",
+      "Travel Rule",
+      "FATF",
+      "CBPR+",
+      "Sidecar Architecture",
+      "Structured Addresses",
+      "Payments Operations"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/12-00/banner-7.webp",
+      "width": 1200,
+      "height": 675,
+      "srcset": "/assets/blog/12-00/banner-7-w600.webp 600w, /assets/blog/12-00/banner-7-w1000.webp 1000w, /assets/blog/12-00/banner-7.webp 1200w",
+      "og": "/assets/blog/12-00/banner-7-og.jpg",
+      "assetId": "12-00"
+    },
+    "headInjection": "<meta property=\"article:publisher\" content=\"https://ionova.ai\">"
+  },
+  {
+    "slug": "iso-20022-structured-vs-hybrid-addresses",
+    "title": "Same Effort, Better Outcome: The Case for Structured Addresses by Default",
+    "excerpt": "Structured and hybrid ISO 20022 addresses require identical implementation effort. Here's why defaulting to structured delivers 30–50× better outcomes.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-04-07T10:00:00.000+00:00",
+    "updatedAt": "2026-06-20T13:27:39.000+00:00",
+    "readingTime": 10,
+    "tags": [
+      "Address Intelligence",
+      "Address Resolution",
+      "Banking",
+      "CBPR+"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/09-00/ChatGPT-Image-Apr-21--2026--05_20_11-PM.webp",
+      "width": 1672,
+      "height": 941,
+      "srcset": "/assets/blog/09-00/ChatGPT-Image-Apr-21--2026--05_20_11-PM-w600.webp 600w, /assets/blog/09-00/ChatGPT-Image-Apr-21--2026--05_20_11-PM-w1000.webp 1000w, /assets/blog/09-00/ChatGPT-Image-Apr-21--2026--05_20_11-PM-w1600.webp 1600w, /assets/blog/09-00/ChatGPT-Image-Apr-21--2026--05_20_11-PM.webp 1672w",
+      "og": "/assets/blog/09-00/ChatGPT-Image-Apr-21--2026--05_20_11-PM-og.jpg",
+      "assetId": "09-00"
+    },
+    "headInjection": "<meta property=\"article:publisher\" content=\"https://ionova.ai\">"
+  },
+  {
+    "slug": "iso-20022-this-time-lets-get-payments-data-right-2",
+    "title": "ISO 20022: This Time, Let's Get Payments Data Right",
+    "excerpt": "The ISO 20022 migration is the payments industry's best chance in thirty years to fix cross-border data quality. With coordinated mandates and production-proven technology, the opportunity extends far beyond compliance. The question is whether we seize it — or settle for \"good enough\" again.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-03-31T10:00:00.000+00:00",
+    "updatedAt": "2026-06-20T13:27:41.000+00:00",
+    "readingTime": 3,
+    "tags": [
+      "Insights"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/10-00/ChatGPT-Image-Feb-24--2026--06_29_34-PM-2-1.webp",
+      "width": 1536,
+      "height": 864,
+      "srcset": "/assets/blog/10-00/ChatGPT-Image-Feb-24--2026--06_29_34-PM-2-1-w600.webp 600w, /assets/blog/10-00/ChatGPT-Image-Feb-24--2026--06_29_34-PM-2-1-w1000.webp 1000w, /assets/blog/10-00/ChatGPT-Image-Feb-24--2026--06_29_34-PM-2-1.webp 1536w",
+      "og": "/assets/blog/10-00/ChatGPT-Image-Feb-24--2026--06_29_34-PM-2-1-og.jpg",
+      "assetId": "10-00"
+    },
+    "headInjection": "<meta property=\"article:publisher\" content=\"https://ionova.ai\">\n\n<!-- Google Fonts for HTML blocks -->\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap\" rel=\"stylesheet\">"
+  },
+  {
+    "slug": "the-iso-20022-paradox-why-message-migration-is-the-easy-part",
+    "title": "The ISO 20022 Paradox: Why Message Migration Is the Easy Part",
+    "excerpt": "The payments industry declared victory on ISO 20022 adoption. But format compliance without data readiness is a pattern I’ve watched repeat for 30 years—and it always ends the same way.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-03-24T10:00:00.000+00:00",
+    "updatedAt": "2026-06-20T13:27:42.000+00:00",
+    "readingTime": 5,
+    "tags": [
+      "ISO 20022",
+      "Payments",
+      "Data Quality",
+      "FinTech",
+      "Banking",
+      "News"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/17-00/Gemini_Generated_Image_6483mf6483mf6483.webp",
+      "width": 1536,
+      "height": 864,
+      "srcset": "/assets/blog/17-00/Gemini_Generated_Image_6483mf6483mf6483-w600.webp 600w, /assets/blog/17-00/Gemini_Generated_Image_6483mf6483mf6483-w1000.webp 1000w, /assets/blog/17-00/Gemini_Generated_Image_6483mf6483mf6483.webp 1536w",
+      "og": "/assets/blog/17-00/Gemini_Generated_Image_6483mf6483mf6483-og.jpg",
+      "assetId": "17-00"
+    },
+    "headInjection": "<meta property=\"article:publisher\" content=\"https://ionova.ai\">\n\n<!-- Google Fonts for HTML blocks -->\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap\" rel=\"stylesheet\">"
+  },
+  {
+    "slug": "november-2026-the-iso-20022-deadline",
+    "title": "November 2026: The ISO 20022 Deadline That Changes Everything",
+    "excerpt": "SWIFT stops accepting unstructured addresses. EPC schemes start rejecting. And the implementation window is already shorter than most institutions realise.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-03-17T10:00:00.000+00:00",
+    "updatedAt": "2026-06-20T13:27:42.000+00:00",
+    "readingTime": 6,
+    "tags": [
+      "Address Intelligence",
+      "Compliance",
+      "ISO 2022 compliance",
+      "ISO 20022",
+      "Hybrid Address",
+      "SWIFT CBPR+"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/11-00/01-featured-hero.webp",
+      "width": 1536,
+      "height": 864,
+      "srcset": "/assets/blog/11-00/01-featured-hero-w600.webp 600w, /assets/blog/11-00/01-featured-hero-w1000.webp 1000w, /assets/blog/11-00/01-featured-hero.webp 1536w",
+      "og": "/assets/blog/11-00/01-featured-hero-og.jpg",
+      "assetId": "11-00"
+    },
+    "headInjection": "<meta property=\"article:publisher\" content=\"https://ionova.ai\">"
+  },
+  {
+    "slug": "structured-vs-hybrid-addresses-why-its-not-either-or",
+    "title": "Structured vs. Hybrid Addresses: Why It's Not Either/Or",
+    "excerpt": "The industry frames hybrid vs. structured as parallel options. They're not. Hybrid is a subset of structured. Here's what that means for your ISO 20022 migration.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-03-10T10:00:00.000+00:00",
+    "updatedAt": "2026-06-20T13:27:43.000+00:00",
+    "readingTime": 8,
+    "tags": [
+      "ISO 20022",
+      "Structured Addresses",
+      "Hybrid Address",
+      "SWIFT CBPR+",
+      "Payment Compliance",
+      "ISO 2022 compliance",
+      "Cross Border Payments",
+      "CBPR+",
+      "Address Resolution"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/16-00/img9-1.webp",
+      "width": 1536,
+      "height": 864,
+      "srcset": "/assets/blog/16-00/img9-1-w600.webp 600w, /assets/blog/16-00/img9-1-w1000.webp 1000w, /assets/blog/16-00/img9-1.webp 1536w",
+      "og": "/assets/blog/16-00/img9-1-og.jpg",
+      "assetId": "16-00"
+    },
+    "headInjection": "<meta property=\"article:publisher\" content=\"https://ionova.ai\">\n\n<!-- Google Fonts for HTML blocks -->\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap\" rel=\"stylesheet\">"
+  },
+  {
+    "slug": "what-regulators-actually-require-iso-20022-addresses",
+    "title": "What Regulators Actually Require: EPC, SWIFT, and CPMI Decoded",
+    "excerpt": "Structured addresses are mandated under ISO 20022. Hybrid is the minimum fallback — not an equal alternative. Here's exactly what EPC 153-22, SWIFT CBPR+, and CPMI Requirement #11 require, with direct citations.",
+    "author": "Parth Desai",
+    "publishedAt": "2026-03-03T10:00:00.000+00:00",
+    "updatedAt": "2026-06-20T13:27:43.000+00:00",
+    "readingTime": 8,
+    "tags": [
+      "ISO 20022",
+      "Compliance",
+      "EPC 153-22",
+      "SWIFT CBPR+",
+      "CPMI",
+      "Structured Addresses",
+      "Payment Operations",
+      "November 2026 deadline",
+      "Address Intelligence"
+    ],
+    "featured": false,
+    "cover": {
+      "src": "/assets/blog/18-00/Gemini_Generated_Image_iveg4uiveg4uiveg-1-1.webp",
+      "width": 1536,
+      "height": 864,
+      "srcset": "/assets/blog/18-00/Gemini_Generated_Image_iveg4uiveg4uiveg-1-1-w600.webp 600w, /assets/blog/18-00/Gemini_Generated_Image_iveg4uiveg4uiveg-1-1-w1000.webp 1000w, /assets/blog/18-00/Gemini_Generated_Image_iveg4uiveg4uiveg-1-1.webp 1536w",
+      "og": "/assets/blog/18-00/Gemini_Generated_Image_iveg4uiveg4uiveg-1-1-og.jpg",
+      "assetId": "18-00"
+    },
+    "headInjection": "<meta property=\"article:publisher\" content=\"https://ionova.ai\">\n\n<!-- Google Fonts for HTML blocks -->\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap\" rel=\"stylesheet\">"
+  }
+]

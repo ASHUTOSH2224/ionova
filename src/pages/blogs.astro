@@ -2,32 +2,23 @@
 import Layout from '@/layouts/Layout.astro';
 import { Navbar } from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer.astro';
-import { ghostAPI } from '@/lib/ghost';
-import type { GhostPost } from '@/lib/ghost';
+import { getAllPosts, getFeaturedPosts } from '@/lib/blog';
+import type { BlogPost } from '@/lib/blog';
 
-// Fetch all posts server-side at build time — fully crawlable by search engines
-let allPosts: GhostPost[] = [];
-let featuredPosts: GhostPost[] = [];
-
-try {
-  [allPosts, featuredPosts] = await Promise.all([
-    ghostAPI.getPosts({ limit: 'all' }),
-    ghostAPI.getFeaturedPosts(5),
-  ]);
-} catch (err) {
-  console.error('[blogs.astro] Failed to fetch Ghost posts:', err);
-}
+// Posts are read from the repo at build time — fully crawlable by search engines
+const allPosts = getAllPosts();
+const featuredPosts = getFeaturedPosts(5);
 
 // Normalise helpers
 function formatDate(dateStr: string) {
   if (!dateStr) return '';
-  return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+  return new Date(dateStr).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
-function getPrimaryTag(post: GhostPost) {
-  return post.tags?.[0]?.name || 'Insights';
+function getPrimaryTag(post: BlogPost) {
+  return post.tags?.[0] || 'Insights';
 }
-function getPrimaryAuthor(post: GhostPost) {
-  return post.authors?.[0]?.name || 'ioNova Team';
+function getPrimaryAuthor(post: BlogPost) {
+  return post.author || 'ioNova Team';
 }
 ---
 
@@ -96,9 +87,11 @@ function getPrimaryAuthor(post: GhostPost) {
                     <div class="grid md:grid-cols-12 gap-0">
                       <!-- Image -->
                       <div class="md:col-span-5 relative h-64 md:min-h-[280px] bg-gradient-to-br from-slate-50 to-blue-50/30 flex items-center justify-center p-8 overflow-hidden">
-                        {post.feature_image ? (
+                        {post.cover ? (
                           <img
-                            src={post.feature_image}
+                            src={post.cover.src}
+                            srcset={post.cover.srcset}
+                            sizes="(min-width: 768px) 40vw, 100vw"
                             alt={post.title}
                             width="800"
                             height="500"
@@ -128,7 +121,7 @@ function getPrimaryAuthor(post: GhostPost) {
                           </div>
                           <div class="text-sm">
                             <p class="font-bold text-navy-950">{getPrimaryAuthor(post)}</p>
-                            <p class="text-slate-500 font-medium">{post.reading_time || 5} min read &bull; {formatDate(post.published_at)}</p>
+                            <p class="text-slate-500 font-medium">{post.readingTime || 5} min read &bull; {formatDate(post.publishedAt)}</p>
                           </div>
                           <div class="ml-auto">
                             <span class="inline-flex items-center gap-2 rounded-full bg-navy-950 text-white hover:bg-blue-700 px-6 py-2 text-sm font-semibold shadow-lg transition-all group-hover:scale-105">
@@ -161,18 +154,22 @@ function getPrimaryAuthor(post: GhostPost) {
             <p class="text-slate-500 text-center py-20">No articles found. Check back soon.</p>
           ) : (
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {allPosts.map((post) => (
+              {allPosts.map((post, i) => (
                 <a href={`/blog/${post.slug}`} class="group h-full block">
                   <article class="h-full bg-white rounded-[6px] overflow-hidden shadow-[0_2px_8px_rgba(14,25,53,0.04)] hover:shadow-[0_20px_40px_rgba(14,25,53,0.12)] transition-all duration-300 hover:-translate-y-1 border border-slate-100 flex flex-col">
                     <!-- Card Image -->
                     <div class="h-56 bg-gradient-to-br from-slate-50 to-blue-50/50 relative overflow-hidden group-hover:from-blue-50 group-hover:to-indigo-50/50 transition-colors duration-500">
-                      {post.feature_image ? (
+                      {post.cover ? (
                         <img
-                          src={post.feature_image}
+                          src={post.cover.src}
+                          srcset={post.cover.srcset}
+                          sizes="(min-width: 1024px) 440px, (min-width: 768px) 50vw, 100vw"
                           alt={post.title}
                           width="400"
                           height="224"
-                          loading="lazy"
+                          loading={i < 3 ? 'eager' : 'lazy'}
+                          fetchpriority={i === 0 ? 'high' : undefined}
+                          decoding="async"
                           class="w-full h-full object-cover"
                         />
                       ) : (
@@ -205,7 +202,7 @@ function getPrimaryAuthor(post: GhostPost) {
                           </div>
                           <div class="text-xs text-slate-500 font-medium">
                             <span class="block text-navy-950 font-semibold">{getPrimaryAuthor(post)}</span>
-                            <span>{formatDate(post.published_at)} &middot; {post.reading_time || 5} min read</span>
+                            <span>{formatDate(post.publishedAt)} &middot; {post.readingTime || 5} min read</span>
                           </div>
                         </div>
                         <div class="h-8 w-8 rounded-full bg-slate-50 flex items-center justify-center text-blue-600 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">

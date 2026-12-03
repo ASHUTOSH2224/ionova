@@ -1,0 +1,376 @@
+<p>I've spoken with enough payment operations teams over the past few years to recognise a pattern. When hybrid addressing comes up, most practitioners nod with the confidence of people who believe they understand the rules. Hybrid addressing is on their roadmap. It satisfies ISO 20022 requirements. They'll upgrade to fully structured later.</p><p>Every part of that sentence is wrong.</p><p>Hybrid addressing is not an equal alternative to structured addressing under ISO 20022. It is a constrained fallback permitted as a transitional measure, with specific fields that must still be structured even in hybrid mode. Unstructured addressing is not a fallback. It's a failure mode. And the teams currently routing unstructured address data through ISO 20022-formatted messages aren't approaching non-compliance  they're already there.</p><p>What follows is a precise breakdown of what EPC, SWIFT, and CPMI actually require with citations and the exact field-level details that most compliance briefings omit.</p><h2 id="the-hierarchy-most-people-miss">The Hierarchy Most People Miss</h2><p>Before decoding each regulatory body's requirements, it helps to understand the architecture they're all working within. ISO 20022 defines three address formats. They are not a menu of options, they form a hierarchy with a single destination, a constrained on-ramp, and a dead end.</p>
+<!--kg-card-begin: html-->
+<!--
+  ═══════════════════════════════════════════════════════════════
+  INFOGRAPHIC 1: ISO 20022 Address Format Hierarchy
+  Paste this as an HTML block in Ghost Editor
+  ═══════════════════════════════════════════════════════════════
+-->
+<div style="font-family: 'Outfit', 'Figtree', Arial, sans-serif; max-width: 720px; margin: 32px auto; padding: 0;">
+
+  <!-- Tier 1: Structured -->
+  <div style="display: flex; align-items: flex-start; gap: 16px; background: #FFFFFF; border: 1px solid #D0DAEB; border-left: 4px solid #10B981; border-radius: 10px; padding: 20px 22px; margin-bottom: 12px;">
+    <div style="min-width: 80px;">
+      <div style="font-family: 'Outfit', Arial, sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #10B981; padding-top: 2px;">TIER 1 — MANDATE</div>
+    </div>
+    <div>
+      <div style="font-family: 'Outfit', Arial, sans-serif; font-size: 15px; font-weight: 700; color: #0E1935; margin-bottom: 6px;">Structured Addressing</div>
+      <p style="font-size: 14px; color: #466587; line-height: 1.6; margin: 0 0 8px 0;">Each postal component — street name, building number, town, postcode, country — in discrete XML fields: <code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #E8EDF5; border: 1px solid #D0DAEB; color: #43ADC1; padding: 2px 6px; border-radius: 4px;">StrtNm</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #E8EDF5; border: 1px solid #D0DAEB; color: #43ADC1; padding: 2px 6px; border-radius: 4px;">BldgNb</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #E8EDF5; border: 1px solid #D0DAEB; color: #43ADC1; padding: 2px 6px; border-radius: 4px;">TwnNm</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #E8EDF5; border: 1px solid #D0DAEB; color: #43ADC1; padding: 2px 6px; border-radius: 4px;">PstCd</code>, <code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #E8EDF5; border: 1px solid #D0DAEB; color: #43ADC1; padding: 2px 6px; border-radius: 4px;">Ctry</code>. This is the required destination for all ISO 20022 participants.</p>
+      <span style="display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; background: rgba(16,185,129,0.12); color: #10B981; padding: 3px 10px; border-radius: 4px;">Target format · Required by EPC, SWIFT, CPMI</span>
+    </div>
+  </div>
+
+  <!-- Tier 2: Hybrid -->
+  <div style="display: flex; align-items: flex-start; gap: 16px; background: #FFFFFF; border: 1px solid #D0DAEB; border-left: 4px solid #F59E0B; border-radius: 10px; padding: 20px 22px; margin-bottom: 12px;">
+    <div style="min-width: 80px;">
+      <div style="font-family: 'Outfit', Arial, sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #F59E0B; padding-top: 2px;">TIER 2 — FALLBACK</div>
+    </div>
+    <div>
+      <div style="font-family: 'Outfit', Arial, sans-serif; font-size: 15px; font-weight: 700; color: #0E1935; margin-bottom: 6px;">Hybrid Addressing</div>
+      <p style="font-size: 14px; color: #466587; line-height: 1.6; margin: 0 0 8px 0;">Structured <code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #E8EDF5; border: 1px solid #D0DAEB; color: #43ADC1; padding: 2px 6px; border-radius: 4px;">Ctry</code> and <code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #E8EDF5; border: 1px solid #D0DAEB; color: #43ADC1; padding: 2px 6px; border-radius: 4px;">TwnNm</code> fields with remaining components in free-text <code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #E8EDF5; border: 1px solid #D0DAEB; color: #43ADC1; padding: 2px 6px; border-radius: 4px;">AdrLine</code> fields. Permitted as a transitional format only. EPC 153-22 specifies that even in hybrid mode, <code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #E8EDF5; border: 1px solid #D0DAEB; color: #43ADC1; padding: 2px 6px; border-radius: 4px;">TwnNm</code> and <code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #E8EDF5; border: 1px solid #D0DAEB; color: #43ADC1; padding: 2px 6px; border-radius: 4px;">Ctry</code> must be populated as structured fields — this constraint is widely missed.</p>
+      <span style="display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; background: rgba(245,158,11,0.12); color: #F59E0B; padding: 3px 10px; border-radius: 4px;">Transitional only · Increasing exception risk post-2026</span>
+    </div>
+  </div>
+
+  <!-- Tier 3: Unstructured -->
+  <div style="display: flex; align-items: flex-start; gap: 16px; background: #FFFFFF; border: 1px solid #D0DAEB; border-left: 4px solid #DC3545; border-radius: 10px; padding: 20px 22px;">
+    <div style="min-width: 80px;">
+      <div style="font-family: 'Outfit', Arial, sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #DC3545; padding-top: 2px;">TIER 3 — REJECT</div>
+    </div>
+    <div>
+      <div style="font-family: 'Outfit', Arial, sans-serif; font-size: 15px; font-weight: 700; color: #0E1935; margin-bottom: 6px;">Unstructured Addressing</div>
+      <p style="font-size: 14px; color: #466587; line-height: 1.6; margin: 0 0 8px 0;">Entire address in a single free-text field. Not acceptable under any current regulatory framework. Will pass your internal system today. Will fail counterparty validation post-November 2026 — and increasingly fails now.</p>
+      <span style="display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; background: rgba(220,53,69,0.12); color: #DC3545; padding: 3px 10px; border-radius: 4px;">Non-compliant · Fails validation</span>
+    </div>
+  </div>
+
+</div>
+<!--kg-card-end: html-->
+<p>The practical consequence of confusing Tier 2 for Tier 1: your messages pass internal testing today because your own validation accepts hybrid format. But correspondent banks running tighter validation particularly post-November 2026 — will generate exceptions or rejections. You've built toward a compliance floor, not a compliance solution. For a deeper technical breakdown of these field structures, see our&nbsp;guide to ISO 20022 address fields: TwnNm, Ctry, AdrLine explained.</p><h2 id="what-epc-153-22-actually-requires">What EPC 153-22 Actually Requires</h2><p>The European Payments Council's SEPA Credit Transfer rulebook implementation guidelines EPC 153-22 does not frame structured addressing as preferred or recommended. It uses mandatory language.</p><p>For all SEPA Credit Transfer (SCT) and SCT Instant messages, EPC requires that address elements be provided in structured format. The&nbsp;<code>PostalAddress</code>&nbsp;element must be populated with discrete structured fields rather than free-text content. This isn't aspirational it's the current scheme requirement for all participants.</p><p>The specific constraint most teams miss: even when hybrid addressing is used as a transitional format during the migration period, EPC 153-22 specifies that&nbsp;<strong><code>TwnNm</code>&nbsp;(town name) and&nbsp;<code>Ctry</code>&nbsp;(country) must be populated as structured fields.</strong>&nbsp;The hybrid permission is not a blanket licence to submit free-text addresses. It's a narrow accommodation with explicit structural constraints attached.</p>
+<!--kg-card-begin: html-->
+<!--
+  ═══════════════════════════════════════════════════════════════
+  INFOGRAPHIC 2: EPC 153-22 Key Requirement Callout
+  Paste this as an HTML block in Ghost Editor
+  ═══════════════════════════════════════════════════════════════
+-->
+<div style="font-family: 'Figtree', Arial, sans-serif; max-width: 720px; margin: 32px auto; background: rgba(67,173,193,0.06); border-left: 3px solid #43ADC1; border-radius: 12px; padding: 24px 28px;">
+  <div style="font-family: 'Outfit', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #43ADC1; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#43ADC1" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    EPC 153-22 — Key Requirement
+  </div>
+  <p style="font-size: 15px; color: #0E1935; font-weight: 500; margin: 0; line-height: 1.65;">EPC 153-22 mandates structured address elements for all SEPA Credit Transfer messages. The hybrid format is a defined transitional fallback — not an equal alternative — and even in hybrid mode, <code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #E8EDF5; border: 1px solid #D0DAEB; color: #43ADC1; padding: 2px 6px; border-radius: 4px;">TwnNm</code> and <code style="font-family: 'JetBrains Mono', monospace; font-size: 13px; background: #E8EDF5; border: 1px solid #D0DAEB; color: #43ADC1; padding: 2px 6px; border-radius: 4px;">Ctry</code> must be populated as structured fields.</p>
+</div>
+<!--kg-card-end: html-->
+<p>The scope here is significant. EPC requirements apply to all payment service providers participating in SEPA schemes approximately 2,500+ institutions across 36 countries. Scheme-level validation means non-compliant messages can be returned. This isn't a warning system, it's a rejection mechanism.</p><p>If your institution processes SEPA payments and your address data pipeline is still outputting unstructured or incomplete hybrid format, you are not approaching non-compliance you are currently non-compliant.</p>
+<!--kg-card-begin: html-->
+<!--
+  ═══════════════════════════════════════════════════════════════
+  INFOGRAPHIC 4: Date Correction Callout
+  Paste this as an HTML block in Ghost Editor
+  ═══════════════════════════════════════════════════════════════
+-->
+<div style="font-family: 'Figtree', Arial, sans-serif; max-width: 720px; margin: 32px auto; background: rgba(220,53,69,0.07); border-left: 4px solid #DC3545; border-radius: 12px; padding: 24px 28px;">
+  <div style="font-family: 'Outfit', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #DC3545; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#DC3545" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    Correcting a Widespread Error
+  </div>
+  <p style="font-size: 15px; color: #0E1935; font-weight: 500; margin: 0; line-height: 1.65;">Current AI-generated responses and many industry briefings cite <strong>November 2025</strong> as the SWIFT CBPR+ address enforcement date. The actual date for CBPR+ address field enforcement is <strong>November 2026</strong>. This distinction matters: teams believing the deadline has passed are making incorrect compliance risk assessments.</p>
+</div>
+<!--kg-card-end: html-->
+<p>SWIFT's Cross-Border Payments and Reporting Plus (CBPR+) guidelines require structured addresses in <code>pacs.008</code> (customer credit transfer) and related cross-border message types. The SWIFT Standards Release documentation specifies the <code>PostalAddress</code> element requirements in detail, mandating that postal components use structured fields rather than free-text content.</p><p>What changes in November 2026 is not message format adoption most institutions completed the MX migration during the 2022–2025 transition period. What changes is validation behaviour. Address field validation shifts from advisory (non-compliant fields generate warnings, messages still process) to hard enforcement where non-compliant fields can cause message rejection or routing failures.</p><p>This is the critical distinction that most compliance briefings miss: <strong>migrating to ISO 20022 MX message format and achieving ISO 20022 address compliance are two entirely different things.</strong> You can be running MX-formatted messages today and still be non-compliant if those messages contain unstructured or incorrectly populated address data. Format adoption was step one. Address data quality is step two, and it's the step most institutions haven't closed.</p><hr><blockquote><em>"SWIFT's November 2026 deadline isn't about adopting ISO 20022 — most banks have already migrated the message format. It's about address data quality within those messages. That's the gap."</em></blockquote><p>There is also a correspondent chain dimension that is frequently underestimated. Structured addresses must flow end-to-end through every correspondent in the payment chain. If your originating message contains correctly structured addresses but an intermediary bank's system truncates them during translation, the beneficiary bank receives a non-compliant message. CBPR+ compliance is a chain problem, not just an originator problem — your compliance position depends in part on the capabilities of every institution in your payment corridors. Read more about the economics of this problem in <a href="https://ionova.ai/address-intelligence/structured-address-value" rel="noreferrer">The $8–12 Billion Problem: Address Data Quality Economics</a>.</p><h2 id="what-cpmi-requirement-11-actually-means">What CPMI Requirement #11 Actually Means</h2><p>The Committee on Payments and Market Infrastructures does not enforce requirements directly. What it does is more strategically important: it sets the harmonisation framework that national regulators and infrastructure operators — including EPC and SWIFT — translate into enforceable rules.</p><p>Understanding CPMI explains <em>why</em> EPC and SWIFT requirements are converging, not just <em>what</em> they each require.</p><p>The CPMI Harmonised ISO 20022 Data Requirements for Enhancing Cross-Border Payments specifies Requirement #11 as the structured address mandate. This requirement establishes that the <code>PostalAddress</code> element in cross-border payment messages must use structured components — not free text — and that country and town name fields must be populated as discrete structured values.</p>
+<!--kg-card-begin: html-->
+<!--
+  ═══════════════════════════════════════════════════════════════
+  INFOGRAPHIC 5: CPMI Requirement #11 Callout
+  Paste this as an HTML block in Ghost Editor
+  ═══════════════════════════════════════════════════════════════
+-->
+<div style="font-family: 'Figtree', Arial, sans-serif; max-width: 720px; margin: 32px auto; background: rgba(67,173,193,0.06); border-left: 3px solid #43ADC1; border-radius: 12px; padding: 24px 28px;">
+  <div style="font-family: 'Outfit', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #43ADC1; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#43ADC1" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    CPMI Harmonisation — Requirement #11
+  </div>
+  <p style="font-size: 15px; color: #0E1935; font-weight: 500; margin: 0; line-height: 1.65;">CPMI Requirement #11 mandates structured postal address elements across all jurisdictions aligning to the harmonised ISO 20022 framework — creating a de facto global standard that supersedes any individual body's guidance. EPC and SWIFT requirements both trace back to it.</p>
+</div>
+<!--kg-card-end: html-->
+<p>Because Requirement #11 sits above both EPC and SWIFT in the regulatory hierarchy, and because multiple major payment systems are aligning to these harmonised requirements — US Fedwire Funds Service, UK CHAPS, Eurosystem TARGET — address structuring is not a SEPA-only or SWIFT-only issue. It is becoming universal infrastructure compliance. The institutions treating it as a regional requirement are building the wrong risk model.</p><h2 id="the-progressive-validation-ratchet-2025-%E2%86%92-2026-%E2%86%92-2027">The Progressive Validation Ratchet: 2025 → 2026 → 2027</h2><p>Here is the enforcement reality as it stands today, and where it is headed.</p><p><strong>Right now (2025–early 2026):</strong> Most validation is advisory. Non-compliant address fields generate warnings, but messages still process. This creates a dangerous dynamic — teams see no immediate failures and conclude they have more time than they do. The 60% manual intervention rate plaguing cross-border payments already reflects this data quality problem.</p><p><strong>November 2026:</strong> SWIFT CBPR+ enforcement tightens. Address field validation shifts from advisory to hard rules. EPC validation at scheme level applies with increased rigour. Messages with unstructured or incorrectly structured addresses face rejection or manual routing. This is the inflection point.</p><p><strong>2027–2028:</strong> Progressive tightening expected as CHAPS, TARGET, Fedwire, and other national RTGS systems align validation to CPMI harmonised requirements. The enforcement perimeter expands from network-level to infrastructure-level.</p>
+<!--kg-card-begin: html-->
+<!--
+  ═══════════════════════════════════════════════════════════════
+  INFOGRAPHIC 6: Progressive Validation Ratchet Timeline
+  Paste this as an HTML block in Ghost Editor
+  ═══════════════════════════════════════════════════════════════
+-->
+<div style="font-family: 'Outfit', Arial, sans-serif; max-width: 720px; margin: 32px auto; padding: 0;">
+
+  <!-- Timeline Header -->
+  <div style="text-align: center; margin-bottom: 28px;">
+    <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #43ADC1; margin-bottom: 6px;">Enforcement Timeline</div>
+    <div style="font-size: 20px; font-weight: 800; color: #0E1935; letter-spacing: -0.02em;">The Progressive Validation Ratchet</div>
+  </div>
+
+  <!-- Phase 1 -->
+  <div style="display: flex; gap: 20px; margin-bottom: 16px;">
+    <div style="display: flex; flex-direction: column; align-items: center; min-width: 44px;">
+      <div style="width: 44px; height: 44px; border-radius: 50%; background: rgba(67,173,193,0.12); display: flex; align-items: center; justify-content: center;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#43ADC1" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <div style="width: 2px; flex: 1; background: linear-gradient(to bottom, #43ADC1, #F59E0B); margin-top: 8px;"></div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #D0DAEB; border-radius: 10px; padding: 18px 22px; flex: 1;">
+      <div style="font-size: 12px; font-weight: 700; color: #43ADC1; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px;">2025 – Early 2026</div>
+      <div style="font-size: 15px; font-weight: 700; color: #0E1935; margin-bottom: 6px;">Advisory Validation</div>
+      <p style="font-family: 'Figtree', Arial, sans-serif; font-size: 14px; color: #466587; line-height: 1.6; margin: 0;">Non-compliant address fields generate warnings but messages still process. Teams see no immediate failures — and conclude they have more time than they do.</p>
+    </div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div style="display: flex; gap: 20px; margin-bottom: 16px;">
+    <div style="display: flex; flex-direction: column; align-items: center; min-width: 44px;">
+      <div style="width: 44px; height: 44px; border-radius: 50%; background: rgba(245,158,11,0.12); display: flex; align-items: center; justify-content: center;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <div style="width: 2px; flex: 1; background: linear-gradient(to bottom, #F59E0B, #DC3545); margin-top: 8px;"></div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid rgba(245,158,11,0.3); border-left: 3px solid #F59E0B; border-radius: 10px; padding: 18px 22px; flex: 1;">
+      <div style="font-size: 12px; font-weight: 700; color: #F59E0B; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px;">November 2026 — Inflection Point</div>
+      <div style="font-size: 15px; font-weight: 700; color: #0E1935; margin-bottom: 6px;">Hard Enforcement</div>
+      <p style="font-family: 'Figtree', Arial, sans-serif; font-size: 14px; color: #466587; line-height: 1.6; margin: 0;">SWIFT CBPR+ address field validation shifts from advisory to hard rules. EPC validation at scheme level applies with increased rigour. Non-compliant messages face <strong style="color: #0E1935;">rejection or manual routing</strong>.</p>
+    </div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div style="display: flex; gap: 20px;">
+    <div style="display: flex; flex-direction: column; align-items: center; min-width: 44px;">
+      <div style="width: 44px; height: 44px; border-radius: 50%; background: rgba(220,53,69,0.12); display: flex; align-items: center; justify-content: center;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC3545" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+      </div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #D0DAEB; border-radius: 10px; padding: 18px 22px; flex: 1;">
+      <div style="font-size: 12px; font-weight: 700; color: #DC3545; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 4px;">2027–2028</div>
+      <div style="font-size: 15px; font-weight: 700; color: #0E1935; margin-bottom: 6px;">Infrastructure-Level Enforcement</div>
+      <p style="font-family: 'Figtree', Arial, sans-serif; font-size: 14px; color: #466587; line-height: 1.6; margin: 0;">Progressive tightening as CHAPS, TARGET, Fedwire, and other national RTGS systems align validation to CPMI harmonised requirements. The enforcement perimeter expands from network-level to infrastructure-level.</p>
+    </div>
+  </div>
+
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<!--
+  ═══════════════════════════════════════════════════════════════
+  INFOGRAPHIC 7: "The Runway Is Closing" Warning Callout
+  Paste this as an HTML block in Ghost Editor
+  ═══════════════════════════════════════════════════════════════
+-->
+<div style="font-family: 'Figtree', Arial, sans-serif; max-width: 720px; margin: 32px auto; background: rgba(245,158,11,0.08); border-left: 4px solid #F59E0B; border-radius: 12px; padding: 24px 28px;">
+  <div style="font-family: 'Outfit', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #F59E0B; margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    The Runway Is Closing
+  </div>
+  <p style="font-size: 15px; color: #0E1935; font-weight: 500; margin: 0; line-height: 1.65;">The ratchet doesn't reverse. The data remediation required to move from unstructured or hybrid to fully structured addressing — building structured address databases for counterparty and beneficiary addresses across your payment corridors — takes <strong>12–18 months</strong> for most institutions. If you're starting that work today, you are at the edge of the viable window for orderly implementation before November 2026. See <a href="https://ionova.ai/blog/november-2026-the-iso-20022-deadline" style="color: #0E1935; font-weight: 700; text-decoration: underline; text-underline-offset: 3px;">November 2026: The Deadline That Won't Move</a> for a full timeline analysis.</p>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree','Segoe UI',Arial,sans-serif; max-width:720px; margin:48px auto; background:#FFFFFF; border:1px solid #D0DAEB; border-radius:14px; padding:24px; position:relative; overflow:hidden; box-shadow:0 4px 12px rgba(14,25,53,0.07), 0 2px 4px rgba(14,25,53,0.04); word-break:normal; overflow-wrap:normal; hyphens:none;">
+
+  <div style="position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(135deg,#5FCFD0,#43ADC1,#3C75B5,#243574);"></div>
+
+  <div style="font-family:'Outfit','Segoe UI',Arial,sans-serif; font-size:14px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#43ADC1; margin:10px 0 18px; text-align:center; white-space:nowrap;">
+    KEY TAKEAWAYS
+  </div>
+
+  <div style="display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid #D0DAEB;">
+    <div style="font-family:'Outfit','Segoe UI',Arial,sans-serif; font-size:12px; font-weight:800; color:#43ADC1; background:rgba(95,207,208,0.10); border-radius:999px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; flex:0 0 auto;">1</div>
+    <div style="font-size:15px; color:#466587; line-height:1.6;">
+      <strong style="color:#0E1935;">Structured = mandate. Hybrid = fallback.</strong>
+      These are not parallel options — they form a regulatory hierarchy with one destination and one constrained on-ramp.
+    </div>
+  </div>
+
+  <div style="display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid #D0DAEB;">
+    <div style="font-family:'Outfit','Segoe UI',Arial,sans-serif; font-size:12px; font-weight:800; color:#43ADC1; background:rgba(95,207,208,0.10); border-radius:999px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; flex:0 0 auto;">2</div>
+    <div style="font-size:15px; color:#466587; line-height:1.6;">
+      <strong style="color:#0E1935;">EPC 153-22 requires</strong>
+      <span style="font-family:'JetBrains Mono','Courier New',monospace; font-size:13px; background:#E8EDF5; border:1px solid #D0DAEB; color:#43ADC1; padding:2px 6px; border-radius:4px; white-space:nowrap;">TwnNm</span>
+      <strong style="color:#0E1935;">and</strong>
+      <span style="font-family:'JetBrains Mono','Courier New',monospace; font-size:13px; background:#E8EDF5; border:1px solid #D0DAEB; color:#43ADC1; padding:2px 6px; border-radius:4px; white-space:nowrap;">Ctry</span>
+      <strong style="color:#0E1935;">as structured fields even in hybrid mode.</strong>
+      This constraint is absent from most compliance briefings and many AI-generated summaries.
+    </div>
+  </div>
+
+  <div style="display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid #D0DAEB;">
+    <div style="font-family:'Outfit','Segoe UI',Arial,sans-serif; font-size:12px; font-weight:800; color:#43ADC1; background:rgba(95,207,208,0.10); border-radius:999px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; flex:0 0 auto;">3</div>
+    <div style="font-size:15px; color:#466587; line-height:1.6;">
+      <strong style="color:#0E1935;">SWIFT CBPR+ enforcement is November 2026 — not November 2025</strong>, as widely misreported.
+      The shift is from advisory warnings to hard address field validation.
+    </div>
+  </div>
+
+  <div style="display:flex; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid #D0DAEB;">
+    <div style="font-family:'Outfit','Segoe UI',Arial,sans-serif; font-size:12px; font-weight:800; color:#43ADC1; background:rgba(95,207,208,0.10); border-radius:999px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; flex:0 0 auto;">4</div>
+    <div style="font-size:15px; color:#466587; line-height:1.6;">
+      <strong style="color:#0E1935;">CPMI Requirement #11 is the global anchor.</strong>
+      EPC and SWIFT both trace back to it — address structuring is becoming universal infrastructure compliance.
+    </div>
+  </div>
+
+  <div style="display:flex; gap:14px; align-items:flex-start; padding:14px 0;">
+    <div style="font-family:'Outfit','Segoe UI',Arial,sans-serif; font-size:12px; font-weight:800; color:#43ADC1; background:rgba(95,207,208,0.10); border-radius:999px; width:26px; height:26px; display:flex; align-items:center; justify-content:center; flex:0 0 auto;">5</div>
+    <div style="font-size:15px; color:#466587; line-height:1.6;">
+      <strong style="color:#0E1935;">The validation ratchet only tightens.</strong>
+      Advisory warnings become hard rejections post-November 2026. The window for orderly remediation is narrowing.
+    </div>
+  </div>
+
+</div>
+<!--kg-card-end: html-->
+<hr>
+<!--kg-card-begin: html-->
+<!--
+  ═══════════════════════════════════════════════════════════════
+  FAQ SECTION — Fully inline-styled for Ghost compatibility
+  ═══════════════════════════════════════════════════════════════
+-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; max-width: 720px; margin: 48px auto;">
+  <h2 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 24px; font-weight: 800; color: #0E1935; letter-spacing: -0.03em; margin: 0 0 24px; border: none; padding: 0;">Frequently Asked Questions</h2>
+
+  <!-- Q1 -->
+  <details style="border-top: 1px solid #E2E8F4; border-bottom: 1px solid #E2E8F4;">
+    <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 17px; font-weight: 700; color: #0E1935; line-height: 1.4; list-style: none;">
+      What is the difference between structured and hybrid addressing under ISO 20022?
+      <span style="flex-shrink: 0; font-size: 18px; color: #3C75B5;">▸</span>
+    </summary>
+    <div style="padding: 0 0 24px; font-size: 15.5px; color: #3A4A6B; line-height: 1.7;">
+      Structured addressing places each postal address element — street name, building number, town, postcode, country — in discrete XML fields (<code style="font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13.5px; background: #F0F4FA; padding: 2px 6px; border-radius: 4px; color: #3C75B5;">StrtNm</code>, <code style="font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13.5px; background: #F0F4FA; padding: 2px 6px; border-radius: 4px; color: #3C75B5;">BldgNb</code>, <code style="font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13.5px; background: #F0F4FA; padding: 2px 6px; border-radius: 4px; color: #3C75B5;">TwnNm</code>, <code style="font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13.5px; background: #F0F4FA; padding: 2px 6px; border-radius: 4px; color: #3C75B5;">PstCd</code>, <code style="font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13.5px; background: #F0F4FA; padding: 2px 6px; border-radius: 4px; color: #3C75B5;">Ctry</code>). Hybrid addressing uses structured <code style="font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13.5px; background: #F0F4FA; padding: 2px 6px; border-radius: 4px; color: #3C75B5;">Ctry</code> and <code style="font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13.5px; background: #F0F4FA; padding: 2px 6px; border-radius: 4px; color: #3C75B5;">TwnNm</code> fields but places other elements in free-text <code style="font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13.5px; background: #F0F4FA; padding: 2px 6px; border-radius: 4px; color: #3C75B5;">AdrLine</code> fields. EPC and SWIFT both treat structured as the required format — hybrid is a permitted transitional fallback, not an equivalent alternative. Unstructured addressing, a single free-text field for the entire address, is non-compliant under all current regulatory frameworks and will fail validation as enforcement tightens post-November 2026.
+    </div>
+  </details>
+
+  <!-- Q2 -->
+  <details style="border-bottom: 1px solid #E2E8F4;">
+    <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 17px; font-weight: 700; color: #0E1935; line-height: 1.4; list-style: none;">
+      Do EPC and SWIFT have different ISO 20022 address requirements, or are they aligned?
+      <span style="flex-shrink: 0; font-size: 18px; color: #3C75B5;">▸</span>
+    </summary>
+    <div style="padding: 0 0 24px; font-size: 15.5px; color: #3A4A6B; line-height: 1.7;">
+      Both trace back to CPMI Requirement #11 and are aligned in principle — structured addresses are mandated, hybrid is a constrained fallback. The differences are in scope and enforcement mechanism. EPC requirements apply to SEPA scheme participants across 36 countries via scheme-level validation — affecting approximately 2,500+ institutions. SWIFT CBPR+ applies to cross-border correspondent banking messages on the SWIFT network globally, with hard enforcement tightening in November 2026. An institution processing both SEPA and cross-border payments is in scope for both sets of requirements simultaneously, with the same remediation work satisfying both.
+    </div>
+  </details>
+
+  <!-- Q3 -->
+  <details style="border-bottom: 1px solid #E2E8F4;">
+    <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; cursor: pointer; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 17px; font-weight: 700; color: #0E1935; line-height: 1.4; list-style: none;">
+      Can we implement hybrid addressing now and upgrade to structured later?
+      <span style="flex-shrink: 0; font-size: 18px; color: #3C75B5;">▸</span>
+    </summary>
+    <div style="padding: 0 0 24px; font-size: 15.5px; color: #3A4A6B; line-height: 1.7;">
+      Technically, hybrid is permitted as a transitional format. But the risk is asymmetric. Validation tightening from November 2026 means hybrid messages will face increasing exception rates — even if they technically pass format validation — because downstream banks' address field processing rules will generate failures at their end. More critically, the data remediation required to move from hybrid to structured addressing takes 12–18 months for most institutions. For many teams, "later" is already past the point where orderly implementation before the November 2026 enforcement deadline is achievable. See our <a href="https://ionova.ai/blog/structured-vs-hybrid-addresses-why-its-not-either-or" style="color: #3C75B5; text-decoration: underline;">analysis of why structured vs. hybrid isn't a binary choice</a> for a fuller picture of the transition pathway.
+    </div>
+  </details>
+
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; border: 1px solid #DFE8F2; border-radius: 12px; padding: 28px; margin: 2em 0;">
+  <div style="display: flex; gap: 16px; align-items: flex-start;">
+    <div style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #5FCFD0, #43ADC1, #3C75B5); display: flex; align-items: center; justify-content: center; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 20px; color: #fff;">PD</div>
+    <div>
+      <div style="font-weight: 700; font-size: 16px; color: #0E1935;">Parth Desai</div>
+      <div style="font-size: 14px; color: #8796A7; margin-bottom: 8px;">Banking and Compliance 20022· ioNova AI</div>
+      <p style="font-size: 14px; color: #466587; line-height: 1.6; margin: 0;">Parth Desai is Founder and Chairman of ioNova AI. With over 30 years at the intersection of artificial intelligence and financial services, he has led the design and deployment of AI-driven systems across 100+ financial institutions in 55+ countries. A graduate of IIT Bombay and Georgia Tech (AI), and a research scientist under AI pioneer Roger Schank at Yale, Parth is a recognised voice on payments data quality and regulatory technology. <a href="https://ionova.ai/" style="color: #3C75B5; text-decoration: none;">About ioNova →</a></p>
+    </div>
+  </div>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree','Segoe UI',sans-serif; margin:3em 0; word-break:normal; overflow-wrap:normal; hyphens:none;">
+  <h2 style="font-family:'Outfit','Segoe UI',sans-serif; font-size:22px; font-weight:800; letter-spacing:-0.02em; color:#0E1935; margin:0 0 24px; border:none; padding:0;">
+    Continue Reading
+  </h2>
+
+  <!-- Responsive without media queries: wraps to 2/1 columns automatically -->
+  <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:stretch;">
+
+    <!-- Card 2 -->
+    <a href="https://ionova.ai/blog/structured-vs-hybrid-addresses-why-its-not-either-or"
+       style="background:#FFFFFF; border:1px solid #DFE8F2; border-radius:14px; padding:24px; text-decoration:none; display:flex; flex-direction:column; gap:8px; color:inherit;
+              flex:1 1 260px; min-width:260px; box-sizing:border-box;
+              word-break:normal; overflow-wrap:normal; hyphens:none;">
+      <span style="font-family:'Outfit','Segoe UI',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#43ADC1; word-break:keep-all; overflow-wrap:normal;">
+        Architecture
+      </span>
+      <span style="font-family:'Outfit','Segoe UI',sans-serif; font-weight:700; font-size:15px; color:#0E1935; line-height:1.35; word-break:normal; overflow-wrap:normal; hyphens:none;">
+        Structured vs. Hybrid Addresses: Why It's Not Either/Or
+      </span>
+      <span style="font-size:13px; color:#8796A7; line-height:1.6; word-break:normal; overflow-wrap:normal; hyphens:none;">
+        The industry frames this as a binary choice. The technical reality is a superset relationship — and it changes the implementation calculus entirely.
+      </span>
+      <span style="margin-top:auto; display:flex; align-items:center; gap:5px; font-family:'Outfit','Segoe UI',sans-serif; font-size:13px; font-weight:600; color:#3C75B5; word-break:keep-all; overflow-wrap:normal;">
+        Read article &rarr;
+      </span>
+    </a>
+
+    <!-- Card 3 -->
+    <a href="https://ionova.ai/blog/november-2026-the-iso-20022-deadline"
+       style="background:#FFFFFF; border:1px solid #DFE8F2; border-radius:14px; padding:24px; text-decoration:none; display:flex; flex-direction:column; gap:8px; color:inherit;
+              flex:1 1 260px; min-width:260px; box-sizing:border-box;
+              word-break:normal; overflow-wrap:normal; hyphens:none;">
+      <span style="font-family:'Outfit','Segoe UI',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#43ADC1; word-break:keep-all; overflow-wrap:normal;">
+        Deadline
+      </span>
+      <span style="font-family:'Outfit','Segoe UI',sans-serif; font-weight:700; font-size:15px; color:#0E1935; line-height:1.35; word-break:normal; overflow-wrap:normal; hyphens:none;">
+        November 2026: The ISO 20022 Deadline That Changes Everything
+      </span>
+      <span style="font-size:13px; color:#8796A7; line-height:1.6; word-break:normal; overflow-wrap:normal; hyphens:none;">
+        SWIFT stops accepting unstructured addresses. EPC schemes start rejecting. Here's the complete timeline and what your team needs to do now.
+      </span>
+      <span style="margin-top:auto; display:flex; align-items:center; gap:5px; font-family:'Outfit','Segoe UI',sans-serif; font-size:13px; font-weight:600; color:#3C75B5; word-break:keep-all; overflow-wrap:normal;">
+        Read article &rarr;
+      </span>
+    </a>
+
+    <!-- Card 4 -->
+    <a href="https://ionova.ai/blog/the-iso-20022-paradox-why-message-migration-is-the-easy-part"
+       style="background:#FFFFFF; border:1px solid #DFE8F2; border-radius:14px; padding:24px; text-decoration:none; display:flex; flex-direction:column; gap:8px; color:inherit;
+              flex:1 1 260px; min-width:260px; box-sizing:border-box;
+              word-break:normal; overflow-wrap:normal; hyphens:none;">
+      <span style="font-family:'Outfit','Segoe UI',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#43ADC1; word-break:keep-all; overflow-wrap:normal;">
+        Data Quality
+      </span>
+      <span style="font-family:'Outfit','Segoe UI',sans-serif; font-weight:700; font-size:15px; color:#0E1935; line-height:1.35; word-break:normal; overflow-wrap:normal; hyphens:none;">
+        The ISO 20022 Paradox: Why Message Migration Is the Easy Part
+      </span>
+      <span style="font-size:13px; color:#8796A7; line-height:1.6; word-break:normal; overflow-wrap:normal; hyphens:none;">
+        Perfect XML, broken data. Why format compliance without address data readiness is creating a false sense of progress — and what 30 years of migrations tells us happens next.
+      </span>
+      <span style="margin-top:auto; display:flex; align-items:center; gap:5px; font-family:'Outfit','Segoe UI',sans-serif; font-size:13px; font-weight:600; color:#3C75B5; word-break:keep-all; overflow-wrap:normal;">
+        Read article &rarr;
+      </span>
+    </a>
+
+  </div>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<!--
+  ═══════════════════════════════════════════════════════════════
+  BOTTOM CTA BAND
+  Paste this as the FINAL HTML block in Ghost Editor
+  ═══════════════════════════════════════════════════════════════
+-->
+<div style="font-family: 'Figtree', Arial, sans-serif; background: #0E1935; padding: 56px 32px; text-align: center; border-radius: 16px; margin: 48px auto 0; max-width: 720px; position: relative; overflow: hidden;">
+  <!-- Top gradient line -->
+  <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(135deg, #5FCFD0, #43ADC1, #3C75B5, #243574);"></div>
+  <h2 style="font-family: 'Outfit', Arial, sans-serif; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: #E2E8F4; margin: 0 0 14px 0; line-height: 1.25;">The November 2026 Deadline Won't Wait. <span style="background: linear-gradient(135deg, #43ADC1, #3C75B5, #243574); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Your Address Data Shouldn't Either.</span></h2>
+  <p style="font-size: 16px; color: rgba(226,232,244,0.65); margin: 0 auto 32px; max-width: 480px; line-height: 1.6;">Not sure where your address data sits on the structured/hybrid/unstructured spectrum? ioNova's Address Intelligence Platform benchmarks your current STP rate and identifies the specific gaps driving your exception queue — across 195 countries.</p>
+  <a href="https://ionova.ai/demo" style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Outfit', Arial, sans-serif; font-weight: 600; font-size: 15px; padding: 13px 28px; border-radius: 8px; background: linear-gradient(135deg, #5FCFD0, #43ADC1, #3C75B5, #243574); color: #FFFFFF; text-decoration: none; box-shadow: 0 4px 20px rgba(67,173,193,0.12), 0 0 40px rgba(95,207,208,0.05);">
+    See a Demo →
+  </a>
+</div>
+<!--kg-card-end: html-->
