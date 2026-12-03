@@ -2,7 +2,27 @@ import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
-  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  content: [
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
+    // Blog templates — their utility classes used to be generated only via the old Ghost React views
+    "./src/pages/blogs.astro",
+    "./src/pages/blog/**/*.astro",
+  ],
+  // Classes that the removed Ghost React views (src/views/Blogs.tsx, BlogPost.tsx) used to pull
+  // into the shared stylesheet. Kept so every page's CSS stays identical to before their removal.
+  safelist: [
+    "-left-4", "-right-4", "-space-x-2", "animate-spin",
+    "bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))]",
+    "bg-[url('https://grainy-gradients.vercel.app/noise.svg')]",
+    "duration-700", "ease-out", "from-blue-100/40",
+    "group-hover:-rotate-3", "group-hover:rotate-3", "group-hover:scale-110",
+    "hover:bg-slate-100", "hover:border-blue-600", "md:pb-0", "min-h-[60vh]",
+    "mix-blend-overlay", "mt-16", "opacity-[0.015]", "pb-2",
+    "shadow-blue-900/20", "shadow-blue-900/5", "via-transparent",
+  ],
   prefix: "",
   theme: {
     container: {

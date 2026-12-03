@@ -1,0 +1,307 @@
+<p>"We'll get to it after Q1."</p><p>I sat through four separate conversations with institutions in the last six weeks where I heard that exact sentence. Each time, I ask the same question: "<strong><em>Have you run the calendar math?</em></strong></p><p>The <strong>ISO 20022 deadline</strong> for structured address compliance is November 2026. That's approximately nine months from today. A typical address structuring implementation takes 10–16 weeks. Factor in vendor selection, procurement, and internal approvals, and the actual runway available right now is measured in weeks, not quarters.</p><p>This isn't a compliance project you schedule for the second half of the year. The implementation window opened this month. And it's already tighter than most payments teams realise.</p><h3 id="the-iso-20022-migration-timeline-what-actually-happened-and-whats-coming">The ISO 20022 Migration Timeline: What Actually Happened and What's Coming</h3><p>The ISO 20022 migration has unfolded across four distinct phases. Most of the industry commentary focuses on the message format transition  MT to MX. But the phase that matters most for your operations team is the one that's still ahead.</p>
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; margin: 2em 0; border: 1px solid #DFE8F2; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(14,25,53,0.05);">
+  <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+    <thead>
+      <tr style="background: #0E1935;">
+        <th style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: #FFFFFF; padding: 14px 20px; text-align: left;">Phase</th>
+        <th style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: #FFFFFF; padding: 14px 20px; text-align: left;">Date</th>
+        <th style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: #FFFFFF; padding: 14px 20px; text-align: left;">What Changed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #0E1935; font-weight: 600;">Coexistence</td>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #466587;">Mar 2023 – Nov 2025</td>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #466587;">SWIFT CBPR+ ran MT and MX side by side. Many institutions treated this as "not urgent yet."</td>
+      </tr>
+      <tr>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #0E1935; font-weight: 600;">MT End of Life</td>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #466587;">November 2025</td>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #466587;">New MT messages refused on SWIFT. MX became mandatory for cross-border payments. This already happened.</td>
+      </tr>
+      <tr style="background: #FFFBEB;">
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #0E1935; font-weight: 600;">Structured Address Enforcement</td>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #0E1935; font-weight: 600;">November 2026 <span style="display: inline-block; background: #F59E0B; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-left: 8px;">THE DEADLINE</span></td>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #92400E; font-weight: 600;">Unstructured address data stops being accepted. EPC SEPA and SWIFT CBPR+ enforce structured addressing.</td>
+      </tr>
+      <tr>
+        <td style="padding: 14px 20px; color: #0E1935; font-weight: 600;">E&amp;I Mandate</td>
+        <td style="padding: 14px 20px; color: #466587;">End 2027</td>
+        <td style="padding: 14px 20px; color: #466587;">Further tightening of data quality. Extended attributes and enrichment requirements.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!--kg-card-end: html-->
+<p>Three independent regulatory bodies converge on the same November 2026 requirement: the <a href="https://www.europeanpaymentscouncil.eu/" rel="noreferrer"><strong>European Payments Council </strong>(EPC)</a> mandates structured elements for SEPA, <a href="https://www.swift.com/standards/iso-20022/iso-20022-programme" rel="noreferrer"><strong>SWIFT CBPR+</strong></a> enforces structured addressing for cross-border payments, and <a href="https://www.bis.org/cpmi/" rel="noreferrer"><strong>CPMI/BIS</strong></a> identifies structured data as foundational to the G20 cross-border payments roadmap. (For a detailed breakdown of each body's specific requirements, see what-regulators-actually-require-epc-swift-and-cpmi-decoded</p><p>The compliance bar only rises from here. November 2026 isn't the finish line it's the enforcement starting point.<br></p><h3 id="what-happens-when-your-unstructured-addresses-stop-working">What Happens When Your Unstructured Addresses Stop Working</h3><p>When people hear "not accepted," they picture a minor inconvenience. The operational reality is considerably more severe. Here's what non-compliance actually looks like after November 2026:</p><p><strong>Payment rejection, </strong>A cross-border payment with an unstructured beneficiary address hits SWIFT CBPR+. The message is rejected or held for manual investigation. Your operations team re-formats, re-submits, explains the delay. Industry data puts the cost at <strong>$25–50 per exception</strong> and exceptions compound fast when they affect a meaningful percentage of your payment volume.</p><p><strong>STP collapse, </strong>Most institutions currently run 40–60% straight-through processing on cross-border payments. Without structured addresses, that rate drops further post-deadline. Each percentage point of STP loss translates to quantifiable cost increases. Across the industry, <a href="https://ionova.ai/address-intelligence/structured-address-value" rel="noreferrer">poor address data already costs an estimated $8–12 billion annually</a><br><br><strong>Correspondent banking risk,</strong> Correspondent banks begin declining relationships with non-compliant institutions. This is how networks enforce standards not through fines, but through access. Smaller institutions face disproportionate exposure.</p><p><strong>Sanctions screening degradation,</strong> Unstructured addresses force string-level matching against sanctions lists, producing false positive rates exceeding 95%. Structured addresses enable field-level screening matching country codes independently of street names reducing false positives by approximately 30%. For compliance teams already overwhelmed by alert volumes, this difference is operationally significant.</p><blockquote>I've watched this pattern across three decades of financial technology transitions. The institutions that wait for enforcement to become painful always spend 3–5x more than those who prepared early. Every time.<br></blockquote><h3 id="the-implementation-math-why-february-2026-is-already-the-critical-window">The Implementation Math: Why February 2026 Is Already the Critical Window<br></h3><p>This is where most institutions miscalculate. Nine months sounds like a comfortable runway until you work backwards from the deadline.</p>
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; margin: 2em 0; border: 1px solid #DFE8F2; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(14,25,53,0.05);">
+  <table style="width: 100%; border-collapse: collapse; font-size: 15px;">
+    <thead>
+      <tr style="background: #0E1935;">
+        <th style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: #FFFFFF; padding: 14px 20px; text-align: left;">Milestone</th>
+        <th style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: #FFFFFF; padding: 14px 20px; text-align: left;">Duration</th>
+        <th style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.8px; text-transform: uppercase; color: #FFFFFF; padding: 14px 20px; text-align: left;">Target Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #0E1935; font-weight: 600;">Production deployment complete</td>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #8796A7;">—</td>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #466587;">November 2026</td>
+      </tr>
+      <tr>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #0E1935; font-weight: 600;"><a href="#LINK_TO_BLOG: /blog/structured-address-implementation-effort" style="color: #3C75B5; text-decoration: none;">Implementation begins</a> (10–16 weeks)</td>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #466587;">16 weeks max</td>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #466587;">July 2026</td>
+      </tr>
+      <tr>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #0E1935; font-weight: 600;">Vendor selection &amp; procurement</td>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #466587;">8–12 weeks</td>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #466587;">April–May 2026</td>
+      </tr>
+      <tr>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #0E1935; font-weight: 600;">Internal business case &amp; approval</td>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #466587;">4–8 weeks</td>
+        <td style="padding: 14px 20px; border-bottom: 1px solid #DFE8F2; color: #466587;">February–March 2026</td>
+      </tr>
+      <tr style="background: #FFFBEB;">
+        <td style="padding: 14px 20px; color: #92400E; font-weight: 700;">Decision to act</td>
+        <td style="padding: 14px 20px; color: #92400E; font-weight: 700;">Now</td>
+        <td style="padding: 14px 20px; color: #92400E; font-weight: 700;">February 2026</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!--kg-card-end: html-->
+<p>Now layer in the compression problem. Q2 2026 brings budget cycles and competing priorities. Q3 2026  summer means reduced capacity across every institution simultaneously. And by then, every organisation that delayed will be competing for the same vendor implementation resources.</p><p>I have watched this exact dynamic play out with SEPA migration, PSD2, MiFID II, and GDPR. The playbook is the same: <strong>early movers get orderly, cost-effective implementations. Late movers get emergency programmes and premium pricing.</strong> The institutions that start in February have nine months of runway. The institutions that start in June have five months — and so does everyone else starting then.</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree','Segoe UI',sans-serif; display:flex; flex-wrap:wrap; gap:12px; margin:2em 0;">
+
+  <div style="background:#FFFFFF; border:1px solid #DFE8F2; border-radius:10px; padding:20px 16px; text-align:center;
+              flex:1 1 140px; min-width:140px; box-sizing:border-box;">
+    <div style="font-family:'Outfit','Segoe UI',sans-serif; font-size:26px; font-weight:800;
+                background:linear-gradient(135deg,#43ADC1,#3C75B5,#243574);
+                -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+                white-space:nowrap; word-break:keep-all; overflow-wrap:normal; hyphens:none; line-height:1.1;">
+      ~9&nbsp;mo
+    </div>
+    <div style="font-size:12px; color:#8796A7; margin-top:6px;">To deadline</div>
+  </div>
+
+  <div style="background:#FFFFFF; border:1px solid #DFE8F2; border-radius:10px; padding:20px 16px; text-align:center;
+              flex:1 1 140px; min-width:140px; box-sizing:border-box;">
+    <div style="font-family:'Outfit','Segoe UI',sans-serif; font-size:26px; font-weight:800;
+                background:linear-gradient(135deg,#43ADC1,#3C75B5,#243574);
+                -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+                white-space:nowrap; word-break:keep-all; overflow-wrap:normal; hyphens:none; line-height:1.1;">
+      10–16&nbsp;wk
+    </div>
+    <div style="font-size:12px; color:#8796A7; margin-top:6px;">Implementation</div>
+  </div>
+
+  <div style="background:#FFFFFF; border:1px solid #DFE8F2; border-radius:10px; padding:20px 16px; text-align:center;
+              flex:1 1 140px; min-width:140px; box-sizing:border-box;">
+    <div style="font-family:'Outfit','Segoe UI',sans-serif; font-size:26px; font-weight:800;
+                background:linear-gradient(135deg,#43ADC1,#3C75B5,#243574);
+                -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+                white-space:nowrap; word-break:keep-all; overflow-wrap:normal; hyphens:none; line-height:1.1;">
+      8–12&nbsp;wk
+    </div>
+    <div style="font-size:12px; color:#8796A7; margin-top:6px;">Procurement</div>
+  </div>
+
+  <div style="background:#FFFFFF; border:1px solid #DFE8F2; border-radius:10px; padding:20px 16px; text-align:center;
+              flex:1 1 140px; min-width:140px; box-sizing:border-box;">
+    <div style="font-family:'Outfit','Segoe UI',sans-serif; font-size:26px; font-weight:800;
+                background:linear-gradient(135deg,#43ADC1,#3C75B5,#243574);
+                -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+                white-space:nowrap; word-break:keep-all; overflow-wrap:normal; hyphens:none; line-height:1.1;">
+      4–8&nbsp;wk
+    </div>
+    <div style="font-size:12px; color:#8796A7; margin-top:6px;">Internal approval</div>
+  </div>
+
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: #FFFBEB; border: 1px solid #FDE68A; border-left: 4px solid #F59E0B; border-radius: 8px; padding: 20px 24px; margin: 2em 0;">
+  <div style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #92400E; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    The real deadline isn't November 2026
+  </div>
+  <p style="font-size: 15px; color: #92400E; margin: 0; line-height: 1.6;">The real deadline — the one that determines whether you make it — is right now. Every week of delay compresses the timeline further, increases cost, and reduces your options.</p>
+</div>
+<!--kg-card-end: html-->
+<h3 id="your-iso-20022-address-compliance-action-plan">Your ISO 20022 Address Compliance Action Plan</h3><p>Urgency without direction isn't useful. Here's a specific path forward, month by month, between now and November 2026.</p>
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; margin: 2em 0;">
+  <div style="display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start;">
+    <div style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #5FCFD0, #43ADC1, #3C75B5, #243574); color: #fff; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center;">1</div>
+    <div>
+      <strong style="color: #0E1935; display: block; margin-bottom: 4px;">Assess your current address data quality — this month.</strong>
+      <span style="color: #466587; font-size: 15px; line-height: 1.6;">How much of your cross-border payment data is unstructured? What's your current STP rate? How many address-related exceptions per month? You need a baseline before you can plan.</span>
+      <!-- REPLACE href WITH YOUR RESOURCE URL -->
+      <br><a href="#LINK_TO: /resources/iso-20022-compliance-checklist" style="color: #3C75B5; font-size: 14px; font-weight: 500; text-decoration: none;">→ Download the ISO 20022 Compliance Checklist</a>
+    </div>
+  </div>
+  <div style="display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start;">
+    <div style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #5FCFD0, #43ADC1, #3C75B5, #243574); color: #fff; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center;">2</div>
+    <div>
+      <strong style="color: #0E1935; display: block; margin-bottom: 4px;">Understand the specific requirements — March 2026.</strong>
+      <span style="color: #466587; font-size: 15px; line-height: 1.6;">EPC structured address mandates for SEPA. SWIFT CBPR+ requirements for cross-border. Your correspondent banks' individual expectations. These are not identical, and the differences matter.</span>
+      <br><a href="#LINK_TO_BLOG: /blog/what-regulators-actually-require-iso-20022-addresses" style="color: #3C75B5; font-size: 14px; font-weight: 500; text-decoration: none;">→ Read: What Regulators Actually Require</a>
+    </div>
+  </div>
+  <div style="display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start;">
+    <div style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #5FCFD0, #43ADC1, #3C75B5, #243574); color: #fff; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center;">3</div>
+    <div>
+      <strong style="color: #0E1935; display: block; margin-bottom: 4px;">Evaluate solution approaches — March to April 2026.</strong>
+      <span style="color: #466587; font-size: 15px; line-height: 1.6;">In this timeline, purpose-built address intelligence deployed as a <a href="#LINK_TO_BLOG: /blog/address-resolution-no-legacy-changes" style="color: #3C75B5; text-decoration: none;">sidecar alongside existing infrastructure</a> is the realistic option. Building in-house requires capabilities most institutions don't have: 195-country coverage, 50+ writing systems, sub-100ms latency, regulatory audit trails.</span>
+    </div>
+  </div>
+  <div style="display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start;">
+    <div style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #5FCFD0, #43ADC1, #3C75B5, #243574); color: #fff; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center;">4</div>
+    <div>
+      <strong style="color: #0E1935; display: block; margin-bottom: 4px;">Start implementation — May to June 2026 at the latest.</strong>
+      <span style="color: #466587; font-size: 15px; line-height: 1.6;">Sidecar deployment means no core banking system replacement. Pre-built connectors for MuleSoft, Volante, and Finastra. <a href="#LINK_TO_BLOG: /blog/structured-address-implementation-effort" style="color: #3C75B5; text-decoration: none;">10–16 weeks to production</a> — if you start early enough to claim a slot.</span>
+    </div>
+  </div>
+  <div style="display: flex; gap: 16px; align-items: flex-start;">
+    <div style="flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #5FCFD0, #43ADC1, #3C75B5, #243574); color: #fff; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center;">5</div>
+    <div>
+      <strong style="color: #0E1935; display: block; margin-bottom: 4px;">Test and validate across jurisdictions — ongoing through October.</strong>
+      <span style="color: #466587; font-size: 15px; line-height: 1.6;">Track structuring rates (target: 98%+). Measure STP improvement. Validate across all writing systems and address formats — not just Western European.</span>
+      <br><a href="#LINK_TO: /resources/roi-calculator" style="color: #3C75B5; font-size: 14px; font-weight: 500; text-decoration: none;">→ Calculate Your 5-Year Savings</a>
+    </div>
+  </div>
+</div>
+<!--kg-card-end: html-->
+<p>If you take one thing from this post: don't wait for Q3 to start this conversation internally. Start it this week. The calendar doesn't care about your planning cycles.<br></p>
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; margin: 2em 0;">
+  <h2 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 24px; font-weight: 700; color: #0E1935; margin: 0 0 8px 0;">Frequently Asked Questions</h2>
+
+  <details style="border-bottom: 1px solid #DFE8F2;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 600; font-size: 16px; color: #0E1935; cursor: pointer; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; align-items: center;">What is the ISO 20022 deadline for structured addresses? <span style="color: #8796A7; font-size: 20px;">▾</span></summary>
+    <p style="font-size: 15px; color: #466587; line-height: 1.7; padding: 0 0 18px 0; margin: 0;">Enforcement begins November 2026. SWIFT CBPR+ and EPC SEPA schemes will reject payment messages with improperly structured address data. Earlier milestones — coexistence from March 2023 and MT end-of-life in November 2025 — were precursors. November 2026 targets address data quality specifically.</p>
+  </details>
+
+  <details style="border-bottom: 1px solid #DFE8F2;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 600; font-size: 16px; color: #0E1935; cursor: pointer; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; align-items: center;">What happens if my bank isn't ready by November 2026? <span style="color: #8796A7; font-size: 20px;">▾</span></summary>
+    <p style="font-size: 15px; color: #466587; line-height: 1.7; padding: 0 0 18px 0; margin: 0;">Non-compliant institutions face payment rejection on the SWIFT network, collapsed straight-through processing rates, exception handling costs of $25–75 per transaction, and potential correspondent banking relationship deterioration. This is an operational consequence, not a theoretical risk.</p>
+  </details>
+
+  <details style="border-bottom: 1px solid #DFE8F2;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 600; font-size: 16px; color: #0E1935; cursor: pointer; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; align-items: center;">How long does ISO 20022 address compliance implementation take? <span style="color: #8796A7; font-size: 20px;">▾</span></summary>
+    <p style="font-size: 15px; color: #466587; line-height: 1.7; padding: 0 0 18px 0; margin: 0;">Implementation takes 10–16 weeks using a sidecar architecture that deploys alongside existing infrastructure with no core system replacement. However, institutions must also factor in 8–12 weeks for vendor evaluation and procurement, plus 4–8 weeks for internal business case approval. Working backwards from November 2026, the decision to begin must happen by February–March 2026.</p>
+  </details>
+
+  <details style="border-bottom: 1px solid #DFE8F2;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 600; font-size: 16px; color: #0E1935; cursor: pointer; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; align-items: center;">What is the difference between structured and unstructured addresses? <span style="color: #8796A7; font-size: 20px;">▾</span></summary>
+    <p style="font-size: 15px; color: #466587; line-height: 1.7; padding: 0 0 18px 0; margin: 0;">Unstructured addresses store all information in free-text blocks. Structured addresses populate specific ISO 20022 XML elements: StrtNm (street name), BldgNb (building number), TwnNm (town name), PstCd (postal code), and Ctry (country code). The November 2026 deadline mandates structured formatting for cross-border payment messages.</p>
+  </details>
+
+  <details style="border-bottom: 1px solid #DFE8F2;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 600; font-size: 16px; color: #0E1935; cursor: pointer; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; align-items: center;">Can postal APIs or LLMs handle ISO 20022 address structuring? <span style="color: #8796A7; font-size: 20px;">▾</span></summary>
+    <p style="font-size: 15px; color: #466587; line-height: 1.7; padding: 0 0 18px 0; margin: 0;">No. Postal APIs lack ISO 20022 XML output capability and primarily cover Latin-script markets. LLMs produce non-deterministic output, risk hallucinating address components, introduce latency exceeding sub-100ms payment processing requirements, and provide no regulatory audit trail. Neither is suitable for payment compliance.</p>
+  </details>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: linear-gradient(135deg, #1A1E35, #243574, #2B4E86); border-radius: 20px; padding: 48px 32px; margin: 2em 0; text-align: center; position: relative; overflow: hidden;">
+  <div style="position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 30% 50%, rgba(95,207,208,0.1), transparent 60%); pointer-events: none;"></div>
+  <h2 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 28px; font-weight: 700; color: #FFFFFF; margin: 0 0 10px 0; position: relative;">The November 2026 Deadline Won't Wait. <span style="background: linear-gradient(135deg, #5FCFD0, #8ECDF2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Your Address Data Shouldn't Either.</span></h2>
+  <p style="font-size: 15px; color: rgba(255,255,255,0.7); margin: 0 auto 24px auto; max-width: 520px; line-height: 1.6; position: relative;">Purpose-built address intelligence. 195 countries. 98%+ STP. 10–16 weeks to production.</p>
+  <a href="https://ionova.ai/demo" style="display: inline-flex; align-items: center; gap: 8px; background: #5FCFD0; color: #0E1935; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 14px; padding: 12px 28px; border-radius: 9999px; text-decoration: none; position: relative;">See a Demo →</a>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; border: 1px solid #DFE8F2; border-radius: 12px; padding: 28px; margin: 2em 0;">
+  <div style="display: flex; gap: 16px; align-items: flex-start;">
+    <div style="flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #5FCFD0, #43ADC1, #3C75B5); display: flex; align-items: center; justify-content: center; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 20px; color: #fff;">PD</div>
+    <div>
+      <div style="font-weight: 700; font-size: 16px; color: #0E1935;">Parth Desai</div>
+      <div style="font-size: 14px; color: #8796A7; margin-bottom: 8px;">Banking and Compliance, ISO 20022· ioNova AI</div>
+      <p style="font-size: 14px; color: #466587; line-height: 1.6; margin: 0;">Parth Desai is Founder and Chairman of ioNova AI. With over 30 years at the intersection of artificial intelligence and financial services, he has led the design and deployment of AI-driven systems across 100+ financial institutions in 55+ countries. A graduate of IIT Bombay and Georgia Tech (AI), and a research scientist under AI pioneer Roger Schank at Yale, Parth is a recognised voice on payments data quality and regulatory technology. <a href="https://ionova.ai/" style="color: #3C75B5; text-decoration: none;">About ioNova →</a></p>
+    </div>
+  </div>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree','Segoe UI',sans-serif; margin:3em 0; word-break:normal; overflow-wrap:normal; hyphens:none;">
+  <h2 style="font-family:'Outfit','Segoe UI',sans-serif; font-size:22px; font-weight:800; letter-spacing:-0.02em; color:#0E1935; margin:0 0 24px; border:none; padding:0;">
+    Continue Reading
+  </h2>
+
+  <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:stretch;">
+
+    <!-- Card 1 -->
+    <a href="https://ionova.ai/blog/what-regulators-actually-require-iso-20022-addresses"
+       style="background:#FFFFFF; border:1px solid #DFE8F2; border-radius:14px; padding:24px; text-decoration:none; color:inherit;
+              display:flex; flex-direction:column; gap:8px; box-sizing:border-box;
+              flex:1 1 260px; min-width:260px;
+              word-break:normal; overflow-wrap:normal; hyphens:none;">
+      <span style="font-family:'Outfit','Segoe UI',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#43ADC1; white-space:nowrap;">
+        Regulation
+      </span>
+      <span style="font-family:'Outfit','Segoe UI',sans-serif; font-weight:700; font-size:15px; color:#0E1935; line-height:1.35; word-break:normal; overflow-wrap:normal; hyphens:none;">
+        What Regulators Actually Require: EPC, SWIFT, and CPMI Decoded
+      </span>
+      <span style="font-size:13px; color:#8796A7; line-height:1.6; word-break:normal; overflow-wrap:normal; hyphens:none;">
+        The specific field requirements behind the mandates — and what "compliant" actually means for each standards body.
+      </span>
+      <span style="margin-top:auto; display:flex; align-items:center; gap:5px; font-family:'Outfit','Segoe UI',sans-serif; font-size:13px; font-weight:600; color:#3C75B5; white-space:nowrap;">
+        Read article &rarr;
+      </span>
+    </a>
+
+    <!-- Card 2 -->
+    <a href="https://ionova.ai/blog/structured-vs-hybrid-addresses-why-its-not-either-or"
+       style="background:#FFFFFF; border:1px solid #DFE8F2; border-radius:14px; padding:24px; text-decoration:none; color:inherit;
+              display:flex; flex-direction:column; gap:8px; box-sizing:border-box;
+              flex:1 1 260px; min-width:260px;
+              word-break:normal; overflow-wrap:normal; hyphens:none;">
+      <span style="font-family:'Outfit','Segoe UI',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#43ADC1; white-space:nowrap;">
+        Architecture
+      </span>
+      <span style="font-family:'Outfit','Segoe UI',sans-serif; font-weight:700; font-size:15px; color:#0E1935; line-height:1.35; word-break:normal; overflow-wrap:normal; hyphens:none;">
+        Structured vs. Hybrid Addresses: Why It's Not Either/Or
+      </span>
+      <span style="font-size:13px; color:#8796A7; line-height:1.6; word-break:normal; overflow-wrap:normal; hyphens:none;">
+        The industry frames this as a binary choice. The technical reality is a superset relationship — and it changes the implementation calculus entirely.
+      </span>
+      <span style="margin-top:auto; display:flex; align-items:center; gap:5px; font-family:'Outfit','Segoe UI',sans-serif; font-size:13px; font-weight:600; color:#3C75B5; white-space:nowrap;">
+        Read article &rarr;
+      </span>
+    </a>
+
+    <!-- Card 3 -->
+    <a href="https://ionova.ai/blog/the-iso-20022-paradox-why-message-migration-is-the-easy-part"
+       style="background:#FFFFFF; border:1px solid #DFE8F2; border-radius:14px; padding:24px; text-decoration:none; color:inherit;
+              display:flex; flex-direction:column; gap:8px; box-sizing:border-box;
+              flex:1 1 260px; min-width:260px;
+              word-break:normal; overflow-wrap:normal; hyphens:none;">
+      <span style="font-family:'Outfit','Segoe UI',sans-serif; font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#43ADC1; white-space:nowrap;">
+        Data Quality
+      </span>
+      <span style="font-family:'Outfit','Segoe UI',sans-serif; font-weight:700; font-size:15px; color:#0E1935; line-height:1.35; word-break:normal; overflow-wrap:normal; hyphens:none;">
+        The ISO 20022 Paradox: Why Message Migration Is the Easy Part
+      </span>
+      <span style="font-size:13px; color:#8796A7; line-height:1.6; word-break:normal; overflow-wrap:normal; hyphens:none;">
+        Perfect XML, broken data. Why format compliance without address data readiness is creating a false sense of progress — and what 30 years of migrations tells us happens next.
+      </span>
+      <span style="margin-top:auto; display:flex; align-items:center; gap:5px; font-family:'Outfit','Segoe UI',sans-serif; font-size:13px; font-weight:600; color:#3C75B5; white-space:nowrap;">
+        Read article &rarr;
+      </span>
+    </a>
+
+  </div>
+</div>
+<!--kg-card-end: html-->
+<p></p><p></p><p></p>

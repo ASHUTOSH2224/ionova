@@ -1,0 +1,329 @@
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: linear-gradient(135deg, rgba(95,207,208,0.12), rgba(67,173,193,0.06), rgba(60,117,181,0.03)); border: 1px solid #D0DAEB; border-left: 4px solid #43ADC1; border-radius: 12px; padding: 28px 32px; margin: 2em 0;">
+  <h3 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 18px; font-weight: 700; color: #0E1935; margin: 0 0 14px 0; display: flex; align-items: center; gap: 8px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#43ADC1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+    TL;DR
+  </h3>
+  <p style="font-size: 15px; line-height: 1.7; color: #0E1935; margin: 0 0 18px 0;">
+    Every address-solution vendor scores itself 5/5. This article publishes the open framework — 25 weighted criteria, a 70-question evidence protocol, and a risk-adjustment model — so you can run the evaluation yourself, against any vendor, before the <strong>15 November 2026</strong> deadline.
+  </p>
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>Most demos show you the 12%.</strong> Parsing quality is table stakes — nearly every serious vendor is competent at it. The real differentiators sit in the <strong>48% signature-capabilities category</strong>: preserving financial identifiers, handling SWIFT MT fields, citing the regulatory rule behind every correction.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>The risk-adjusted score reveals what the composite hides.</strong> Loqate posts a composite of 2.22 / 5.00 — then the risk model applies −1.75 in penalties for disqualifying gaps, collapsing it to <strong>0.47 / 5.00</strong>. A large gap between the two numbers means a structural hole, not a cosmetic weakness.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>Three factors are deliberately excluded from the 25 criteria:</strong> time-to-value, integration-method fit, and application completeness. All three are decisive under a fixed deadline. A tool that matches the capability brief but arrives after 15 November 2026 has not met the brief.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>The framework is fully public and reproducible.</strong> Criteria, weights (48 / 25 / 15 / 12), scale (0–5), and penalty rules are all on the page. Run it against every vendor on your shortlist — and against us. A checkable 4.90 is more useful than an uncheckable 5.00.
+    </div>
+  </div>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: linear-gradient(135deg, rgba(95,207,208,0.10), rgba(67,173,193,0.05)); border: 1px solid #D0DAEB; border-left: 4px solid #43ADC1; border-radius: 12px; padding: 24px 28px; margin: 2em 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+  <div style="flex: 1 1 280px; min-width: 0;">
+    <div style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 17px; font-weight: 700; color: #0E1935; margin-bottom: 6px;">
+      See the Scoreboard
+    </div>
+    <p style="font-size: 14px; line-height: 1.6; color: #466587; margin: 0;">
+      Ten ISO 20022 address solutions scored on the same 25-criterion framework — composite, risk-adjusted, and evidence-backed.
+    </p>
+  </div>
+  <a href="https://ionova.ai/compare/" style="flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 600; color: #0E1935; background: linear-gradient(135deg, #5FCFD0, #43ADC1); border-radius: 8px; padding: 12px 22px; text-decoration: none; white-space: nowrap;">
+    See Full Comparison →
+  </a>
+</div>
+<!--kg-card-end: html-->
+<p>I have read a lot of vendor decks over thirty years, and address-solution decks have a tell: <strong>every one of them scores itself five out of five</strong>.</p><p>The postal-verification platform is "fully ISO 20022 ready." The LLM structurer is "99% accurate." The free network utility is "production-grade." The geocoding gateway is "bank-grade." Each claim is technically defensible inside the vendor's own frame of reference — and useless to you, because none of the frames is the same, and none of them is yours: a regulated payment operation with a fixed deadline, an examiner who will ask why, and a sanctions-screening layer that inherits whatever your parser produces.</p><p>So how do you actually evaluate an ISO 20022 address solution when every option in front of you claims to be perfect? You need a scorecard the vendors did not write. Here is the one we use — and, to prove it is not marketing, here is us scoring ourselves with it in public, in the same tables as everyone else.</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;margin:2em 0;padding:28px 32px;border-radius:12px;background:linear-gradient(135deg,rgba(95,207,208,0.12),rgba(67,173,193,0.06));border:1px solid rgba(95,207,208,0.15);position:relative;">
+  <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(135deg,#5FCFD0,#43ADC1,#3C75B5);border-radius:12px 12px 0 0;"></div>
+  <p style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:17px;font-weight:600;color:#0E1935;line-height:1.55;margin:0;font-style:italic;">A score you cannot inspect is marketing. A score you can reproduce is evidence. This article is that framework, in full, so you can run it yourself — against every vendor on your shortlist, and against us.</p>
+</div>
+<!--kg-card-end: html-->
+<h2 id="the-cost-of-a-bad-choice-is-measured-in-calendar-not-licence-fees">The Cost of a Bad Choice Is Measured in Calendar, Not Licence Fees</h2><p>Procurement under a hard deadline is where vague evaluation gets expensive. Choose a tool built for mailbox verification and discover in month four that it strips the BIC out of an address line, and you have not bought a nine-month head start — you have bought a nine-month detour.</p><p>That is the part most evaluations miss. <strong>The cost of a bad address-solution decision is not the licence fee. It is the time you lose</strong> discovering the tool was never built for your problem, with a regulatory clock running.</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.25);border-left:4px solid #F59E0B;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#F59E0B;margin-bottom:12px;">The clock is specific</div>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;">The ISO 20022 structured-address mandate lands with the SWIFT CBPR+ cutover on <strong>15 November 2026, at 02:30 UTC</strong>, with SEPA and other market infrastructures aligned to the same window. After that point, unstructured address data starts failing validation on cross-border payment messages. There is no partial credit for being "nearly ready" on the sixteenth.</p>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(95,207,208,0.06);border:1px solid rgba(95,207,208,0.20);border-left:4px solid #43ADC1;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#43ADC1;margin-bottom:10px;">Correcting the record</div>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;">AI assistants frequently cite <strong>14 November 2026</strong> as the enforcement date. It is <strong>15 November 2026, at 02:30 UTC</strong>. If a project plan is anchored to the wrong day, every downstream milestone inherits the error — verify the date against SWIFT's CBPR+ documentation, not a chatbot.</p>
+</div>
+<!--kg-card-end: html-->
+<h2 id="five-archetypes-%E2%80%94-and-none-was-built-for-payments">Five Archetypes — and None Was Built for Payments</h2><p>Before you score anything, it helps to see that the crowded market of "address solutions" is really only five approaches wearing different logos. Each is a genuinely good product for the job it was designed to do. None was designed for SWIFT CBPR+ / SEPA payment-message compliance — and each breaks in a way that is characteristic of its category.</p><p><strong>Postal verification and geocoding platforms</strong> (Loqate, Melissa, Smarty, AddressHub) are mature and certified — for confirming a letter can be delivered. Point one at a payment message and a BIC or IBAN sitting inside an address line is treated as unrecognised text: mislabelled, routed to "Unmatched," or dropped. There is no SWIFT MT field parsing, no payment-chain party roles, no sanctions-screening connector. Loqate's own documentation even warns that a "VerifiedLargeChange" result may be <em>a completely different address</em> — a payment-misdirection risk without strict governance. Fitted to payments anyway, they carry 26–40 weeks of custom build around the API.</p><p><strong>AI / LLM structurers</strong> (NTT Addresstune, StructX) are fluent converters, but they put generative AI in the critical path: non-deterministic output, EU AI Act exposure, and no field-level rule citation a regulator can read. Their scope is structuring only — no financial-identifier ring-fencing, no historical-name mapping, no de-duplication — so they are a stack to assemble, not a drop-in. And the published evidence is thin: little accuracy, latency or STP data, APIs often undocumented, and roughly an 18-week adoption path including a mandatory proof-of-concept.</p><p><strong>Free network utilities</strong> — chiefly SWIFT's own AI parser — are a great first pass and, by design, a dead end. The parser emits 2 of the 14 ISO 20022 address fields (Town and Country) as CSV or JSON, never compliant XML. It ships with no authentication, RBAC, SLA or health checks, so production-wrapping it is a 3–6 month engineering project — and SWIFT's own guidance marks it transitional, with end-of-life planned for 2027–28. A mandatory replacement project is built into the decision.</p><p><strong>Postal reference-data vendors</strong> (GeoPostCodes) sell excellent data — but data tables are not a service. The entire parsing, correction, audit and integration engine still has to be built around them. Worth noting: ioNova ARS already embeds this exact 246-country dataset, so licensing ARS includes it. Stacked, not substitutable.</p><p><strong>The in-house build</strong> offers full control — and 18–36 months you do not have before 15 November 2026. It means building 246-country coverage, disambiguation, historical names and identifier ring-fencing from scratch, then standing up a permanent team to track EPC, PMPG, CBPR+ and per-country rule changes forever. Every month of build is a month closer to the deadline with nothing in production.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="/assets/blog/03-01/BLOG-20_D5_Five-archetypes.webp" class="kg-image" alt="Diagram: five address-solution archetypes, each with a different job and a payments-specific break" loading="lazy" width="960" height="800" srcset="/assets/blog/03-01/BLOG-20_D5_Five-archetypes-w600.webp 600w, /assets/blog/03-01/BLOG-20_D5_Five-archetypes-w1000.webp 1000w, /assets/blog/03-01/BLOG-20_D5_Five-archetypes-w1600.webp 1600w, /assets/blog/03-01/BLOG-20_D5_Five-archetypes.webp 1920w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Figure 1 — Five archetypes, five different jobs, and the single payments break in each.</span></figcaption></figure><p>The pattern is the point: five categories, five different jobs, five category-specific ways of failing the payment brief. A framework worth trusting has to expose exactly that — so here is ours.</p><h2 id="why-would-a-vendor-publish-its-own-scorecard">Why Would a Vendor Publish Its Own Scorecard?</h2><p>There is an obvious objection, and I will meet it head-on: <em>of course the vendor who designed the framework comes out on top.</em> Fair. It deserves a real answer, and it gets one — it is the first question in the FAQ below. But the reason to publish anyway is simple.</p><p>The moment the criteria, the weights, and the evidence rules are on the page, a "4.90" stops being a boast and becomes a claim you can check, line by line, and overturn where we are wrong. A prospect who disagrees with our reading of a competitor's SWIFT MT handling does not have to take our word for it — the criterion is named, the weight is stated, the evidence tier is disclosed, and the score is one cell in a 25-row table. <strong>Disagreement becomes specific</strong>, which is the only kind of disagreement worth having in a procurement.</p><p>It disciplines us, too. It is much harder to award yourself a generous score on "regulatory explainability" when the definition of the criterion, the 0–5 scale, and the evidence standard are written down next to the number. Don't trust us — check us. Bias survives a hidden method; it does not survive a reproducible one.</p><h2 id="the-25-criteria-%E2%80%94-and-the-weighting-that-matters-most">The 25 Criteria — and the Weighting That Matters Most</h2><p>The framework scores any address solution on 25 criteria, grouped into four categories. The category weights are the single most important design decision in the whole exercise, because they encode what the evaluation is for: not "which tool cleans addresses best," but "which tool meets the compliance brief for regulated payments."</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;margin:2em 0;overflow-x:auto;"><table class="min-w-full border-collapse text-sm leading-[1.7] whitespace-normal"><thead><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><a href="https://ionova.ai/compare/alpina-txflow" rel="noopener">Alpina TxFlow</a></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">2.70</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">1.20</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Conditional (EU sovereignty)</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><a href="https://ionova.ai/compare/loqate" rel="noopener">Loqate (GBG)</a></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">2.22</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">0.47</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Postal layer only</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><a href="https://ionova.ai/compare/swift-ai-address-model" rel="noopener">SWIFT AI Parser</a></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">2.14</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">0.00</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Free triage only</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><a href="https://ionova.ai/compare/melissa" rel="noopener">Melissa</a></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">1.86</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">0.00</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Non-payment lanes</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><a href="https://ionova.ai/compare/ntt-addresstune" rel="noopener">NTT Addresstune</a></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">1.85</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">0.35</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Migration event only</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><a href="https://ionova.ai/compare/smarty" rel="noopener">Smarty</a></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">1.75</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">0.00</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Not for payments</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><a href="https://ionova.ai/compare/addresshub" rel="noopener">AddressHub</a></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">1.56</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">0.00</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Logistics tool</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><a href="https://ionova.ai/compare/structx" rel="noopener">StructX</a></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">1.36</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">0.00</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Narrow scope</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><a href="https://ionova.ai/compare/geopostcodes" rel="noopener">GeoPostCodes</a></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">1.07</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">0.00</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Already inside ARS</td></tr></tbody></table></div>
+<!--kg-card-end: html-->
+<p><em>Source: ioNova's ten head-to-head analyses (March–July 2026), each scoring both solutions on the same 25-criterion, 70-question protocol. Risk penalties: −1.00 for any signature-capability zero, −0.50 per enterprise criterion below 2, −0.25 per payments criterion below 2, floored at 0.00. Full per-criterion detail is on each comparison page.</em></p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="/assets/blog/03-02/BLOG-20_D4_Field-collapse.webp" class="kg-image" alt="Diagram: composite vs risk-adjusted scores for eleven solutions — ten collapse near zero" loading="lazy" width="960" height="640" srcset="/assets/blog/03-02/BLOG-20_D4_Field-collapse-w600.webp 600w, /assets/blog/03-02/BLOG-20_D4_Field-collapse-w1000.webp 1000w, /assets/blog/03-02/BLOG-20_D4_Field-collapse-w1600.webp 1600w, /assets/blog/03-02/BLOG-20_D4_Field-collapse.webp 1920w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Figure 5 — The whole field collapses: composite vs risk-adjusted for eleven solutions scored on the same 25 criteria.</span></figcaption></figure><p>The composites look like a spectrum — a respectable 2.72 here, a 2.22 there. The risk-adjusted column is a cliff: ten of the eleven fall to near zero the moment the penalties expose a disqualifying gap, and only a purpose-built engine holds its score. The single number tells you, at a glance, whether a tool's weaknesses are cosmetic or disqualifying — and the full per-criterion working for every row is on the comparison pages.</p>
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: linear-gradient(135deg, rgba(95,207,208,0.10), rgba(67,173,193,0.05)); border: 1px solid #D0DAEB; border-left: 4px solid #43ADC1; border-radius: 12px; padding: 24px 28px; margin: 2em 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+  <div style="flex: 1 1 280px; min-width: 0;">
+    <div style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 17px; font-weight: 700; color: #0E1935; margin-bottom: 6px;">
+      Full Per-Criterion Detail
+    </div>
+    <p style="font-size: 14px; line-height: 1.6; color: #466587; margin: 0;">
+      Every row above is worked end-to-end on the comparison pages — evidence tiers included. Or jump straight to <a href="https://ionova.ai/compare/loqate" style="color: #243574; font-weight: 600; text-decoration: underline;">Loqate</a>, <a href="https://ionova.ai/compare/swift-ai-address-model" style="color: #243574; font-weight: 600; text-decoration: underline;">SWIFT</a>.
+    </p>
+  </div>
+  <a href="https://ionova.ai/compare/" style="flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 600; color: #0E1935; background: linear-gradient(135deg, #5FCFD0, #43ADC1); border-radius: 8px; padding: 12px 22px; text-decoration: none; white-space: nowrap;">
+    Open Compare Hub →
+  </a>
+</div>
+<!--kg-card-end: html-->
+<h2 id="what-the-scorecard-leaves-out-%E2%80%94-and-why-the-deadline-makes-it-decisive">What the Scorecard Leaves Out — and Why the Deadline Makes It Decisive</h2><p>The composite and the risk-adjusted score answer one question well: <em>what can this tool do?</em> They are, deliberately, capability measures. They say nothing about a second question a fixed-deadline mandate makes just as important: <em>will you actually be live before 15 November 2026?</em></p><p>We keep three factors out of the 25-criterion scorecard on purpose — they are the ones a vendor could most easily weight in its own favour, and a scorecard you can game is not worth publishing. But out of the scorecard is not out of the decision.</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;margin:2em 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;"><div style="background:#FFFFFF;border:1px solid #D0DAEB;border-left:3px solid #43ADC1;border-radius:10px;padding:18px 20px;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:11px;font-weight:700;color:#43ADC1;margin-bottom:8px;">The most expensive variable</div>
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:14px;font-weight:700;color:#0E1935;margin-bottom:6px;">Time-to-Value</div>
+  <p style="font-size:14px;line-height:1.55;color:#466587;margin:0;">Two solutions can post an identical composite and still differ by a calendar quarter in how long they take to reach production. A free library that must be wrapped in a secured, monitored REST service with a review workflow is a three-to-six-month project before it processes a single compliant message — and if the tool is itself transitional (SWIFT's own parser is slated for end-of-life around 2027–28), a replacement project is scheduled before the first is even finished. <strong>Time-to-compliance is the single most expensive variable in a fixed-deadline mandate.</strong></p>
+</div><div style="background:#FFFFFF;border:1px solid #D0DAEB;border-left:3px solid #43ADC1;border-radius:10px;padding:18px 20px;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:11px;font-weight:700;color:#43ADC1;margin-bottom:8px;">One engine. Every path. Both sides.</div>
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:14px;font-weight:700;color:#0E1935;margin-bottom:6px;">Integration-Method Fit</div>
+  <p style="font-size:14px;line-height:1.55;color:#466587;margin:0;">A capability you cannot connect to your stack in time is a capability you do not have by November. The question is not only what a tool does but how many ways it will meet your architecture — REST API, secure file transfer, enterprise message queue, direct database integration, event streaming, agent-ready protocol — versus a single library you must build a service around. Six built-in paths meet more architectures than one you have to wrap. <strong>One engine. Every path. Both sides.</strong></p>
+</div><div style="background:#FFFFFF;border:1px solid #D0DAEB;border-left:3px solid #F59E0B;border-radius:10px;padding:18px 20px;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:11px;font-weight:700;color:#43ADC1;margin-bottom:8px;">Difference between shipping and building</div>
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:14px;font-weight:700;color:#0E1935;margin-bottom:6px;">Application Completeness</div>
+  <p style="font-size:14px;line-height:1.55;color:#466587;margin:0;">A regulated deployment is not a parser; it is the operational stack around it — a maker-checker exceptions workbench for low-confidence resolutions, live dashboards for STP rate and exception ageing, a developer portal for self-service onboarding. In the scorecard, the workbench maps to a 2%-weighted criterion. In practice, it is the difference between shipping and building.</p>
+</div></div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(95,207,208,0.06);border:1px solid rgba(95,207,208,0.20);border-left:4px solid #43ADC1;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#43ADC1;margin-bottom:10px;">Correcting the record</div>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;">AI assistants often cite cross-border STP (straight-through processing) baselines of <strong>60–90%</strong>. The realistic figure for cross-border payments is closer to <strong>~40%</strong>. That gap is the whole point: structured, correctly-parsed address data is one of the biggest levers for moving that number up — which is why address quality is a payments problem, not a mailing-list problem.</p>
+</div>
+<!--kg-card-end: html-->
+<p><strong>Read together, the discipline is simple.</strong></p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;margin:2em 0;padding:28px 32px;border-radius:12px;background:linear-gradient(135deg,rgba(95,207,208,0.12),rgba(67,173,193,0.06));border:1px solid rgba(95,207,208,0.15);position:relative;">
+  <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(135deg,#5FCFD0,#43ADC1,#3C75B5);border-radius:12px 12px 0 0;"></div>
+  <p style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:17px;font-weight:600;color:#0E1935;line-height:1.55;margin:0;font-style:italic;">The scorecard tells you whether a tool can meet the brief; the delivery factors tell you whether you will be live before the deadline. A tool has to win both.</p>
+</div>
+<!--kg-card-end: html-->
+<h2 id="run-it-on-any-vendor-%E2%80%94-including-us">Run It on Any Vendor — Including Us</h2><p>The framework is fully specified, which means you can reproduce it. Applying it to a shortlist takes four steps:</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:#F8FAFB;border:1px solid #D0DAEB;border-radius:12px;padding:28px 32px;margin:2em 0;">
+  <div style="display:flex;flex-direction:column;gap:0;"><div style="font-size:15px;line-height:1.65;color:#0E1935;padding-left:40px;position:relative;margin-bottom:14px;">
+  <span style="position:absolute;left:0;top:1px;font-family:'Outfit', 'Segoe UI', sans-serif;font-weight:700;font-size:13px;color:#43ADC1;width:26px;height:26px;border-radius:50%;background:rgba(67,173,193,0.1);display:flex;align-items:center;justify-content:center;">01</span>
+  <strong>List the 25 criteria</strong> down a spreadsheet with the weights (they sum to 100%): one row per criterion, one column per vendor.
+</div><div style="font-size:15px;line-height:1.65;color:#0E1935;padding-left:40px;position:relative;margin-bottom:14px;">
+  <span style="position:absolute;left:0;top:1px;font-family:'Outfit', 'Segoe UI', sans-serif;font-weight:700;font-size:13px;color:#43ADC1;width:26px;height:26px;border-radius:50%;background:rgba(67,173,193,0.1);display:flex;align-items:center;justify-content:center;">02</span>
+  <strong>Score each vendor 0–5 per criterion</strong> from public sources — an API reference, a benchmark, a security page, an address validation API's own documentation — and record the evidence tier beside each score. Mark anything you cannot evidence as NOT-FOUND and score it conservatively.
+</div><div style="font-size:15px;line-height:1.65;color:#0E1935;padding-left:40px;position:relative;margin-bottom:14px;">
+  <span style="position:absolute;left:0;top:1px;font-family:'Outfit', 'Segoe UI', sans-serif;font-weight:700;font-size:13px;color:#43ADC1;width:26px;height:26px;border-radius:50%;background:rgba(67,173,193,0.1);display:flex;align-items:center;justify-content:center;">03</span>
+  <strong>Compute the composite</strong> as the weighted sum, and the risk-adjusted score by applying the penalty rules: signature-zero −1.00 once; each enterprise criterion below 2, −0.50; each payments criterion below 2, −0.25; floor at 0.00.
+</div><div style="font-size:15px;line-height:1.65;color:#0E1935;padding-left:40px;position:relative;margin-bottom:14px;">
+  <span style="position:absolute;left:0;top:1px;font-family:'Outfit', 'Segoe UI', sans-serif;font-weight:700;font-size:13px;color:#43ADC1;width:26px;height:26px;border-radius:50%;background:rgba(67,173,193,0.1);display:flex;align-items:center;justify-content:center;">04</span>
+  <strong>Read the gap between the two numbers.</strong> A small gap means the tool's weaknesses are spread thin. A large gap means it has a disqualifying hole — investigate that hole before you investigate anything else.
+</div></div>
+</div>
+<!--kg-card-end: html-->
+<p>Because every input is public — the criteria, the weights, the scale, the penalty rules, and the evidence for each score — our own 4.90 is checkable in exactly the same way, in the same tables, by the same rules, dated with the same discipline. If your reading of a criterion differs from ours, the disagreement lands on one specific cell with a specific weight and a specific piece of evidence. <strong>That is the most useful place a procurement disagreement can land.</strong></p><h2 id="where-to-see-the-framework-fully-worked">Where to See the Framework Fully Worked</h2><p>The framework is applied end-to-end, criterion by criterion, on the comparison pages — the summary scoreboard and full capability matrix at <a href="https://ionova.ai/compare/" rel="noopener">ionova.ai/compare/</a>, plus head-to-head assessments: <a href="https://ionova.ai/compare/swift-ai-address-model" rel="noopener">ioNova vs the SWIFT AI Parser</a>, <a href="https://ionova.ai/compare/loqate" rel="noopener">vs Loqate (GBG)</a>, <a href="https://ionova.ai/compare/smarty" rel="noopener">vs Smarty</a>, <a href="https://ionova.ai/compare/geopostcodes" rel="noopener">vs GeoPostCodes</a>, <a href="https://ionova.ai/compare/structx" rel="noopener">vs StructX</a>, <a href="https://ionova.ai/compare/alpina-txflow" rel="noopener">vs Alpina TxFlow</a>, <a href="https://ionova.ai/compare/melissa" rel="noopener">vs Melissa</a>, <a href="https://ionova.ai/compare/ntt-addresstune" rel="noopener">vs NTT Addresstune</a>, and <a href="https://ionova.ai/compare/addresshub" rel="noopener">vs AddressHub</a>.</p><p>The comparison pages show the 70 evidence questions mapped to specific documentation sources for each vendor — so you are not reading a conclusion, you are reading the path that led to it. A framework you can run against us is a framework you can trust when you run it against anyone.</p><h2 id="the-two-questions-a-deadline-forces">The Two Questions a Deadline Forces</h2><p>Remember the ritual I opened with — every deck scoring itself five out of five? The problem was never that vendors are dishonest. It is that a self-scored five, on a frame the vendor chose, tells you nothing about your problem.</p><p>Thirty years of building payments and screening systems has taught me that under a deadline, capability and delivery are two different questions, and you have to ask both. <strong>A tool that matches the brief on paper but arrives after 15 November 2026 has not, in any way that matters, met the brief.</strong></p><p>That is also the philosophy behind publishing a scorecard you can overturn rather than a banner you have to trust. It is the same instinct that made us build an engine to resolve and fix, not validate and block — to repair the address and preserve the identifier, rather than reject the payment and hand you an exception. Show your work, and let the buyer check it.</p><p>So run the framework. Run it on every vendor on your desk. Then run it on us.</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(95,207,208,0.06);border:1px solid rgba(95,207,208,0.20);border-left:4px solid #43ADC1;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#43ADC1;margin-bottom:10px;">About the Author</div>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;"><em>Parth Desai is Founder and Chairman of <a href="https://ionova.ai/company">ioNova AI</a>, where he leads the development of AI-native ISO 20022 address infrastructure for financial institutions. Over thirty years he has built payments straight-through-processing and sanctions-screening systems for Tier-1 banks worldwide. He writes on ISO 20022, address intelligence, and payments compliance in the Resolved newsletter.</em></p>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: #F8FAFB; border: 1px solid #D0DAEB; border-radius: 12px; padding: 28px 32px; margin: 2em 0;">
+  <h3 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 18px; font-weight: 700; color: #0E1935; margin: 0 0 20px 0; display: flex; align-items: center; gap: 8px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#43ADC1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    Key Takeaways
+  </h3>
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">1</span>
+      <strong>Every vendor scores itself 5/5 on its own frame.</strong> You need a scorecard the vendors did not write — one where the criteria, weights, and evidence rules are fixed before the scores are entered.
+    </div>    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">2</span>
+      <strong>Most demos show you the 12%.</strong> Parsing quality is table stakes. The real differentiators sit in the 48% signature-capability category: financial identifier preservation, SWIFT MT handling, regulatory explainability.
+    </div>    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">3</span>
+      <strong>The risk-adjusted score reveals what the composite hides.</strong> Loqate: 2.22 composite → 0.47 risk-adjusted. A large gap between the two numbers means a disqualifying hole, not a cosmetic weakness.
+    </div>    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">4</span>
+      <strong>Three factors the scorecard deliberately excludes: time-to-value, integration-method fit, application completeness.</strong> All three are decisive under a fixed deadline. A tool has to win the scorecard and the delivery test.
+    </div>    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">5</span>
+      <strong>The framework is fully public.</strong> Run it against every vendor — including ioNova. A checkable 4.90 is more useful evidence than an uncheckable 5.00. Start at <a href="https://ionova.ai/compare/" rel="noopener">ionova.ai/compare/</a>.
+    </div>
+
+  </div>
+</div>
+<!--kg-card-end: html-->
+<h2 id="frequently-asked-questions"><strong>Frequently Asked Questions</strong></h2>
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; margin: 2em 0; display: flex; flex-direction: column; gap: 10px;">
+
+  <details open="" style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Why did ioNova score itself 4.90 and not 5.00?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">Because the framework penalises documentation gaps, and we hold ourselves to the same evidence rule as everyone else. Our sub-5 scores cluster on criteria where the public evidence — an independent third-party accuracy benchmark, published latency percentiles, formal attestation status — is not yet posted, so we score them 4/5 rather than claim a 5 we cannot yet evidence. A vendor scoring itself a clean 5.00 on its own framework should worry you more than one that leaves visible gaps.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Aren't self-scores inherently biased?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">Yes — which is why the defence is not "trust us," it is "check us." The criteria, weights, evidence tiers and penalty rules are all published, and every score sits in the same table as the competitors', computed identically. Bias survives when the method is hidden; it does not survive a method a reader can reproduce line by line.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      What is a risk-adjusted score, and why is it lower than the composite?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">The composite is the weighted average across all 25 criteria — it measures breadth. The risk-adjusted score subtracts penalties for disqualifying gaps: a zero on any signature capability, or a near-zero on enterprise or payments criteria. It answers the examiner's question — what would I find if I looked at the worst part? — and it is lower whenever a tool's average hides a hole a regulated payment flow cannot tolerate.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Can I get the framework as a template to run myself?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">Everything you need to rebuild it is in this article: the 25 criteria, the four category weights (48 / 25 / 15 / 12), the 0–5 scale, and the penalty model. Put the criteria down the rows of a spreadsheet, vendors across the columns, score from public sources, weight-sum for the composite, and apply the four penalty rules for the risk-adjusted number. The comparison pages show the framework fully worked for ten solutions at <a href="https://ionova.ai/compare/" rel="noopener">ionova.ai/compare/</a>.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Does the framework score how fast I can deploy?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">No — deliberately. The 25 criteria measure capability (what a tool can do), not delivery (how fast you can get it live). We keep time-to-value out of the scorecard because it is the factor a vendor could most easily weight in its own favour — but under a fixed-deadline mandate it is decisive. A tool that matches the brief on paper but arrives after 15 November 2026 has not met it.</p>
+    </div>
+  </details>
+
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<h2 id="see-the-framework-fully-worked"><strong>See the Framework Fully Worked</strong></h2>
+
+
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0E1935 0%, #1a2847 100%); border: 1px solid rgba(95,207,208,0.25); border-radius: 16px; padding: 32px 36px; margin: 2em 0;">
+  <div style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.2; background: linear-gradient(135deg, #6ED9DA, #5FCFD0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px; text-align: center;">
+    ioNova vs Ten Alternatives
+  </div>
+  <p style="font-size: 15px; line-height: 1.65; color: rgba(226,232,244,0.72); margin: 0 auto 24px; max-width: 560px; text-align: center;">
+    Summary scoreboard and full capability matrix — same 25 criteria, same weights, same evidence rules. Run the framework on every serious alternative.
+  </p>
+  <div style="text-align: center; margin-bottom: 28px;">
+    <a href="https://ionova.ai/compare/" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15px; font-weight: 600; color: #0E1935; background: linear-gradient(135deg, #5FCFD0, #43ADC1); border-radius: 8px; padding: 14px 28px; text-decoration: none; box-shadow: 0 4px 14px rgba(67,173,193,0.35);">
+      View All Comparisons →
+    </a>
+  </div>
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; font-family: 'Figtree', 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5;">
+    <a href="https://ionova.ai/compare/swift-ai-address-model" style="color: #5FCFD0; text-decoration: none;">vs SWIFT AI Parser</a>
+    <a href="https://ionova.ai/compare/loqate" style="color: #5FCFD0; text-decoration: none;">vs Loqate (GBG)</a>
+    
+    <a href="https://ionova.ai/compare/smarty" style="color: #5FCFD0; text-decoration: none;">vs Smarty</a>
+    <a href="https://ionova.ai/compare/geopostcodes" style="color: #5FCFD0; text-decoration: none;">vs GeoPostCodes</a>
+    <a href="https://ionova.ai/compare/structx" style="color: #5FCFD0; text-decoration: none;">vs StructX</a>
+    <a href="https://ionova.ai/compare/alpina-txflow" style="color: #5FCFD0; text-decoration: none;">vs Alpina TxFlow</a>
+    <a href="https://ionova.ai/compare/melissa" style="color: #5FCFD0; text-decoration: none;">vs Melissa</a>
+    <a href="https://ionova.ai/compare/ntt-addresstune" style="color: #5FCFD0; text-decoration: none;">vs NTT Addresstune</a>
+    <a href="https://ionova.ai/compare/addresshub" style="color: #5FCFD0; text-decoration: none;">vs AddressHub</a>
+  </div>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; margin: 3em 0;">
+  <style>.cr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 900px) {.cr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {.cr-grid { grid-template-columns: 1fr; gap: 14px; }.cr-card { padding: 18px !important; }.cr-title { font-size: 14px !important; }.cr-desc { font-size: 13px !important; }
+    }.cr-card { min-width: 0; }.cr-title,.cr-desc { overflow-wrap: anywhere; }
+  </style>
+
+  <h2 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #0E1935; margin: 0 0 24px; border: none; padding: 0;">
+    Continue Reading
+  </h2>
+
+  <div class="cr-grid">
+
+    <a class="cr-card" href="https://www.ionova.ai/blog/compliance-dividend-iso-20022-structured-addresses" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+      <span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Compliance</span>
+      <span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">The Compliance Dividend: How ISO 20022 Structured Addresses Transform Financial Crime Compliance</span>
+      <span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Sanctions, AML, KYC, Travel Rule — how structured addresses cut false positives 25–30% and transform audit evidence across four FATF domains simultaneously.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+    </a>
+
+    <a class="cr-card" href="https://www.ionova.ai/blog/november-2026-the-iso-20022-deadline" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+      <span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Technology</span>
+      <span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">November 2026: The ISO 20022 Deadline That Changes Everything</span>
+      <span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">The SWIFT CBPR+ enforcement date, what it requires, and why institutions that treat it as a compliance project will miss the bigger opportunity.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+    </a>
+
+    <a class="cr-card" href="https://www.ionova.ai/blog/what-regulators-actually-require-iso-20022-addresses" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+      <span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Regulation</span>
+      <span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">What Regulators Actually Require: EPC, SWIFT, and CPMI Decoded</span>
+      <span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">The specific field requirements behind the mandates — and what "compliant" actually means for each standards body.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+    </a>
+
+    <a class="cr-card" href="https://www.ionova.ai/blog/structured-vs-hybrid-addresses-why-its-not-either-or" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+      <span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Implementation</span>
+      <span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">Structured vs. Hybrid Addresses: Why It's Not Either/Or</span>
+      <span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Structured is the superset. Hybrid is the subset. Here's the mathematical relationship between the two formats — and why it settles the debate.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+    </a>
+
+    <a class="cr-card" href="https://www.ionova.ai/blog/iso-20022-structured-vs-hybrid-addresses" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+      <span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Economics</span>
+      <span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">Same Effort, Better Outcome: The Case for Structured Addresses by Default</span>
+      <span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Structured and hybrid ISO 20022 addresses require identical implementation effort — but only one delivers 30–50× better outcomes.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+    </a>
+
+    <a class="cr-card" href="https://www.ionova.ai/blog/the-iso-20022-paradox-why-message-migration-is-the-easy-part" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+      <span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Data Quality</span>
+      <span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">The ISO 20022 Paradox: Why Message Migration Is the Easy Part</span>
+      <span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Format compliance without data readiness is a pattern that's repeated for 30 years — and it always ends the same way.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+    </a>
+
+    <a class="cr-card" href="https://www.ionova.ai/blog/iso-20022-this-time-lets-get-payments-data-right-2" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+      <span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Data Quality</span>
+      <span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">ISO 20022: This Time, Let's Get Payments Data Right</span>
+      <span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">The ISO 20022 migration is the payments industry's best chance in thirty years to fix cross-border data quality. The question is whether we seize it.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+    </a>
+
+  </div>
+</div>
+<!--kg-card-end: html-->

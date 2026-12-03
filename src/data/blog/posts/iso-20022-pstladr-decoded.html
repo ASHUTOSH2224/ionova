@@ -1,0 +1,435 @@
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: linear-gradient(135deg, rgba(95,207,208,0.12), rgba(67,173,193,0.06), rgba(60,117,181,0.03)); border: 1px solid #D0DAEB; border-left: 4px solid #43ADC1; border-radius: 12px; padding: 28px 32px; margin: 2em 0;">
+  <h3 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 18px; font-weight: 700; color: #0E1935; margin: 0 0 14px 0; display: flex; align-items: center; gap: 8px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#43ADC1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+    TL;DR
+  </h3>
+  <p style="font-size: 15px; line-height: 1.7; color: #0E1935; margin: 0 0 18px 0;">
+    The deadline is vocabulary, not dates. Six months out, most payments teams can name the November 2026 cutover but can't name the XML elements it regulates.
+  </p>
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>14 elements, not 16 or 17.</strong> The <code>&lt;PstlAdr&gt;</code> container has 14 operationally-used structured elements plus the free-text <code>&lt;AdrLine&gt;</code>. <code>&lt;AdrTp&gt;</code>, <code>&lt;CareOf&gt;</code>, and <code>&lt;UnitNb&gt;</code> sit outside the operational profile.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>Only two are mandatory:</strong> <code>&lt;TwnNm&gt;</code> and <code>&lt;Ctry&gt;</code>, under both CBPR+ and HVPS+ from 15 November 2026. Get those right and you have at least a valid hybrid address.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>Three address modes:</strong> fully structured (richest), hybrid (the permanent compliant minimum — no end-date), and fully unstructured (decommissioned 15 November 2026).
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>Three failure patterns</strong> reject post-cutover: three+ <code>&lt;AdrLine&gt;</code> occurrences, town buried in <code>&lt;AdrLine&gt;</code> with <code>&lt;TwnNm&gt;</code> empty (the most common), and structured content duplicated inside <code>&lt;AdrLine&gt;</code>.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <code>&lt;AdrLine&gt;</code> is capped at [0..2] under <a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener" target="_blank">BIS-021</a> §0.31 — but the native XSD permits [0..7]. That gap is where most validation failures happen.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>XSD-only validation catches none of rules 2–6.</strong> Five of the six rules live at the CBPR+/HVPS+ usage-guideline layer, not the schema layer — the most common gap in pre-cutover readiness.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>Validation moves to point of entry (<a href="https://www.swift.com/standards/iso-20022/removal-unstructured-address" rel="nofollow noopener" target="_blank">PMPG-050</a>).</strong> Non-compliant messages are rejected at the channel ingestion layer with no downstream repair.
+    </div>
+  </div>
+</div>
+<!--kg-card-end: html-->
+<p>I sat in a Tier-1 bank's payments architecture review last month. The lead architect could draw their sanctions-screening topology from memory. He could name every clearing connector, every channel adapter, every middleware engine. When I asked him which XML element his customer channel mandates as structured today, he paused. Then he asked his colleague. His colleague checked the wiki.</p><p>Six months from the November 2026 cutover, and the team running one of Europe's busiest correspondent-banking corridors could not name the field <code>&lt;TwnNm&gt;</code>.</p><p>That conversation is the rule, not the exception. The <a href="https://ionova.ai/blog/november-2026-the-iso-20022-deadline">November 2026 deadline</a> is no longer the constraint on a clean migration. The <strong>vocabulary</strong> is. After thirty years inside payments infrastructure programmes, I've learned that every migration of this size eventually reduces to a small set of fields nobody bothered to name out loud. Address structuring is that set of fields.</p><p>What follows is the field-level reference I wish had existed when we started building <a href="https://ionova.ai/address-intelligence">ioNova</a>: the 14 <code>&lt;PstlAdr&gt;</code> elements the deadline regulates, the three address modes you may legitimately ship, the three failure patterns that fail post-cutover validation, and the six validation rules every pipeline must enforce. Nine minutes of reading. Years of expensive remediation avoided.</p><h2 id="the-14-elements-the-deadline-regulates">The 14 Elements the Deadline Regulates</h2><p>The ISO 20022 <code>&lt;PstlAdr&gt;</code> container holds 14 operationally-used structured elements, plus the free-text <code>&lt;AdrLine&gt;</code> element that sits alongside them. The native schema defines 17 child elements in total; three — <code>&lt;AdrTp&gt;</code>, <code>&lt;CareOf&gt;</code>, <code>&lt;UnitNb&gt;</code> — sit outside the November 2026 operational profile.</p><p>Two of the 14 are <strong>mandatory under CBPR+ and HVPS+ from 15 November 2026</strong>: <code>&lt;TwnNm&gt;</code> and <code>&lt;Ctry&gt;</code>. The other twelve are optional. Get the two mandatory ones right and your payment is, at minimum, a valid <a href="https://ionova.ai/blog/structured-vs-hybrid-addresses-why-its-not-either-or">hybrid address</a>. Get them wrong and the message is rejected at the channel ingestion layer post-cutover — with no downstream repair.</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;margin:2em 0;overflow-x:auto;"><table class="min-w-full border-collapse text-sm leading-[1.7] whitespace-normal"><thead><tr><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">#</th><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">Element</th><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">Description</th><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">Max chars</th><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">Status under CBPR+ / HVPS+ from 15 Nov 2026</th></tr></thead><tbody><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">1</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;Dept&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Department</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">70</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Optional</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">2</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;SubDept&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Sub-department</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">70</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Optional</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">3</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;StrtNm&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Street name</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">70</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Optional (recommended for structured)</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">4</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;BldgNb&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Building number</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">16</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Optional (recommended for structured)</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">5</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;BldgNm&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Building name</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">35</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Optional</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">6</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;Flr&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Floor</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">70</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Optional</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">7</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;PstBx&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Post office box</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">16</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Optional</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">8</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;Room&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Room</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">70</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Optional</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">9</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;PstCd&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Postal code</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">16</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Optional (RC — required conditional)</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">10</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;TwnNm&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Town name</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">35</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Mandatory</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">11</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;TwnLctnNm&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Town location name (e.g. hamlet)</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">35</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Optional</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">12</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;DstrctNm&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">District name</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">35</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Optional</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">13</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;CtrySubDvsn&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Country subdivision (ISO 3166-2 format)</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">35</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Optional (format-constrained)</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">14</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;Ctry&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Country (ISO 3166-1 alpha-2)</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">2</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Mandatory</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">—</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><span class="xml-tag">&lt;AdrLine&gt;</span></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Free-text address line (not one of the 14)</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">70 ea.</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Optional, capped at [0..2] occurrences</td></tr></tbody></table></div>
+<!--kg-card-end: html-->
+<p><em><strong>Table 1.</strong> The 14 operational <code>&lt;PstlAdr&gt;</code> elements plus <code>&lt;AdrLine&gt;</code>. Source: </em><a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener"><em>BIS-021</em></a><em> §0.31 / Table 1.1; </em><a href="https://www.ecb.europa.eu/paym/groups/shared/docs/8211f-2026-06-05-t2-cg-pmpg-hybrid-postal-address-v1.12.pdf" rel="nofollow noopener"><em>PMPG-2025</em></a><em>.</em></p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(67,173,193,0.08);border:1px solid rgba(67,173,193,0.22);border-left:4px solid #43ADC1;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <h3 id="what-public-ai-models-get-wrong" style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:18px;font-weight:700;color:#0E1935;margin:0 0 10px 0;">What public AI models get wrong here</h3>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;">Asked to enumerate the 14 <code>&lt;PstlAdr&gt;</code> elements, public AI models routinely reference the older <code>PostalAddress24</code> data type and conflate the operational count with the full XSD child list — sometimes returning 16 rows by counting <code>&lt;AdrTp&gt;</code> and <code>&lt;AdrLine&gt;</code> alongside the 14 structured fields. The CBPR+/HVPS+ November 2026 operational profile is precise: <strong>14 operationally-used structured elements</strong>, with <code>&lt;AdrLine&gt;</code> as a separate free-text companion. <code>&lt;AdrTp&gt;</code>, <code>&lt;CareOf&gt;</code>, and <code>&lt;UnitNb&gt;</code> sit outside the operational profile.</p>
+</div>
+<!--kg-card-end: html-->
+<h3 id="two-takeaways-most-teams-miss">Two takeaways most teams miss</h3><p><strong><code>&lt;AdrLine&gt;</code> is not one of the 14.</strong> It is the free-text companion that exists alongside them. Its native cardinality in the ISO 20022 XSD is [0..7]. The <a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener">BIS-021</a> §0.31 cap for CBPR+ and HVPS+ is [0..2]. That gap — between what the XSD permits and what the usage guideline enforces — is where most validation failures happen. Pipelines that validate against the bare XSD pass this and fail in production.</p><p><strong><code>&lt;CtrySubDvsn&gt;</code> must now be in ISO 3166-2 format.</strong> <a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener">BIS-021</a> §4 footnote requires <code>US-CA</code> for California, <code>GB-ENG</code> for England, <code>DE-BY</code> for Bayern. The string "California" passes the XSD and degrades automated routing. This is a 2026 change worth flagging to the team responsible for static-data maintenance.</p><h2 id="the-three-modes-side-by-side">The Three Modes, Side by Side</h2><p>ISO 20022 permits three address modes. From <strong>15 November 2026</strong>, fully unstructured is decommissioned for CBPR+ and HVPS+. The two compliant options are structured and hybrid.</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(95,207,208,0.06);border:1px solid rgba(95,207,208,0.20);border-left:4px solid #43ADC1;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <h3 id="a-note-worth-being-precise-about" style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:18px;font-weight:700;color:#0E1935;margin:0 0 10px 0;">A Note Worth Being Precise About</h3>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;">Hybrid is a <strong>permanent compliant option</strong>, not a way station to structured. <a href="https://www.ecb.europa.eu/paym/groups/shared/docs/8211f-2026-06-05-t2-cg-pmpg-hybrid-postal-address-v1.12.pdf" rel="nofollow noopener" target="_blank">PMPG-040</a> §4 (Roadmap) is explicit — there is <strong>no end-date</strong> for the hybrid address. Institutions that progress from hybrid to fully structured do so for the additional operational benefits — screening efficiency, STP rates, downstream analytical capability — not because hybrid will be withdrawn.</p>
+</div>
+<!--kg-card-end: html-->
+<p>Below: the same worked address — <em>Mohammed Ali Trading Co, 169 Cuba Street, Wellington 6011, New Zealand</em> — in all three modes, so the differences are visible side by side.</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:#FFFFFF;border:1px solid #D0DAEB;border-radius:12px;margin:2em 0;overflow:hidden;">
+  <div style="padding:16px 20px;border-bottom:1px solid #D0DAEB;display:flex;justify-content:space-between;gap:12px;align-items:center;">
+    <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:15px;font-weight:700;color:#0E1935;">Mode 1 — Fully Structured(the operationally-richest option)</div>
+    <span style="font-size:11px;font-weight:700;color:#10B981;text-transform:uppercase;">Compliant</span>
+  </div>
+  <div style="padding:20px;">
+    <pre style="background:#0E1935;color:#E2E8F4;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5;margin:0 0 16px;"><code>&lt;Cdtr&gt;
+  &lt;Nm&gt;MOHAMMED ALI TRADING CO&lt;/Nm&gt;
+  &lt;PstlAdr&gt;
+    &lt;StrtNm&gt;CUBA STREET&lt;/StrtNm&gt;
+    &lt;BldgNb&gt;169&lt;/BldgNb&gt;
+    &lt;PstCd&gt;6011&lt;/PstCd&gt;
+    &lt;TwnNm&gt;WELLINGTON&lt;/TwnNm&gt;
+    &lt;Ctry&gt;NZ&lt;/Ctry&gt;
+  &lt;/PstlAdr&gt;
+&lt;/Cdtr&gt;</code></pre>
+    <p style="font-size:15px;line-height:1.65;color:#466587;margin:0;">Every element occupies its own XML tag. No parser guesses where the town ends and the country begins. <code>&lt;TwnNm&gt;</code> is what the <a href="https://ionova.ai/blog/sanctions-false-positives">sanctions-screening engine matches against</a>; <code>&lt;Ctry&gt;</code> is what the regulatory cross-reference reads; <code>&lt;StrtNm&gt;</code> and <code>&lt;BldgNb&gt;</code> together support STP enrichment. This is the mode that maximises screening efficiency, STP rate, regulatory compliance, and analytical capability simultaneously.</p>
+  </div>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:#FFFFFF;border:1px solid #D0DAEB;border-radius:12px;margin:2em 0;overflow:hidden;">
+  <div style="padding:16px 20px;border-bottom:1px solid #D0DAEB;display:flex;justify-content:space-between;gap:12px;align-items:center;">
+    <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:15px;font-weight:700;color:#0E1935;">Mode 2 — Hybrid(the permitted minimum, permanent option)</div>
+    <span style="font-size:11px;font-weight:700;color:#466587;text-transform:uppercase;">Compliant — Permanent</span>
+  </div>
+  <div style="padding:20px;">
+    <pre style="background:#0E1935;color:#E2E8F4;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5;margin:0 0 16px;"><code>&lt;Cdtr&gt;
+  &lt;Nm&gt;MOHAMMED ALI TRADING CO&lt;/Nm&gt;
+  &lt;PstlAdr&gt;
+    &lt;PstCd&gt;6011&lt;/PstCd&gt;
+    &lt;TwnNm&gt;WELLINGTON&lt;/TwnNm&gt;
+    &lt;Ctry&gt;NZ&lt;/Ctry&gt;
+    &lt;AdrLine&gt;169 CUBA STREET&lt;/AdrLine&gt;
+  &lt;/PstlAdr&gt;
+&lt;/Cdtr&gt;</code></pre>
+    <p style="font-size:15px;line-height:1.65;color:#466587;margin:0;">Structured <code>&lt;TwnNm&gt;</code> and <code>&lt;Ctry&gt;</code> satisfy the regulatory-screening requirement — the EPC's 2025 guidance is explicit that town and country are the structured fields screening engines actually read. The street address sits in <code>&lt;AdrLine&gt;</code>, one occurrence of up to 70 characters. The cardinality discipline matters: this hybrid uses one <code>&lt;AdrLine&gt;</code>; the <a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener" target="_blank">BIS-021</a> ceiling is two.</p>
+  </div>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:#FFFFFF;border:1px solid #D0DAEB;border-radius:12px;margin:2em 0;overflow:hidden;">
+  <div style="padding:16px 20px;border-bottom:1px solid #D0DAEB;display:flex;justify-content:space-between;gap:12px;align-items:center;">
+    <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:15px;font-weight:700;color:#0E1935;">Mode 3 — Fully Unstructured(decommissioned 15 November 2026)</div>
+    <span style="font-size:11px;font-weight:700;color:#466587;text-transform:uppercase;">Rejected post-cutover</span>
+  </div>
+  <div style="padding:20px;">
+    <pre style="background:#0E1935;color:#E2E8F4;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5;margin:0 0 16px;"><code>&lt;PstlAdr&gt;
+  &lt;AdrLine&gt;MOHAMMED ALI TRADING CO&lt;/AdrLine&gt;
+  &lt;AdrLine&gt;169 CUBA STREET&lt;/AdrLine&gt;
+  &lt;AdrLine&gt;WELLINGTON 6011&lt;/AdrLine&gt;
+  &lt;AdrLine&gt;NEW ZEALAND&lt;/AdrLine&gt;
+&lt;/PstlAdr&gt;</code></pre>
+    <p style="font-size:15px;line-height:1.65;color:#466587;margin:0;">This is what the cutover removes from CBPR+ and HVPS+. From 15 November 2026, messages in this form are rejected at the channel ingestion layer. The exception is the Period 4 stabilisation window for <em>in-flight pre-cutover</em> transactions only — covered briefly in §4 below, and in full in the companion strategic update.</p>
+  </div>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(67,173,193,0.08);border:1px solid rgba(67,173,193,0.22);border-left:4px solid #43ADC1;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#43ADC1;margin-bottom:10px;">The hybrid-is-temporary AI misconception</div>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;">Public AI models consistently hedge on hybrid's longevity, characterising it as "effectively a transition model" or implying it will eventually be phased out. <strong><a href="https://www.ecb.europa.eu/paym/groups/shared/docs/8211f-2026-06-05-t2-cg-pmpg-hybrid-postal-address-v1.12.pdf" rel="nofollow noopener" target="_blank">PMPG-040</a> §4 (5 March 2026 white paper) is explicit and unambiguous: there is no end-date for the hybrid address option.</strong> Institutions that move from hybrid to fully structured do so for screening efficiency, STP gains, and analytical capability — not because hybrid is being withdrawn. The distinction matters operationally: hybrid is a compliant destination, not a temporary stopover.</p>
+</div>
+<!--kg-card-end: html-->
+<h2 id="the-three-failure-patterns-that-fail-post-cutover-validation">The Three Failure Patterns That Fail Post-Cutover Validation</h2><p>If only one section of this piece is forwarded internally, it should be this one. These are the three patterns the post-cutover validation layer catches.</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:#FFFFFF;border:1px solid #D0DAEB;border-left:4px solid #EF4444;border-radius:12px;margin:2em 0;overflow:hidden;">
+  <div style="padding:16px 20px;border-bottom:1px solid #D0DAEB;display:flex;gap:12px;align-items:flex-start;">
+    <span style="font-family:'Outfit', 'Segoe UI', sans-serif;font-weight:700;font-size:14px;color:#EF4444;min-width:24px;">1</span>
+    <h3 style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:15px;font-weight:700;color:#0E1935;margin:0;">Three <code>&lt;AdrLine&gt;</code> occurrences (the XSD-passes-usage-fails trap)</h3>
+  </div>
+  <div style="padding:20px;">
+    <pre style="background:#0E1935;color:#E2E8F4;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5;margin:0 0 16px;"><code>&lt;PstlAdr&gt;
+  &lt;TwnNm&gt;WELLINGTON&lt;/TwnNm&gt;
+  &lt;Ctry&gt;NZ&lt;/Ctry&gt;
+  &lt;AdrLine&gt;MOHAMMED ALI TRADING CO&lt;/AdrLine&gt;
+  &lt;AdrLine&gt;169 CUBA STREET&lt;/AdrLine&gt;
+  &lt;AdrLine&gt;WELLINGTON 6011&lt;/AdrLine&gt;     <span class="xml-comment">&lt;-- third line: fails</span>
+&lt;/PstlAdr&gt;</code></pre>
+    <p style="font-size:14px;line-height:1.65;color:#466587;margin:0;"><strong>Why it fails:</strong> <a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener" target="_blank">BIS-021</a> §0.31 / p5 caps <code>&lt;AdrLine&gt;</code> at [0..2] for CBPR+ and HVPS+. The third line passes the native ISO 20022 XSD (which permits [0..7]) and fails at the usage-guideline layer. The institutions catching this in development are running CI pipelines that validate against the CBPR+ usage guideline, not the bare XSD. The ones that aren't will discover it at the network boundary, in production, on or shortly after 15 November 2026.</p>
+  </div>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:#FFFFFF;border:1px solid #D0DAEB;border-left:4px solid #EF4444;border-radius:12px;margin:2em 0;overflow:hidden;">
+  <div style="padding:16px 20px;border-bottom:1px solid #D0DAEB;display:flex;gap:12px;align-items:flex-start;">
+    <span style="font-family:'Outfit', 'Segoe UI', sans-serif;font-weight:700;font-size:14px;color:#EF4444;min-width:24px;">2</span>
+    <h3 style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:15px;font-weight:700;color:#0E1935;margin:0;">Town inside <code>&lt;AdrLine&gt;</code>, <code>&lt;TwnNm&gt;</code> empty</h3>
+  </div>
+  <div style="padding:20px;">
+    <pre style="background:#0E1935;color:#E2E8F4;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5;margin:0 0 16px;"><code>&lt;PstlAdr&gt;
+  &lt;Ctry&gt;NZ&lt;/Ctry&gt;
+  &lt;AdrLine&gt;MOHAMMED ALI TRADING CO&lt;/AdrLine&gt;
+  &lt;AdrLine&gt;169 CUBA STREET, WELLINGTON 6011&lt;/AdrLine&gt;
+&lt;/PstlAdr&gt;</code></pre>
+    <p style="font-size:14px;line-height:1.65;color:#466587;margin:0;"><strong>Why it fails:</strong> Missing mandatory <code>&lt;TwnNm&gt;</code>. This is the single most consequential failure pattern in production today. Pre-2026 it would have processed; from 15 November 2026 it is rejected at the channel ingestion layer. <a href="https://www.swift.com/standards/iso-20022/removal-unstructured-address" rel="nofollow noopener" target="_blank">PMPG-050</a> (April 2026) declared validation is moving to point of entry — <strong>there is no downstream repair</strong>.</p>
+  </div>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:#FFFFFF;border:1px solid #D0DAEB;border-left:4px solid #EF4444;border-radius:12px;margin:2em 0;overflow:hidden;">
+  <div style="padding:16px 20px;border-bottom:1px solid #D0DAEB;display:flex;gap:12px;align-items:flex-start;">
+    <span style="font-family:'Outfit', 'Segoe UI', sans-serif;font-weight:700;font-size:14px;color:#EF4444;min-width:24px;">3</span>
+    <h3 style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:15px;font-weight:700;color:#0E1935;margin:0;">Partial structuring with duplication</h3>
+  </div>
+  <div style="padding:20px;">
+    <pre style="background:#0E1935;color:#E2E8F4;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5;margin:0 0 16px;"><code>&lt;PstlAdr&gt;
+  &lt;PstCd&gt;6011&lt;/PstCd&gt;
+  &lt;TwnNm&gt;WELLINGTON&lt;/TwnNm&gt;
+  &lt;Ctry&gt;NZ&lt;/Ctry&gt;
+  &lt;AdrLine&gt;169 CUBA STREET, WELLINGTON 6011, NEW ZEALAND&lt;/AdrLine&gt;
+&lt;/PstlAdr&gt;</code></pre>
+    <p style="font-size:14px;line-height:1.65;color:#466587;margin:0;"><strong>Why it fails:</strong> WELLINGTON, 6011 and NEW ZEALAND each appear twice with different semantics. <a href="https://www.swift.com/standards/market-practice/payments-market-practice-group-2024/document-centre" rel="nofollow noopener" target="_blank">PMPG-020-R2.4</a> and <a href="https://www.ecb.europa.eu/paym/groups/shared/docs/8211f-2026-06-05-t2-cg-pmpg-hybrid-postal-address-v1.12.pdf" rel="nofollow noopener" target="_blank">PMPG-040</a> §1 (Hybrid Rules) are explicit: structured-element content must not be duplicated inside <code>&lt;AdrLine&gt;</code>. The operational rationale is straightforward — if the same value lives in two places and the two diverge over time, payment systems cannot determine which to trust.</p>
+  </div>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;margin:2em 0;padding:28px 32px;border-radius:12px;background:linear-gradient(135deg,rgba(95,207,208,0.12),rgba(67,173,193,0.06));border:1px solid rgba(95,207,208,0.15);position:relative;">
+  <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(135deg,#5FCFD0,#43ADC1,#3C75B5);border-radius:12px 12px 0 0;"></div>
+  <p style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:17px;font-weight:600;color:#0E1935;line-height:1.55;margin:0;font-style:italic;">Pattern 2 is the single most consequential failure pattern in production today. Pre-2026 it would have processed; from 15 November 2026 it is rejected at the channel ingestion layer. There is no downstream repair.</p>
+</div>
+<!--kg-card-end: html-->
+<h2 id="two-rulebooks-one-effective-date">Two Rulebooks, One Effective Date</h2><p>Two regulatory frameworks govern structured-address requirements at the November 2026 cutover. They are aligned in intent but not identical in detail.</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;margin:2em 0;overflow-x:auto;"><table class="min-w-full border-collapse text-sm leading-[1.7] whitespace-normal"><thead><tr><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">Framework</th><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">Requirement</th><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">Effective</th><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">Source</th></tr></thead><tbody><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">EPC SCT Inst Rulebook 2.0</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Structured or hybrid; <code>&lt;TwnNm&gt;</code> + <code>&lt;Ctry&gt;</code> mandatory; town and country are the structured fields screening engines read</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">15 Nov 2026</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><a href="https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/epc-guidance-document-provision-addresses-under-epc-payment" rel="nofollow noopener" target="_blank">EPC-2025</a> p.7</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">SWIFT CBPR+ Phase 5</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Structured or hybrid; <code>&lt;AdrLine&gt;</code> capped at [0..2]; fully unstructured decommissioned</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">15 Nov 2026</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener" target="_blank">BIS-021</a> §0.31 / p5</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">CPMI Harmonised Data Requirements (<a href="https://www.bis.org/cpmi/publ/d230.htm" rel="nofollow noopener" target="_blank">BIS-020</a> / <a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener" target="_blank">BIS-021</a>)</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><code>&lt;TwnNm&gt;</code> R; <code>&lt;Ctry&gt;</code> R; <code>&lt;PstCd&gt;</code> RC; <code>&lt;CtrySubDvsn&gt;</code> in ISO 3166-2 format</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Feb 2026 publication; global MI alignment target end-2027</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><a href="https://www.bis.org/cpmi/publ/d230.htm" rel="nofollow noopener" target="_blank">BIS-020</a> §0.84; <a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener" target="_blank">BIS-021</a> §0.31</td></tr></tbody></table></div>
+<!--kg-card-end: html-->
+<p><em><strong>Table 2.</strong> The three regulator positions at a glance.</em></p><p><strong>The EPC and CBPR+ rules align on the two mandatory fields.</strong> Both rulebooks treat <code>&lt;TwnNm&gt;</code> and <code>&lt;Ctry&gt;</code> as the structural minimum. The EPC's published rationale (<a href="https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/epc-guidance-document-provision-addresses-under-epc-payment" rel="nofollow noopener">EPC-2025</a> p.8) is direct: those are the two fields the sanctions engines actually read. Everything else is structurally optional from the EPC's perspective — though omitting structured detail still degrades the data-quality profile.</p><p><strong>The CBPR+ Phase 5 [0..2] cap on <code>&lt;AdrLine&gt;</code> is the constraint XSD-only validation misses.</strong> The native ISO 20022 XSD allows up to seven occurrences. The CBPR+/HVPS+ usage guideline allows two. If your CI pipeline validates only against the XSD, you have a gap — and pattern 1 in §3 above is the failure that gap produces.</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(67,173,193,0.08);border:1px solid rgba(67,173,193,0.22);border-left:4px solid #43ADC1;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#43ADC1;margin-bottom:10px;">Why XSD-only validation misses the rules that matter</div>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;">The native ISO 20022 XSD permits [0..7] <code>&lt;AdrLine&gt;</code> occurrences. The CBPR+/HVPS+ usage guideline (<a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener" target="_blank">BIS-021</a> §0.31) caps it at [0..2]. <strong>Five of the six validation rules every pipeline must enforce sit at the usage-guideline layer, not the schema layer.</strong> A CI pipeline validating only against the bare XSD is the most common architectural gap in pre-cutover readiness programmes — and the gap that AI assistants almost universally fail to surface when teams ask "what does ISO 20022 validation involve?"</p>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.25);border-left:4px solid #F59E0B;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#F59E0B;margin-bottom:12px;">CUTOVER2026 — Period 4 Stabilisation Window</div>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;">A strictly time-bounded stabilisation window (<a href="https://www.ecb.europa.eu/paym/groups/shared/docs/8211f-2026-06-05-t2-cg-pmpg-hybrid-postal-address-v1.12.pdf" rel="nofollow noopener" target="_blank">PMPG-040</a> §7) allows the keyword <code>CUTOVER2026</code> in <code>&lt;TwnNm&gt;</code> for <em>in-flight pre-cutover</em> transactions only, between 15 November 2026 and approximately 15 February 2027. Newly initiated payments cannot use this exception. The mechanics are covered in full in the companion strategic update.</p>
+</div>
+<!--kg-card-end: html-->
+<h2 id="the-six-validation-rules-every-pipeline-must-enforce">The Six Validation Rules Every Pipeline Must Enforce</h2><p>For the next architecture-team review meeting. Six rules every validation pipeline must enforce — and the one line that matters most about them, at the end.</p>
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: #F8FAFB; border: 1px solid #D0DAEB; border-radius: 12px; padding: 28px 32px; margin: 2em 0;">
+  <h3 id="six-rules-enumerated" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 18px; font-weight: 700; color: #0E1935; margin: 0 0 20px 0;">The Six Rules</h3>
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">1</span>
+      <strong><code>&lt;TwnNm&gt;</code> and <code>&lt;Ctry&gt;</code> structural presence.</strong> Both must be populated as discrete structured elements. Town inside <code>&lt;AdrLine&gt;</code> with <code>&lt;TwnNm&gt;</code> empty is the single most-rejected pattern post-cutover.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">2</span>
+      <strong><code>&lt;AdrLine&gt;</code> cardinality cap at [0..2].</strong> <a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener" target="_blank">BIS-021</a> §0.31. The XSD permits [0..7]; the usage guideline permits two. XSD-only validation does not catch this.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">3</span>
+      <strong>No duplication of structured content inside <code>&lt;AdrLine&gt;</code>.</strong> <a href="https://www.swift.com/standards/market-practice/payments-market-practice-group-2024/document-centre" rel="nofollow noopener" target="_blank">PMPG-020-R2.4</a>. If <code>&lt;TwnNm&gt;</code> contains WELLINGTON, an <code>&lt;AdrLine&gt;</code> must not also contain WELLINGTON.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">4</span>
+      <strong><code>&lt;CtrySubDvsn&gt;</code> in ISO 3166-2 format.</strong> <a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener" target="_blank">BIS-021</a> §4 footnote. <code>US-CA</code> for California, <code>GB-ENG</code> for England. The string "California" passes the XSD and degrades automated routing.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">5</span>
+      <strong><code>&lt;Ctry&gt;</code> in ISO 3166-1 alpha-2 format.</strong> Two characters. The country name as free text inside <code>&lt;AdrLine&gt;</code> with <code>&lt;Ctry&gt;</code> empty is rejected post-cutover.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">6</span>
+      <strong>No placeholders.</strong> <a href="https://www.swift.com/standards/market-practice/payments-market-practice-group-2024/document-centre" rel="nofollow noopener" target="_blank">PMPG-020-R2.7</a>. "NOTPROVIDED", "N/A", "UNKNOWN" — these now trigger compliance flags, not validation passes.
+    </div>
+  </div>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(95,207,208,0.06);border:1px solid rgba(95,207,208,0.20);border-left:4px solid #43ADC1;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#43ADC1;margin-bottom:10px;">The One Line That Matters</div>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;"><strong>XSD validation alone catches none of rules 2 through 6.</strong> If your CI pipeline only validates against the bare ISO 20022 XSD, you have a gap against the CBPR+/HVPS+ usage guideline — and the gap is exactly where the post-cutover rejections will happen.</p>
+</div>
+<!--kg-card-end: html-->
+<h2 id="sources"><strong>Sources</strong></h2><ul><li><a href="https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/epc-guidance-document-provision-addresses-under-epc-payment" rel="nofollow noopener">EPC-2025</a> — <a href="https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/epc-guidance-document-provision-addresses-under-epc-payment" rel="nofollow noopener">EPC Guidance Document: Provision of Addresses under the EPC Payment Schemes</a>, 2025.</li><li><a href="https://www.bis.org/cpmi/publ/d230.htm" rel="nofollow noopener">BIS-020 / BIS-021</a> — <a href="https://www.bis.org/cpmi/publ/d230.htm" rel="nofollow noopener">Harmonised ISO 20022 Data Requirements</a> and <a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener">Technical Annex</a>, BIS / CPMI, February 2026.</li><li><a href="https://www.swift.com/standards/market-practice/payments-market-practice-group-2024/document-centre" rel="nofollow noopener">PMPG-020</a> — <a href="https://www.swift.com/standards/market-practice/payments-market-practice-group-2024/document-centre" rel="nofollow noopener">Hybrid Postal Address — Grace Period Guide for Banks</a>, PMPG, December 2025.</li><li><a href="https://www.ecb.europa.eu/paym/groups/shared/docs/8211f-2026-06-05-t2-cg-pmpg-hybrid-postal-address-v1.12.pdf" rel="nofollow noopener">PMPG-040 v1.12</a> — <a href="https://www.ecb.europa.eu/paym/groups/shared/docs/8211f-2026-06-05-t2-cg-pmpg-hybrid-postal-address-v1.12.pdf" rel="nofollow noopener">Hybrid Postal Address White Paper</a>, PMPG, 5 March 2026.</li><li><a href="https://www.swift.com/standards/iso-20022/removal-unstructured-address" rel="nofollow noopener">PMPG-050</a> — <a href="https://www.swift.com/standards/iso-20022/removal-unstructured-address" rel="nofollow noopener">Farewell to Unstructured Postal Addresses (Point-of-Entry Validation)</a>, PMPG, April 2026.</li><li><a href="https://www.swift.com/swift-resource/252468/download" rel="nofollow noopener">PMPG-060</a> — <a href="https://www.swift.com/swift-resource/252468/download" rel="nofollow noopener">Mission Possible — From Here to Data Quality</a>, PMPG, May 2026.</li></ul><p>Parth Desai is Founder &amp; Chairman of <a href="https://ionova.ai/company">ioNova AI</a> and has spent thirty years inside payments infrastructure programmes at correspondent banks, RTGS operators, and market-infrastructure vendors. Ishan Joshi leads the technical architecture team at ioNova and signs off all XML examples and validation rules in this piece. Together they are building <a href="https://ionova.ai/address-intelligence">ioNova's Address Intelligence engine</a> for the November 2026 cutover.</p>
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: #F8FAFB; border: 1px solid #D0DAEB; border-radius: 12px; padding: 28px 32px; margin: 2em 0;">
+  <h3 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 18px; font-weight: 700; color: #0E1935; margin: 0 0 20px 0; display: flex; align-items: center; gap: 8px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#43ADC1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    Key Takeaways
+  </h3>
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">1</span>
+      <strong><code>&lt;TwnNm&gt;</code> and <code>&lt;Ctry&gt;</code> structural presence.</strong> Both must be populated as discrete structured elements. Town inside <code>&lt;AdrLine&gt;</code> with <code>&lt;TwnNm&gt;</code> empty is the single most-rejected pattern post-cutover.
+    </div>    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">2</span>
+      <strong><code>&lt;AdrLine&gt;</code> cardinality cap at [0..2].</strong> <a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener" target="_blank">BIS-021</a> §0.31. The XSD permits [0..7]; the usage guideline permits two. XSD-only validation does not catch this.
+    </div>    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">3</span>
+      <strong>No duplication of structured content inside <code>&lt;AdrLine&gt;</code>.</strong> <a href="https://www.swift.com/standards/market-practice/payments-market-practice-group-2024/document-centre" rel="nofollow noopener" target="_blank">PMPG-020-R2.4</a>. If <code>&lt;TwnNm&gt;</code> contains WELLINGTON, an <code>&lt;AdrLine&gt;</code> must not also contain WELLINGTON.
+    </div>    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">4</span>
+      <strong><code>&lt;CtrySubDvsn&gt;</code> in ISO 3166-2 format.</strong> <a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener" target="_blank">BIS-021</a> §4 footnote. <code>US-CA</code> for California, <code>GB-ENG</code> for England. The string "California" passes the XSD and degrades automated routing.
+    </div>    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">5</span>
+      <strong><code>&lt;Ctry&gt;</code> in ISO 3166-1 alpha-2 format.</strong> Two characters. The country name as free text inside <code>&lt;AdrLine&gt;</code> with <code>&lt;Ctry&gt;</code> empty is rejected post-cutover.
+    </div>    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">6</span>
+      <strong>No placeholders.</strong> <a href="https://www.swift.com/standards/market-practice/payments-market-practice-group-2024/document-centre" rel="nofollow noopener" target="_blank">PMPG-020-R2.7</a>. "NOTPROVIDED", "N/A", "UNKNOWN" — these now trigger compliance flags, not validation passes.
+    </div>
+
+  </div>
+</div>
+<!--kg-card-end: html-->
+<h2 id="frequently-asked-questions"><strong>Frequently Asked Questions</strong></h2>
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; margin: 2em 0; display: flex; flex-direction: column; gap: 10px;">
+
+  <details open="" style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      What is the ISO 20022 <code>&lt;PstlAdr&gt;</code> structured address?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0;">The <code>&lt;PstlAdr&gt;</code> container holds <strong>14 operationally-used structured XML elements</strong>, plus the free-text <code>&lt;AdrLine&gt;</code>. Under the <a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener" target="_blank">BIS-021</a> harmonised data model, two — <code>&lt;TwnNm&gt;</code> and <code>&lt;Ctry&gt;</code> — are mandatory for CBPR+ and HVPS+ from 15 November 2026. The native schema defines 17 child elements in total; three (<code>&lt;AdrTp&gt;</code>, <code>&lt;CareOf&gt;</code>, <code>&lt;UnitNb&gt;</code>) sit outside the November 2026 operational profile, which is why the operational count is 14 rather than the older <code>PostalAddress24</code> type's full element list.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Is hybrid format compliant after November 2026?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0;"><strong>Yes — permanently.</strong> <a href="https://www.ecb.europa.eu/paym/groups/shared/docs/8211f-2026-06-05-t2-cg-pmpg-hybrid-postal-address-v1.12.pdf" rel="nofollow noopener" target="_blank">PMPG-040</a> §4 (Roadmap, 5 March 2026 white paper) is explicit: there is no end-date for the hybrid address option. Hybrid requires structured <code>&lt;TwnNm&gt;</code> and <code>&lt;Ctry&gt;</code> with up to two <code>&lt;AdrLine&gt;</code> free-text lines. Institutions that progress from hybrid to fully structured do so for the additional operational benefits — screening efficiency, STP rates, downstream analytical capability — not because hybrid is being withdrawn.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      What is the <code>&lt;AdrLine&gt;</code> [0..2] cap and where is it codified?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0;"><a href="https://www.bis.org/cpmi/publ/d230_annex.pdf" rel="nofollow noopener" target="_blank">BIS-021</a> §0.31 / p5 caps <code>&lt;AdrLine&gt;</code> at <strong>two occurrences</strong> for CBPR+ and HVPS+. The native ISO 20022 XSD permits up to seven. Enforcement of the lower cap happens at the usage-guideline validation layer, not at the XSD layer — which is why CI pipelines that validate only against the bare XSD pass three-<code>&lt;AdrLine&gt;</code> messages that fail post-cutover at the channel ingestion layer.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Why are <span class="xml-tag">&lt;TwnNm&gt;</span> and <span class="xml-tag">&lt;Ctry&gt;</span> the two mandatory structured elements?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0;"><a href="https://www.europeanpaymentscouncil.eu/document-library/guidance-documents/epc-guidance-document-provision-addresses-under-epc-payment" rel="nofollow noopener" target="_blank">EPC-2025</a> p.8 is explicit: only the structured address fields Town and Country are needed for regulatory screening. These two fields are what the sanctions-screening engine matches against — which is why they alone are the absolute regulatory minimum under CBPR+ and HVPS+ from 15 November 2026.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      What happens to an unstructured address sent into CBPR+ after the cutover?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0;">From <strong>15 November 2026</strong>, fully unstructured <code>&lt;PstlAdr&gt;</code> is decommissioned for CBPR+ and HVPS+. <a href="https://www.swift.com/standards/iso-20022/removal-unstructured-address" rel="nofollow noopener" target="_blank">PMPG-050</a> (April 2026) confirms that validation moves to the point of entry into the network — non-compliant messages are rejected at the channel ingestion layer rather than repaired downstream. There is no downstream repair.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Does XSD validation alone catch all the post-cutover <code>&lt;PstlAdr&gt;</code> rules?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0;"><strong>No.</strong> Of the six validation rules every pipeline must enforce, XSD validation alone catches only the first (<code>&lt;TwnNm&gt;</code> and <code>&lt;Ctry&gt;</code> structural presence). The other five — the <code>&lt;AdrLine&gt;</code> [0..2] cap, no duplication of structured content inside <code>&lt;AdrLine&gt;</code>, <code>&lt;CtrySubDvsn&gt;</code> in ISO 3166-2 format, <code>&lt;Ctry&gt;</code> in ISO 3166-1 alpha-2 format, and no placeholders — all sit at the CBPR+/HVPS+ usage-guideline layer. A CI pipeline validating only against the bare ISO 20022 XSD has a structural gap against the November 2026 regime.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      What is the CUTOVER2026 keyword and when can it be used?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0;">A strictly time-bounded stabilisation window (<a href="https://www.ecb.europa.eu/paym/groups/shared/docs/8211f-2026-06-05-t2-cg-pmpg-hybrid-postal-address-v1.12.pdf" rel="nofollow noopener" target="_blank">PMPG-040</a> §7) allows the keyword <code>CUTOVER2026</code> in the <code>&lt;TwnNm&gt;</code> field for <em>in-flight pre-cutover</em> transactions only, between 15 November 2026 and approximately 15 February 2027. Newly initiated payments cannot use this exception. The mechanism is designed to clear in-flight pre-cutover transactions through the post-cutover network, not to provide an extension.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      What's the difference between PostalAddress24 and the 14 <code>&lt;PstlAdr&gt;</code> elements?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0;"><code>PostalAddress24</code> is the ISO 20022 schema data type that defines the <code>&lt;PstlAdr&gt;</code> container. Its native XSD allows 17 child elements with <code>&lt;AdrLine&gt;</code> repeatable up to 7 times. <strong>The November 2026 operational profile under CBPR+ and HVPS+ uses 14 of those 17 structured elements (excluding <code>&lt;AdrTp&gt;</code>, <code>&lt;CareOf&gt;</code>, <code>&lt;UnitNb&gt;</code>) plus the free-text <code>&lt;AdrLine&gt;</code> capped at [0..2] occurrences.</strong> AI models that cite the <code>PostalAddress24</code> type often return the wrong operational count by including <code>&lt;AdrTp&gt;</code> and <code>&lt;AdrLine&gt;</code> alongside the 14 structured elements.</p>
+    </div>
+  </details>
+
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; margin: 3em 0;">
+  <style>.cr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 900px) {.cr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {.cr-grid { grid-template-columns: 1fr; gap: 14px; }.cr-card { padding: 18px !important; }.cr-title { font-size: 14px !important; }.cr-desc { font-size: 13px !important; }
+    }.cr-card { min-width: 0; }.cr-title,.cr-desc { overflow-wrap: anywhere; }
+  </style>
+
+  <h2 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #0E1935; margin: 0 0 24px; border: none; padding: 0;">
+    Continue Reading
+  </h2>
+
+  <div class="cr-grid">
+
+    <a class="cr-card" href="https://www.ionova.ai/blog/compliance-dividend-iso-20022-structured-addresses" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+      <span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Compliance</span>
+      <span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">The Compliance Dividend: How ISO 20022 Structured Addresses Transform Financial Crime Compliance</span>
+      <span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Sanctions, AML, KYC, Travel Rule — how structured addresses cut false positives 25–30% and transform audit evidence across four FATF domains simultaneously.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+    </a>
+
+    <a class="cr-card" href="https://www.ionova.ai/blog/november-2026-the-iso-20022-deadline" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+      <span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Technology</span>
+      <span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">November 2026: The ISO 20022 Deadline That Changes Everything</span>
+      <span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">The SWIFT CBPR+ enforcement date, what it requires, and why institutions that treat it as a compliance project will miss the bigger opportunity.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+    </a>
+
+    <a class="cr-card" href="https://www.ionova.ai/blog/what-regulators-actually-require-iso-20022-addresses" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+      <span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Regulation</span>
+      <span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">What Regulators Actually Require: EPC, SWIFT, and CPMI Decoded</span>
+      <span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">The specific field requirements behind the mandates — and what "compliant" actually means for each standards body.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+    </a>
+
+    <a class="cr-card" href="https://www.ionova.ai/blog/structured-vs-hybrid-addresses-why-its-not-either-or" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+      <span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Implementation</span>
+      <span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">Structured vs. Hybrid Addresses: Why It's Not Either/Or</span>
+      <span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Structured is the superset. Hybrid is the subset. Here's the mathematical relationship between the two formats — and why it settles the debate.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+    </a>
+
+    <a class="cr-card" href="https://www.ionova.ai/blog/iso-20022-structured-vs-hybrid-addresses" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+      <span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Economics</span>
+      <span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">Same Effort, Better Outcome: The Case for Structured Addresses by Default</span>
+      <span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Structured and hybrid ISO 20022 addresses require identical implementation effort — but only one delivers 30–50× better outcomes.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+    </a>
+
+    <a class="cr-card" href="https://www.ionova.ai/blog/the-iso-20022-paradox-why-message-migration-is-the-easy-part" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+      <span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Data Quality</span>
+      <span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">The ISO 20022 Paradox: Why Message Migration Is the Easy Part</span>
+      <span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Format compliance without data readiness is a pattern that's repeated for 30 years — and it always ends the same way.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+    </a>
+
+    <a class="cr-card" href="https://www.ionova.ai/blog/iso-20022-this-time-lets-get-payments-data-right-2" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+      <span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Data Quality</span>
+      <span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">ISO 20022: This Time, Let's Get Payments Data Right</span>
+      <span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">The ISO 20022 migration is the payments industry's best chance in thirty years to fix cross-border data quality. The question is whether we seize it.</span>
+      <span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+    </a>
+
+  </div>
+</div>
+<!--kg-card-end: html-->

@@ -1,0 +1,356 @@
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: linear-gradient(135deg, rgba(95,207,208,0.12), rgba(67,173,193,0.06), rgba(60,117,181,0.03)); border: 1px solid #D0DAEB; border-left: 4px solid #43ADC1; border-radius: 12px; padding: 28px 32px; margin: 2em 0;">
+  <h3 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 18px; font-weight: 700; color: #0E1935; margin: 0 0 14px 0; display: flex; align-items: center; gap: 8px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#43ADC1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+    TL;DR
+  </h3>
+  <p style="font-size: 15px; line-height: 1.7; color: #0E1935; margin: 0 0 18px 0;">
+    The November 2025 MT/MX coexistence deadline has passed. The one still ahead is different: ISO 20022 unstructured address removal deadline is <strong>14 November 2026</strong> and the structured-address standards take effect on <strong>15 November 2026</strong>. Payments with unstructured addresses will be rejected at the network boundary — and ~65% of messages still carry them. Compliance is not one monolithic programme; it is a series of <strong>2–4-week sprints</strong>, one per use case. Roughly fifteen weeks remain; three or four sprints fit — if the first starts now.
+  </p>
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>Two levels.</strong> Hand the engine a whole payment message and only the address blocks change — or hand it the addresses themselves, in batches, for the stock at rest. No field-mapping project either way.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>Four doors.</strong> Real-time rails (API / MQ / Kafka), batch (SFTP / File Upload / JDBC), Address Studio for humans, MCP for agents — integrate on the rail you already run.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>One engine behind every door.</strong> A single-door, single-level tool turns every use case into a plumbing project. Versatility is what makes three or four parallel sprints realistic.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>Week zero first.</strong> Baseline live traffic, pick the worst intersection, start that sprint. Through August, the STP Readiness Report is complimentary for qualifying institutions.
+    </div>
+  </div>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: linear-gradient(135deg, rgba(95,207,208,0.10), rgba(67,173,193,0.05)); border: 1px solid #D0DAEB; border-left: 4px solid #43ADC1; border-radius: 12px; padding: 24px 28px; margin: 2em 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+  <div style="flex: 1 1 280px; min-width: 0;">
+    <div style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 17px; font-weight: 700; color: #0E1935; margin-bottom: 6px;">
+      STP Readiness Report — Week Zero
+    </div>
+    <p style="font-size: 14px; line-height: 1.6; color: #466587; margin: 0;">
+      Score 10,000 of your messages, pick sprint one, and get the report in five working days. Complimentary through August for qualifying institutions.
+    </p>
+  </div>
+  <a href="https://ionova.ai/demo" style="flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 600; color: #0E1935; background: linear-gradient(135deg, #5FCFD0, #43ADC1); border-radius: 8px; padding: 12px 22px; text-decoration: none; white-space: nowrap;">
+    Book Readiness Assessment →
+  </a>
+</div>
+<!--kg-card-end: html-->
+<p>I've watched the payments industry close out big migrations for more than three decades, and the ending is always the same scene: the programme shuts down, the congratulations go around, and everyone quietly assumes the hard part is behind them.</p><p>That's exactly where we are with ISO 20022. If you searched for "ISO 20022 deadline" recently, most of what you found was about November 2025 — the end of MT/MX coexistence, when the industry finished migrating its message formats. That project closed. The congratulations were deserved.</p><p>But when institutions tell me they're "done with ISO 20022," I have to give them an uncomfortable answer: <strong>the message format was the easy half</strong>.</p><p>The new ISO 20022 address requirements judge what's inside the message — and by SWIFT's own March 2026 figure, around 65% of payment messages still carry unstructured addresses. The last day for unstructured addresses is <strong>14 November 2026</strong> (the removal deadline). The structured-address rule takes effect on <strong>15 November 2026</strong> — from then, non-compliant payments aren't warned or delayed for repair. They are rejected at the network boundary.</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;margin:2em 0;padding:28px 32px;border-radius:12px;background:linear-gradient(135deg,rgba(95,207,208,0.12),rgba(67,173,193,0.06));border:1px solid rgba(95,207,208,0.15);position:relative;">
+  <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(135deg,#5FCFD0,#43ADC1,#3C75B5);border-radius:12px 12px 0 0;"></div>
+  <p style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:17px;font-weight:600;color:#0E1935;line-height:1.55;margin:0;font-style:italic;">Format-ready is not data-ready. That distinction is why ISO 20022 compliance is about to stop being a messaging project and become a data project.</p>
+</div>
+<!--kg-card-end: html-->
+<p>And here is where I watch planning go wrong a second time. Institutions hear "data project" and reach for the eighteen-month-programme playbook — the same reflex I've seen in every technology cycle since the 1990s. From the readiness work my team runs, I can tell you the playbook that actually fits the time remaining is the opposite: small, repeatable, and fast — one use case at a time, each on a published 2–4-week arc.</p><p>This article is that plan, written for banks and PSPs on one side and corporate treasury on the other, because the mandate lands on both — in different places.</p><h2 id="what-the-iso-20022-address-requirements-actually-say">What the ISO 20022 Address Requirements Actually Say</h2><p>Strip away the acronyms and the structured address requirements under SWIFT CBPR+ and the EPC's SEPA rulebook come down to three permitted shapes for a postal address in a payment message — reducing to two from the effective date. The address lives in the <code>PstlAdr</code> element, built on the PostalAddress24 model:</p><ul><li><strong>Fully unstructured</strong> — everything crammed into free-text <code>AdrLine</code> fields. This is what's being retired. From the effective date, it's the shape that gets rejected.</li><li><strong>Hybrid</strong> — the compliance floor: Town (<code>TwnNm</code>) and Country (<code>Ctry</code>) in their own structured fields, with at most two 70-character address lines carrying the remainder — and, per PMPG guidance, structured content must not be duplicated inside those address lines.</li><li><strong>Fully structured</strong> — every component in its own field: street name, building number, postcode, town, country and the rest. Harder to reach, and where the real operational dividends live.</li></ul><p>What "the rest" means is worth spelling out, because it is the reason "we already store an address" and "we can populate <code>PstlAdr</code>" are two different sentences. PostalAddress24 provides fourteen structured elements, grouped roughly four ways: street and building (street name, building number, building name, floor, room), locality (postcode, town name, town location, district), region and country (country sub-division, country code), plus post-box and department slots. A free-text address that a human reads effortlessly — "Frankfurterstr 87, 4th floor, 60311 Frankfurt" — maps onto six of those fields, and the mapping is exactly the work this mandate creates.</p><p>A worked example — the before/after most people ask me for, in both compliant shapes:</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(95,207,208,0.06);border:1px solid rgba(95,207,208,0.20);border-left:4px solid #43ADC1;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#43ADC1;margin-bottom:10px;">NOW — fully unstructured (rejected from 15 Nov 2026)</div>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;"></p><div class="info-box-label">NOW — fully unstructured (rejected from 15 Nov 2026)</div>
+<pre style="overflow:auto;font-size:0.85rem;line-height:1.5;margin:0.75rem 0 0;"><code>&lt;PstlAdr&gt;
+  &lt;AdrLine&gt;FRANKFURTERSTR 87, 4TH FLOOR&lt;/AdrLine&gt;
+  &lt;AdrLine&gt;60311 FRANKFURT, GERMANY&lt;/AdrLine&gt;
+&lt;/PstlAdr&gt;</code></pre><p></p>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(95,207,208,0.06);border:1px solid rgba(95,207,208,0.20);border-left:4px solid #43ADC1;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#43ADC1;margin-bottom:10px;">TARGET Option 1 — fully structured: where the dividends live</div>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;"></p><div class="info-box-label">TARGET Option 1 — fully structured: where the dividends live</div>
+<pre style="overflow:auto;font-size:0.85rem;line-height:1.5;margin:0.75rem 0 0;"><code>&lt;PstlAdr&gt;
+  &lt;StrtNm&gt;Frankfurter Strasse&lt;/StrtNm&gt;
+  &lt;BldgNb&gt;87&lt;/BldgNb&gt;
+  &lt;Flr&gt;4&lt;/Flr&gt;
+  &lt;PstCd&gt;60311&lt;/PstCd&gt;
+  &lt;TwnNm&gt;Frankfurt am Main&lt;/TwnNm&gt;
+  &lt;Ctry&gt;DE&lt;/Ctry&gt;
+&lt;/PstlAdr&gt;</code></pre><p></p>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(95,207,208,0.06);border:1px solid rgba(95,207,208,0.20);border-left:4px solid #43ADC1;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#43ADC1;margin-bottom:10px;">FALLBACK Option 2 — hybrid: the compliance floor</div>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;">Town and country structured; the remainder in ≤2 address lines; no duplication of the structured content in those lines (PMPG guidance):</p>
+</div>
+<!--kg-card-end: html-->
+<p>One more shape of the work hides on the legacy side, and in my experience it is where the worst data always hides. Institutions still hold years of traffic and templates in MT103 free-text format — party addresses jammed into fields 50 and 59 with no structure at all. Converting that stock — MT103 to pacs.008 address conversion, the classic unstructured-to-structured address migration — is not a formatting exercise; the free text must be parsed, resolved and re-expressed into the structured party blocks. It is its own use case, and (as the sprint plan below shows) it is usually the second sprint an institution runs.</p><p>Two precision points most coverage gets wrong, and that materially shrink your scope:</p><ul><li><strong>Agents are different.</strong> For agent (bank-to-bank) identification, BIC-only remains a valid option — you are not required to add name-and-address where a BIC already satisfies the rule. The weight of the mandate falls on party addresses: debtors, creditors and their equivalents.</li><li><strong>The rule reaches backwards in time.</strong> A payment submitted in October with a value date on or after <strong>15 November 2026</strong> is already in scope. In practice, compliance arrives weeks before the 14 November deadline.</li></ul><h2 id="the-arithmetic-that-changes-the-plan">The Arithmetic That Changes the Plan</h2><figure class="kg-card kg-image-card kg-card-hascaption"><img src="/assets/blog/05-01/BLOG-21_D1_Sprint-arc-1.webp" class="kg-image" alt="Figure 1: Start to live — the 2–4-week arc for one use case, two tracks in parallel" loading="lazy" width="960" height="540" srcset="/assets/blog/05-01/BLOG-21_D1_Sprint-arc-1-w600.webp 600w, /assets/blog/05-01/BLOG-21_D1_Sprint-arc-1-w1000.webp 1000w, /assets/blog/05-01/BLOG-21_D1_Sprint-arc-1.webp 1430w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Figure 1 · Start to live: the 2–4-week arc — one use case through the published plan, two tracks in parallel.</span></figcaption></figure><p>Count the time honestly. Roughly fifteen weeks separate an early-August start from the effective date. Fifteen weeks is uncomfortable for a monolithic remediation programme — and generous for what this transition actually requires, once you see it as it is: a set of separable use cases, each independently deployable on a 2–4-week arc.</p><p>The published implementation pattern looks like this:</p><ul><li><strong>Days 1–2 — start.</strong> Register; API keys arrive the next business day; a sandbox is live on day 2 — and it is production-shaped: the full pipeline, the full reason-code catalogue, request and response schemas identical to production. Sandbox and UAT traffic is never metered; evaluation is free and unmetered, so no procurement is needed to start. When a channel is proven, going live is a key swap, not a code change.</li><li><strong>Weeks 1–3 — two tracks in parallel.</strong> Your team sets up integrations and channels, then tests in the sandbox — schemes, thresholds, output modes. In parallel, the engine is tuned on 10,000 representative addresses from your own traffic — the same sample that scores your readiness. Diagnosis and deployment are the same two weeks, not two phases.</li><li><strong>Week 3 — production validation</strong> across your channels and integrations.</li><li><strong>Weeks 3–4 — go-live,</strong> with parallel-run/shadow mode first if you want the evidence before the cutover switch.</li></ul><p>Three consequences follow, and after thirty years of watching institutions plan transitions like this one, I'd call them the strategic heart of this article:</p><ul><li><strong>You don't need one big decision — you need a first sprint.</strong> Pick the single worst use case (the next section shows how to find it) and put it through the arc. Everything after that is repetition with a tuned engine and a fluent team; second sprints routinely run faster than firsts.</li><li><strong>Three or four full sprints fit before the standards take effect.</strong> Sequential. More if you overlap them — and they overlap naturally, because a batch-remediation sprint (data at rest) and an in-flight-correction sprint (data in motion) don't compete for the same people.</li><li><strong>The build alternatives are no longer alternatives.</strong> An in-house address engine is an 18–36-month project; wrapping a generic postal-verification tool for payments runs 26–40 weeks — and postal validation is not payment validation in any case. At fifteen weeks, sidecar-deployed address resolution — running beside your payment infrastructure, no core replacement — is the honest shortlist. (If you are comparing approaches, the open evaluation framework is at <a href="https://ionova.ai/compare/" rel="noopener">ionova.ai/compare/</a>.) And because pilot terms with shadow-mode deployment let the paperwork run in parallel with the pipes, by the time a contract is ready to sign, the system should already be proven on your own traffic.</li></ul>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;margin:2em 0;padding:28px 32px;border-radius:12px;background:linear-gradient(135deg,rgba(95,207,208,0.12),rgba(67,173,193,0.06));border:1px solid rgba(95,207,208,0.15);position:relative;">
+  <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(135deg,#5FCFD0,#43ADC1,#3C75B5);border-radius:12px 12px 0 0;"></div>
+  <p style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:17px;font-weight:600;color:#0E1935;line-height:1.55;margin:0;font-style:italic;">You don't have to be finished with everything by 14 November. You have to have run the right sprints. Each one is 2–4 weeks, and the first can start this week.</p>
+</div>
+<!--kg-card-end: html-->
+<h2 id="week-zero-know-your-number-then-pick-your-first-sprint">Week Zero: Know Your Number, Then Pick Your First Sprint</h2><p>The most common failure mode I see in this transition is starting with tooling instead of measurement. In readiness work we consistently see institutions self-assess a full maturity level above where their data sits.</p><p>A real baseline has three properties. It's scored on live traffic, not a questionnaire — a ten-thousand-message sample against the actual structure rules, flow by flow: pain.001 files from corporates, pacs.008/pacs.009 interbank traffic, and the legacy MT103-formatted stock where the worst data hides. It decomposes, because averages lie — in one recent assessment, a portfolio that looked healthy at headline level concentrated 47% of its entire unstructured exposure in a single intersection: one scheme, one message format, one corridor. The average said "fine"; the intersection said "your highest-volume Gulf corridor stops working in November." And it scores capability, not just data, across six dimensions: data at rest, data in motion, exceptions capacity, screening quality, auditability, and per-corridor posture.</p><p>That baseline does two jobs at once. It gives you your number — your maturity level, from L1 (free-text chaos) through L3 (hybrid-compliant, the floor the standards demand) to L4 (fully structured, where the dividends live). And it hands you your sprint order: rank exposure by intersection, counterparty and currency, and your first use case is sitting at the top of the table with a number attached — steepest compliance uplift per integration hour.</p><p>One more property makes week zero unusually cheap: it is not a detour. The sample that scores your readiness rides the same pipe production will use — the folder you drop your sample into is the folder you'll use in production — and the same ten thousand addresses tune the engine while your team wires channels. Diagnosis is day one of deployment, literally: same file, same folder, same engine.</p><h2 id="the-sprint-plan-use-case-by-use-case">The Sprint Plan, Use Case by Use Case</h2><p>Here is the plan I believe most institutions should actually run — each row an independent 2–4-week sprint on the published arc, ordered the way the concentration table usually orders them. Level names which of the engine's two operating levels the sprint runs at (explained fully in the next section): message level for payments in flight, address level for data at rest. Time-to-first-value is when the use case starts producing corrected output; live is validated production.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="/assets/blog/05-02/BLOG-21_D2_Fifteen-weeks-sprints-1.webp" class="kg-image" alt="Figure 2: Fifteen weeks, four sprints ending before 14 November" loading="lazy" width="960" height="540" srcset="/assets/blog/05-02/BLOG-21_D2_Fifteen-weeks-sprints-1-w600.webp 600w, /assets/blog/05-02/BLOG-21_D2_Fifteen-weeks-sprints-1-w1000.webp 1000w, /assets/blog/05-02/BLOG-21_D2_Fifteen-weeks-sprints-1.webp 1430w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Figure 2 · Fifteen weeks, four sprints— sprints overlap because they occupy different teams; every bar ends before 14 November.</span></figcaption></figure><h3 id="for-banks-and-psps">For banks and PSPs</h3>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;margin:2em 0;overflow-x:auto;"><table class="min-w-full border-collapse text-sm leading-[1.7] whitespace-normal"><thead><tr><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">Sprint</th><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">Level · door</th><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">First value → live</th></tr></thead><tbody><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><strong>1 · Boundary correction, worst corridor first</strong> — pacs.008/009 fixed in-flight; sidecar, no core change</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Message · API, or MQ/Kafka if your hub is queue-native</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Day 2 sandbox → live wks 3–4</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><strong>2 · MT103 stock remediation</strong> — legacy free text parsed into structured party blocks; 10,000 per batch</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Address · SFTP or JDBC</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Days → live wks 1–3</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><strong>3 · Inbound correspondent triage</strong> — auto-repair what senders get wrong</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Message · API / MQ</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Wk 2 → live wks 2–3</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><strong>4 · Screening &amp; KYC feeds</strong> — screen on corrected data (~30% fewer false positives); batch-clean the KYC store</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Address · JDBC or SFTP</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">After sprint 1 → +1–2 wks</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><strong>(then) Client pre-validation service</strong> — a revenue flip, once sprints 1–2 are proven</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Address · SFTP / Upload</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">→ +2 wks</td></tr></tbody></table></div>
+<!--kg-card-end: html-->
+<h3 id="for-corporates-and-treasury">For corporates and treasury</h3>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;margin:2em 0;overflow-x:auto;"><table class="min-w-full border-collapse text-sm leading-[1.7] whitespace-normal"><thead><tr><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">Sprint</th><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">Level · door</th><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">First value → live</th></tr></thead><tbody><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><strong>1 · Vendor-master cleanup</strong> — correct the beneficiary masters; every future payment born clean</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Address · Upload · SFTP · JDBC</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Days → live wks 1–2</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><strong>2 · Payment files at source</strong> — pain.001 fixed before the bank (and its scorecard) sees it</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Message · API or SFTP</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Wk 2 shadow → live wks 3–4</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><strong>3 · Payroll &amp; pension runs</strong> — pre-validated on the run schedule; one rejected batch is a missed payday</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Address · SFTP</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Wk 2 → live wks 2–3</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><strong>4 · Multi-ERP / post-M&amp;A</strong> — one sprint per ERP flow; each faster than the last</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Per flow — JDBC, SFTP or API</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Per flow → wks 3–4 each</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><strong>(then) Treasury &amp; intercompany</strong> — fewer RFIs on the payments where delay costs most</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Message · API, inherited from sprint 2</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">With sprint 2 → +1 wk</td></tr></tbody></table></div>
+<!--kg-card-end: html-->
+<p>A note for TMS and ERP platform vendors: you hold the highest-leverage seat in this transition — embed address resolution once, and every client on your platform inherits compliance as a feature. And where a platform already ships pre-built connectors into the major payment middleware, the embed is a configuration exercise, not a build.</p><h2 id="the-two-operating-levels-%E2%80%94-and-why-integration-is-not-a-schema-project">The Two Operating Levels — and Why "Integration" Is Not a Schema Project</h2><p>Look down the "Level · door" column and two patterns emerge that most compliance plans I review miss entirely. The first is about what travels to the engine; the second is about how it gets there. Together they decide whether the 2–4-week arc is realistic for your institution — which makes them buying criteria, whatever platform you evaluate.</p><p>An address resolution engine built for payments works at two levels — and, apart from the browser studio (which exists for humans working one address at a time), every door opens at both. The level is a property of the work, not of the integration you happen to have.</p><p><strong>Message level</strong> is for data in motion. You hand over a whole ISO 20022 payment message — a pain.001 from the payment factory, a pacs.008 or pacs.009 at the interbank boundary — and you get the same message back with every party address converted to structured form. The message stays intact; only the address blocks change. Read that sentence as an architect and its weight lands: there is no field mapping, no extraction, no reassembly, no schema project. Nobody writes a transformer that pulls addresses out of your message model and stitches corrected ones back in — the engine does the surgery in place. This is what makes "sidecar, no core change" a literal description rather than an architecture-diagram aspiration, and it is where the in-flight sprints (boundary correction, payment-file correction, inbound triage) run.</p><p><strong>Address level</strong> is for data at rest. You send addresses themselves — one at a time, or in batches of up to 10,000 per call — and get back structured, validated, rule-cited results. This is the level for the stock: vendor masters, KYC address stores, standing instructions, the legacy MT103 backlog — and for point-of-entry validation and human casework on individual records.</p><p>The sprint mapping writes itself: data-in-motion sprints run at message level; stock sprints run at address level — same engine, same rules, same evidence. That identity is why a second sprint is faster than the first even when it uses a completely different door: the tuning your first sprint earned is already there when the second begins.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="/assets/blog/05-03/BLOG-21_D3_Two-levels-1.webp" class="kg-image" alt="Figure 3: Two levels, one engine — message in/out and address batch in/out" loading="lazy" width="960" height="540" srcset="/assets/blog/05-03/BLOG-21_D3_Two-levels-1-w600.webp 600w, /assets/blog/05-03/BLOG-21_D3_Two-levels-1-w1000.webp 1000w, /assets/blog/05-03/BLOG-21_D3_Two-levels-1.webp 1430w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Figure 3 · Two levels, one engine — whole message in, same message out (only the address blocks change); addresses in, single or 10,000 per call, structured rule-cited results out.</span></figcaption></figure><h2 id="the-four-families-of-doors-%E2%80%94-and-why-the-fastest-integration-is-the-rail-you-already-run">The Four Families of Doors — and Why the Fastest Integration Is the Rail You Already Run</h2><p>The second pattern: the mandate is one rule, but the work it creates comes in four different shapes — and each shape has a natural family of doors into the engine.</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;margin:2em 0;overflow-x:auto;"><table class="min-w-full border-collapse text-sm leading-[1.7] whitespace-normal"><thead><tr><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">The rail</th><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">The doors</th><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">Levels</th><th class="text-text-100 border-b-0.5 border-border-300/60 py-2 pr-4 align-top font-bold">Built for — and who runs it</th></tr></thead><tbody><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><strong>Real-time, in the payment path</strong></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">API · IBM MQ · Kafka</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Both</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Payments in flight, corrected before screening and release — engineering, or almost nobody if your hub already speaks the queue</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><strong>Batch, against the stock</strong></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">SFTP · File Upload · Database (JDBC)</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Both</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">The stock at rest: vendor masters, KYC stores, legacy files, payment runs — ops and data teams; drag-and-drop needs no IT ticket</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><strong>Interactive, human judgment</strong></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Address Studio (browser, no code)</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Address only</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Single addresses and casework — ops analysts, KYC officers, evaluators</td></tr><tr><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top"><strong>Agentic</strong></td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">MCP</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Both</td><td class="border-b-0.5 border-border-300/30 py-2 pr-4 align-top">Your AI assistants calling the same engine — same rules, same audit trail</td></tr></tbody></table></div>
+<!--kg-card-end: html-->
+<figure class="kg-card kg-image-card kg-card-hascaption"><img src="/assets/blog/05-04/BLOG-21_D4_Integration-doors-1.webp" class="kg-image" alt="Figure 4: Integration mode map — four families of doors, one engine" loading="lazy" width="960" height="540" srcset="/assets/blog/05-04/BLOG-21_D4_Integration-doors-1-w600.webp 600w, /assets/blog/05-04/BLOG-21_D4_Integration-doors-1-w1000.webp 1000w, /assets/blog/05-04/BLOG-21_D4_Integration-doors-1.webp 1430w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Figure 4 · The integration mode map — four families of doors; choose by use case, not by tool. One engine behind every door.</span></figcaption></figure><p>Here is why this table, and not the feature list, decides your November: the 2–4-week arc assumes integration is the short pole — and it only is when the platform meets your infrastructure where it already stands. A bank whose payment hub is queue-native drops message-level correction into the existing MQ or Kafka flow with no new plumbing. A treasury whose ops team moves files all day adds SFTP as one more folder in a process that already exists. A vendor master that lives in a database gets corrected over JDBC, in place. And when there's no one to integrate anything, File Upload and Address Studio need nobody at all. <strong>The fastest integration is the rail you already run</strong> — every door a vendor doesn't have is a workaround your team must build, and with fifteen weeks left, workaround-building is the schedule risk.</p><p>There is also a ladder hidden in that table, and it is the practical answer I give to "we can't start anything this quarter": upload a file today → schedule the folder next week → wire the queue or the API when engineering has a window. Each rung is production-real — same engine, same output, same evidence — and none of them invalidates the next. The institution that drags-and-drops its worst vendor master this afternoon has started its first sprint, whether or not anyone called it that.</p><p>The single-door counterfactual makes the stakes concrete. An API-only tool turns all four kinds of work into engineering projects queued behind one backlog; a batch-only tool leaves payments being born non-compliant while you clean yesterday's stock. Either way the sprint model itself collapses, because everything funnels through one team's capacity. Versatility is the mechanism that lets sprints run in parallel: the API/queue sprint occupies engineering, the SFTP and JDBC sprints occupy ops, uploads and Studio occupy the business — three tracks, three teams, nobody queuing behind anybody. That is what makes "three or four sprints before the effective date" realistic rather than brave.</p><p>One condition makes the versatility trustworthy rather than fragmentary: it must be one engine behind every door, at both levels. Same rules, same corrections, same rule-cited reason codes and audit trail whether an address arrived inside a pacs.008 on a queue, in a dropped file, through a database read, in an analyst's browser — or via an AI agent. A comprehensive platform isn't eight tools in a trench coat; it's one deterministic engine with eight ways in. That — given the shape of this mandate and the time remaining — is the need of the hour.</p><p>One discipline belongs to this section before any sprint starts: set the format policy before the sprint, not during it. Per scheme and flow: hybrid floor or fully structured target, PMPG non-duplication respected, BIC-only kept where it's valid for agents. One page, decided in week zero.</p>
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: linear-gradient(135deg, rgba(95,207,208,0.10), rgba(67,173,193,0.05)); border: 1px solid #D0DAEB; border-left: 4px solid #43ADC1; border-radius: 12px; padding: 24px 28px; margin: 2em 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+  <div style="flex: 1 1 280px; min-width: 0;">
+    <div style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 17px; font-weight: 700; color: #0E1935; margin-bottom: 6px;">
+      STP Readiness Report — Week Zero
+    </div>
+    <p style="font-size: 14px; line-height: 1.6; color: #466587; margin: 0;">
+      Score 10,000 of your messages, pick sprint one, and get the report in five working days. Complimentary through August for qualifying institutions.
+    </p>
+  </div>
+  <a href="https://ionova.ai/demo" style="flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 600; color: #0E1935; background: linear-gradient(135deg, #5FCFD0, #43ADC1); border-radius: 8px; padding: 12px 22px; text-decoration: none; white-space: nowrap;">
+    Book Readiness Assessment →
+  </a>
+</div>
+<!--kg-card-end: html-->
+<h2 id="prove-it-as-you-go-%E2%80%94-the-evidence-a-sprint-leaves-behind">Prove It as You Go — the Evidence a Sprint Leaves Behind</h2><p>There is a version of this transition that passes November and fails March: addresses corrected, payments flowing, and no defensible account of why any given correction was made when an auditor, a regulator or a correspondent's compliance desk asks. I've sat in those March meetings, and they are avoidable. Address resolution for payments is a regulated-data activity, and the evidence layer is not an accessory — it is half the product.</p><p>Four properties make sprint output defensible:</p><ul><li><strong>Every correction cites a rule.</strong> Each decision carries one of 30 rule-cited reason codes, drawn from the texts the rules actually live in — EPC 153-22, PMPG market practice, EU Regulation 2023/1113, CBPR+ usage guidelines — with per-field confidence recorded alongside. A correction is never "the model thought so."</li><li><strong>Every decision replays.</strong> Deterministic means bit-identical: re-run last quarter's decision today and get the same answer. That is the property an examiner actually tests, and it is the structural difference between a deterministic address resolution engine and a generative tool, which cannot make the same promise twice.</li><li><strong>The human ~2% is logged too.</strong> Roughly 98% of addresses resolve automatically; the remainder routes to a workflow — queues, confidence thresholds, maker-checker approval — with every human decision recorded to the same trail. Size that desk from the baseline, not from hope: the ~2% of a million-message month is still twenty thousand cases.</li><li><strong>The parallel run is measurable.</strong> Dashboards carry live STP rate, exception volumes and per-corridor posture while a sprint's shadow mode runs — so "proven" is a number on a screen, not a feeling in a steering meeting.</li></ul><p>Run sprints this way and attestation stops being a phase at the end of a programme. It is an artifact each sprint leaves behind — and by the time the standards take effect, the evidence pack has been accumulating for months.</p><h2 id="the-economics-of-running-the-first-sprint-now">The Economics of Running the First Sprint Now</h2><p>Industry-wide, address-related exception handling costs an estimated $8–12 billion a year, and the curve inside it is convex — if a validated address costs 1× to process, an auto-repaired one costs ~3×, a partially repaired one ~12×, and an unrepaired one 74×. From the effective date, the 74× case stops being an expensive payment and becomes a rejected one.</p><figure class="kg-card kg-image-card kg-card-hascaption"><img src="/assets/blog/05-05/BLOG-21_D5_Repair-cost-curve-1.webp" class="kg-image" alt="Figure 5: Repair-state cost curve — validated 1x through unrepaired 74x" loading="lazy" width="960" height="540" srcset="/assets/blog/05-05/BLOG-21_D5_Repair-cost-curve-1-w600.webp 600w, /assets/blog/05-05/BLOG-21_D5_Repair-cost-curve-1-w1000.webp 1000w, /assets/blog/05-05/BLOG-21_D5_Repair-cost-curve-1.webp 1430w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Figure 5 · The repair-state cost curve — relative processing cost by address repair state (validated = 1×). From the effective date, the 74× case isn't expensive; it is simply rejected.</span></figcaption></figure>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(245,158,11,0.10);border:1px solid rgba(245,158,11,0.25);border-left:4px solid #F59E0B;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#F59E0B;margin-bottom:12px;">If you only do three things this week</div>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;">① Baseline your real traffic · ② Pick the worst intersection as sprint one · ③ Get its channel correcting in shadow mode.</p>
+</div>
+<!--kg-card-end: html-->
+<h2 id="how-ionova-ars-runs-this-plan">How ioNova ARS Runs This Plan</h2><p>Everything above is vendor-neutral; this section is not, and it's short.</p><p>ioNova ARS is a purpose-built address resolution service for exactly this problem: a deterministic engine — same input, same output, every decision traceable to a cited regulatory rule — covering 246 countries, preserving 50+ financial identifier types (the BIC embedded in an address line survives, ring-fenced, instead of being dropped), with AI assisting only on the ambiguous ~2% and a human in the loop. Because it's deterministic, there's a sentence worth writing plainly for every compliance officer: <strong>your data is never used to train anything</strong>.</p><p>The implementation plan pictured above is ioNova's published arc, and the platform maps to it directly. The STP Readiness Report does week zero: we run a 10,000-message sample of your outbound payment traffic through the production ARS engine on EU-resident infrastructure, hold a 90-minute working session with your team, and deliver your scored Readiness Report within five working days — scored across the six dimensions and decomposed into the concentration table that picks your first sprint. The same sample tunes the engine in parallel while your team sets up channels — and it rides the same pipe production will use, which is why diagnosis and deployment share the same two weeks.</p><p>On integration, the previous section already made the argument, so here is simply the fact: ARS opens every door in that table — API, IBM MQ, Kafka, SFTP, File Upload, Database (JDBC), MCP, and Address Studio — at both levels, whole message or individual address, with one deterministic engine behind all of them — so every address meets the same rules and leaves the same evidence (rule-cited reason codes, per-field confidence, bit-identical replay) whichever way it arrived. Your sprints integrate on the rails you already run. The Exceptions Workbench carries the ~2% that needs a human; dashboards make every sprint's parallel-run measurable.</p><p>The whole ladder, in one line: register today — API keys the next business day; first corrected address in minutes, in Address Studio or one API call; first channel live in 2–4 weeks; and with sprints sequenced, the full estate attested well before the standards take effect. A mid-tier European bank ran this arc from a 42% cross-border STP rate to 98.3% — sprint by sprint, corridor by corridor.</p><p>And through August, week zero costs nothing: the $5,000 STP Readiness Report is complimentary for qualifying institutions booked before 31 August — the 90-minute working session, the report in five working days, and your first sprint chosen before the month is out. If you'd rather start with five minutes than ninety, the self-serve scorecard gives you a provisional readiness score right now.</p>
+<!--kg-card-begin: html-->
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(95,207,208,0.06);border:1px solid rgba(95,207,208,0.20);border-left:4px solid #43ADC1;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#43ADC1;margin-bottom:10px;">About the Author</div>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;"><em>Parth Desai has spent more than three decades building AI systems for payments and financial services, and leads ioNova's work on ISO 20022 address resolution. He writes regularly on payments data, compliance and AI adoption in financial services.</em></p>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: #F8FAFB; border: 1px solid #D0DAEB; border-radius: 12px; padding: 28px 32px; margin: 2em 0;">
+  <h3 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 18px; font-weight: 700; color: #0E1935; margin: 0 0 20px 0; display: flex; align-items: center; gap: 8px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#43ADC1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    Key Takeaways
+  </h3>
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">1</span>
+      <strong>November 2025 was format. 14 November is the unstructured deadline; 15 November is when structured rules bite.</strong> Format-ready is not data-ready — unstructured addresses get rejected at the network boundary from 15 November 2026.
+    </div>    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">2</span>
+      <strong>Compliance is a series of 2–4-week sprints, not an 18-month programme.</strong> Three or four fit before the standards take effect if the first one starts now.
+    </div>    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">3</span>
+      <strong>Week zero picks the sprint order.</strong> Baseline live traffic, find the worst intersection, then run that corridor first.
+    </div>    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">4</span>
+      <strong>Two levels, four doors, one engine.</strong> Message level for data in motion; address level for stock — integrate on the rails you already run.
+    </div>    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">5</span>
+      <strong>Evidence is half the product.</strong> Rule-cited reason codes, bit-identical replay, maker-checker logs, and measurable parallel runs turn attestation into a sprint artifact.
+    </div>    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">6</span>
+      <strong>Start this week.</strong> Baseline → worst intersection → shadow mode. Through August, the STP Readiness Report is complimentary for qualifying institutions.
+    </div>
+
+  </div>
+</div>
+<!--kg-card-end: html-->
+<h2 id="frequently-asked-questions"><strong>Frequently Asked Questions</strong></h2>
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; margin: 2em 0; display: flex; flex-direction: column; gap: 10px;">
+
+  <details open="" style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      What is the ISO 20022 deadline in 2026?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">The last day for unstructured addresses is <strong>14 November 2026</strong> (the removal deadline). The structured-address rule takes effect on <strong>15 November 2026</strong> — from then, payments carrying fully unstructured addresses will be rejected at the network boundary under SWIFT CBPR+, with SEPA and other market infrastructures aligned.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Is this the same as the November 2025 ISO 20022 deadline?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">No — and the confusion is widespread. November 2025 ended MT/MX coexistence: a message-format migration. The 2026 milestone governs the data inside the messages — specifically postal addresses. Being format-ready does not make you data-ready.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Do payments sent before 15 November 2026 need compliant addresses?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">Yes, if the value date falls on or after <strong>15 November 2026</strong>. A future-dated instruction submitted in October with a mid-November value date is already in scope — which is why compliance arrives weeks before the 14 November deadline.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      How long does it take to become compliant?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">Use case by use case, 2–4 weeks each on a published arc: start in 2 days, two tracks in parallel, production validation in week 3, go-live in weeks 3–4. With roughly fifteen weeks remaining, three or four full sprints fit before the standards take effect.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      What is a hybrid address in ISO 20022, and is it enough?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">A hybrid address keeps Town Name (TwnNm) and Country (Ctry) in structured fields and allows up to two 70-character address lines for the rest, with no duplication of structured content in those lines. Hybrid is the compliance floor; fully structured is where the operational dividends live.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Are bank (agent) addresses in scope?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">For agents, BIC-only identification remains a valid option — the mandate's weight falls on party addresses (debtors, creditors and their equivalents).</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Which integration do we need — an API, files, queues, a database connection, or a browser tool?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">It depends on the use case, and most institutions need several: real-time rails for payments in flight; SFTP, file upload or JDBC for batch work; a browser studio for analysts; and MCP for AI assistants. Integrate on the rails you already run, with one engine behind every door.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Do we have to remap our payment files or change our schemas?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">No. At message level, a whole pain.001 or pacs.008 goes in and comes back with only the party address blocks converted. For data at rest, send addresses singly or in batches to 10,000 per call.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      How do we prove compliance to an auditor or regulator?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">With evidence the running system produces: rule-cited reason codes, bit-identical replay, and maker-checker records on the same trail. Attestation is an artifact each sprint leaves behind.</p>
+    </div>
+  </details>
+
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Is it too late to start?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">No — but the sentence changes every month. Today, a first use case can be live in 2–4 weeks. What is no longer realistic is building in-house (18–36 months) or adapting postal tools (26–40 weeks).</p>
+    </div>
+  </details>
+
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<h2 id="book-your-readiness-assessment"><strong>Book Your Readiness Assessment</strong></h2>
+
+
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0E1935 0%, #1a2847 100%); border: 1px solid rgba(95,207,208,0.25); border-radius: 16px; padding: 32px 36px; margin: 2em 0; text-align: center;">
+  <div style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.2; background: linear-gradient(135deg, #6ED9DA, #5FCFD0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px;">
+    Start Week Zero Before 31 August
+  </div>
+  <p style="font-size: 15px; line-height: 1.65; color: rgba(226,232,244,0.72); margin: 0 auto 24px; max-width: 560px;">
+    The $5,000 STP Readiness Report is complimentary for qualifying institutions booked before 31 August — 90-minute working session, report in five working days, first sprint chosen. Prefer five minutes? Get your provisional score now.
+  </p>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+    <a href="https://ionova.ai/demo" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15px; font-weight: 600; color: #0E1935; background: linear-gradient(135deg, #5FCFD0, #43ADC1); border-radius: 8px; padding: 14px 28px; text-decoration: none; box-shadow: 0 4px 14px rgba(67,173,193,0.35);">
+      Book the Readiness Assessment →
+    </a>
+    <a href="https://newsletter.ionova.ai/iso-20022-compliance-checklist" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15px; font-weight: 600; color: rgba(226,232,244,0.9); background: transparent; border: 1px solid rgba(226,232,244,0.25); border-radius: 8px; padding: 14px 28px; text-decoration: none;">
+      Get your instant score →
+    </a>
+  </div>
+</div>
+<!--kg-card-end: html-->
+
+<!--kg-card-begin: html-->
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; margin: 3em 0;">
+<style>.cr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 900px) {.cr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {.cr-grid { grid-template-columns: 1fr; gap: 14px; }.cr-card { padding: 18px !important; }.cr-title { font-size: 14px !important; }.cr-desc { font-size: 13px !important; }
+    }.cr-card { min-width: 0; }.cr-title,.cr-desc { overflow-wrap: anywhere; }
+  </style>
+<h2 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #0E1935; margin: 0 0 24px; border: none; padding: 0;">
+    Continue Reading
+  </h2>
+<div class="cr-grid"><a class="cr-card" href="https://www.ionova.ai/blog/how-to-evaluate-iso-20022-address-solution" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+<span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Evaluation</span>
+<span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">How to Evaluate an ISO 20022 Address Solution: The 25-Criterion Framework</span>
+<span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Every vendor scores itself 5/5. Here is the open 25-criterion framework — with a 70-question evidence protocol and risk-adjustment model.</span>
+<span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+</a>
+<a class="cr-card" href="https://www.ionova.ai/blog/compliance-dividend-iso-20022-structured-addresses" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+<span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Compliance</span>
+<span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">The Compliance Dividend: How ISO 20022 Structured Addresses Transform Financial Crime Compliance</span>
+<span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Sanctions, AML, KYC, Travel Rule — how structured addresses cut false positives 25–30% and transform audit evidence across four FATF domains simultaneously.</span>
+<span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+</a>
+<a class="cr-card" href="https://www.ionova.ai/blog/november-2026-the-iso-20022-deadline" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+<span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Technology</span>
+<span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">November 2026: The ISO 20022 Deadline That Changes Everything</span>
+<span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">The SWIFT CBPR+ enforcement date, what it requires, and why institutions that treat it as a compliance project will miss the bigger opportunity.</span>
+<span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+</a>
+<a class="cr-card" href="https://www.ionova.ai/blog/what-regulators-actually-require-iso-20022-addresses" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+<span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Regulation</span>
+<span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">What Regulators Actually Require: EPC, SWIFT, and CPMI Decoded</span>
+<span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">The specific field requirements behind the mandates — and what "compliant" actually means for each standards body.</span>
+<span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+</a>
+<a class="cr-card" href="https://www.ionova.ai/blog/structured-vs-hybrid-addresses-why-its-not-either-or" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+<span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Implementation</span>
+<span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">Structured vs. Hybrid Addresses: Why It's Not Either/Or</span>
+<span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Structured is the superset. Hybrid is the subset. Here's the mathematical relationship between the two formats — and why it settles the debate.</span>
+<span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+</a>
+<a class="cr-card" href="https://www.ionova.ai/blog/iso-20022-structured-vs-hybrid-addresses" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+<span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Economics</span>
+<span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">Same Effort, Better Outcome: The Case for Structured Addresses by Default</span>
+<span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Structured and hybrid ISO 20022 addresses require identical implementation effort — but only one delivers 30–50× better outcomes.</span>
+<span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+</a>
+<a class="cr-card" href="https://www.ionova.ai/blog/the-iso-20022-paradox-why-message-migration-is-the-easy-part" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+<span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Data Quality</span>
+<span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">The ISO 20022 Paradox: Why Message Migration Is the Easy Part</span>
+<span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Format compliance without data readiness is a pattern that's repeated for 30 years — and it always ends the same way.</span>
+<span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+</a>
+
+</div>
+</div>
+<!--kg-card-end: html-->

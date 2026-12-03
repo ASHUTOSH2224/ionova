@@ -2,44 +2,34 @@
 import Layout from '@/layouts/Layout.astro';
 import { Navbar } from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer.astro';
-import { ghostAPI } from '@/lib/ghost';
+import { getAllPosts } from '@/lib/blog';
 
-export async function getStaticPaths() {
-  const ghostPosts = await ghostAPI.getPosts({ limit: 'all' });
-
-  // Fail the build if Ghost is configured but returned 0 posts — prevents silently
-  // deploying a site with no blog routes when the CMS was unreachable at build time.
-  const ghostUrl = import.meta.env.VITE_GHOST_API_URL || import.meta.env.PUBLIC_GHOST_API_URL;
-  if (ghostUrl && ghostPosts.length === 0) {
-    throw new Error(
-      '[Build] Ghost returned 0 posts. Ensure Ghost is reachable at build time, ' +
-      'or unset VITE_GHOST_API_URL / PUBLIC_GHOST_API_URL to skip blog generation.'
-    );
-  }
-
-  return ghostPosts.map(gp => ({
-    params: { slug: gp.slug },
+export function getStaticPaths() {
+  return getAllPosts().map(bp => ({
+    params: { slug: bp.slug },
     props: {
       post: {
-        title: gp.title,
-        slug: gp.slug,
-        excerpt: gp.excerpt || '',
-        html: gp.html || '',
-        author: gp.authors?.[0]?.name || 'ioNova Team',
-        date: gp.published_at
-          ? new Date(gp.published_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+        title: bp.title,
+        slug: bp.slug,
+        excerpt: bp.excerpt || '',
+        html: bp.html || '',
+        author: bp.author || 'ioNova Team',
+        // Fixed to UTC so the displayed date does not depend on the build machine's timezone
+        date: bp.publishedAt
+          ? new Date(bp.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
           : '',
-        isoDate: gp.published_at || '',
-        // Map updated_at separately for dateModified — differs from published_at on edits
-        isoDateModified: gp.updated_at || gp.published_at || '',
-        readTime: `${gp.reading_time || 5} min read`,
-        category: gp.tags?.[0]?.name || 'Insights',
+        isoDate: bp.publishedAt || '',
+        // updatedAt is kept separately for dateModified — differs from publishedAt on edits
+        isoDateModified: bp.updatedAt || bp.publishedAt || '',
+        readTime: `${bp.readingTime || 5} min read`,
+        category: bp.tags?.[0] || 'Insights',
         // All tag names joined for keywords meta
-        tags: gp.tags?.map((t: any) => t.name).join(', ') || '',
-        image: gp.feature_image || undefined,
-        codeinjection_head: gp.codeinjection_head || '',
+        tags: bp.tags?.join(', ') || '',
+        image: bp.cover?.src || undefined,
+        imageSrcset: bp.cover?.srcset || undefined,
+        ogImage: bp.cover?.og || bp.cover?.src || undefined,
+        headInjection: bp.headInjection || '',
       },
-      source: 'ghost',
     },
   }));
 }
@@ -49,12 +39,13 @@ const { post } = Astro.props;
 const isoDate = post?.isoDate || '';
 const isoDateModified = post?.isoDateModified || isoDate;
 
-// Strip JSON-LD scripts from Ghost codeinjection_head to prevent duplicate/conflicting schemas.
-// Ghost dashboard-authored BlogPosting schemas often reference stale slugs/dates; our authoritative
-// BlogPosting below is the canonical schema Google should consume.
-const safeInjection = post?.codeinjection_head
-  ? post.codeinjection_head.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '')
+// Per-post <head> extras. JSON-LD is stripped so a post can never ship a schema that
+// conflicts with the authoritative BlogPosting below.
+const safeInjection = post?.headInjection
+  ? post.headInjection.replace(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi, '')
   : '';
+// Absolute URL for structured data
+const imageURL = post?.ogImage ? new URL(post.ogImage, Astro.site).href : '';
 
 // Ensure description is 50–160 chars for Bing/Google SEO compliance
 const rawExcerpt = post?.excerpt || '';
@@ -69,7 +60,7 @@ const pageTitle = (rawTitle + suffix).length > 60
   ? rawTitle.slice(0, 60 - suffix.length - 3) + '...' + suffix
   : rawTitle + suffix;
 
-// Build per-post keywords from Ghost tags, falling back to category
+// Build per-post keywords from tags, falling back to category
 const postKeywords = post?.tags
   ? `${post.tags}, ISO 20022, payment compliance, fintech`
   : `${post?.category || 'Insights'}, ISO 20022, payment compliance, fintech`;
@@ -79,7 +70,7 @@ const postKeywords = post?.tags
   title={pageTitle}
   description={description}
   keywords={postKeywords}
-  ogImage={post?.image || '/og-image.png'}
+  ogImage={post?.ogImage || '/og-image.png'}
   ogImageAlt={post?.title || 'ioNova Blog Post'}
   ogType="article"
 >
@@ -88,7 +79,7 @@ const postKeywords = post?.tags
   {isoDateModified && <meta property="article:modified_time" content={isoDateModified} slot="head" />}
   <meta property="article:author" content={post?.author || 'ioNova Team'} slot="head" />
   <meta property="article:section" content={post?.category || 'Insights'} slot="head" />
-  <!-- Ghost Code Injection: non-schema scripts/meta from Ghost dashboard (JSON-LD stripped to prevent conflicts) -->
+  <!-- Per-post head extras (JSON-LD stripped to prevent conflicts) -->
   {safeInjection && <Fragment set:html={safeInjection} slot="head" />}
 
   <!-- BlogPosting JSON-LD — primary schema for Google Rich Results and AI/LLM crawlers -->
@@ -105,7 +96,7 @@ const postKeywords = post?.tags
       : { "@type": "Person", "name": post?.author || 'ioNova Team', "worksFor": { "@id": "https://ionova.ai/#organization" } },
     "publisher": { "@id": "https://ionova.ai/#organization" },
     "image": post?.image
-      ? { "@type": "ImageObject", "url": post.image }
+      ? { "@type": "ImageObject", "url": imageURL }
       : { "@type": "ImageObject", "url": "https://ionova.ai/og-image.png" },
     "mainEntityOfPage": { "@type": "WebPage", "@id": `https://ionova.ai/blog/${slug}` },
     "isPartOf": { "@id": "https://ionova.ai/#website" },
@@ -160,10 +151,14 @@ const postKeywords = post?.tags
             <div class="mx-auto max-w-4xl">
               <img
                 src={post.image}
+                srcset={post.imageSrcset}
+                sizes="(min-width: 960px) 896px, 100vw"
                 alt={post.title}
                 width="896"
                 height="504"
-                loading="lazy"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
                 class="w-full rounded-[6px] shadow-xl"
               />
             </div>
