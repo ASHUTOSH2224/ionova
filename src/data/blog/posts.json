@@ -1,33 +1,5 @@
 [
   {
-    "slug": "financial-crime-compliance-structured-address-not-enough",
-    "title": "Financial crime compliance: why a structured address isn’t enough",
-    "excerpt": "A structured address helps financial crime compliance only once it’s verified. Then one record serves sanctions screening, AML monitoring, KYC and FATF R.16.",
-    "author": "Parth Desai",
-    "publishedAt": "2026-12-10T09:00:00.000+00:00",
-    "updatedAt": "2026-12-10T09:00:00.000+00:00",
-    "readingTime": 14,
-    "tags": [
-      "Compliance",
-      "Sanctions Screening",
-      "AML",
-      "KYC",
-      "FATF",
-      "ISO 20022",
-      "Structured Addresses"
-    ],
-    "featured": false,
-    "cover": {
-      "src": "/assets/blog/24-00/banner-selected.webp",
-      "width": 1536,
-      "height": 864,
-      "srcset": "/assets/blog/24-00/banner-selected-w600.webp 600w, /assets/blog/24-00/banner-selected-w1000.webp 1000w, /assets/blog/24-00/banner-selected.webp 1536w",
-      "og": "/assets/blog/24-00/banner-selected-og.jpg",
-      "assetId": "24-00"
-    },
-    "headInjection": ""
-  },
-  {
     "slug": "iso-20022-structured-address-deadline",
     "title": "ISO 20022 structured addresses: postponed, not paused",
     "excerpt": "Swift moved the date and, at Sibos, told banks not to wait. The time it bought is the chance to do it right, do it once and do it fully — and compliance gains most.",
