@@ -1,0 +1,254 @@
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: linear-gradient(135deg, rgba(95,207,208,0.12), rgba(67,173,193,0.06), rgba(60,117,181,0.03)); border: 1px solid #D0DAEB; border-left: 4px solid #43ADC1; border-radius: 12px; padding: 28px 32px; margin: 2em 0;">
+  <h3 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 18px; font-weight: 700; color: #0E1935; margin: 0 0 14px 0; display: flex; align-items: center; gap: 8px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#43ADC1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+    TL;DR
+  </h3>
+  <p style="font-size: 15px; line-height: 1.7; color: #0E1935; margin: 0 0 18px 0;">
+    Structured addresses put street, town, postcode and country in separate ISO 20022 fields. Once those fields are verified against each other and against reference data, one record serves four financial crime controls. A tag nobody has checked can make a control less safe, not more.
+  </p>
+  <div style="display: flex; flex-direction: column; gap: 10px;">
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>Four controls, one record.</strong> Sanctions screening, AML monitoring, KYC and FATF R.16 each read the address for a different reason — verification is what lets them share the same truth.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>Structure ≠ correct.</strong> A schema check confirms shape, not truth. Wrong-field places, disagreeing facts, and hybrid free-text lines still let controls down.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>Town and country first.</strong> The smallest unit of compliance value in a cross-border payment — correct, not merely populated.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 22px; position: relative;">
+      <span style="position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: #43ADC1; display: block; flex-shrink: 0;"></span>
+      <strong>Measure before you quote.</strong> Count what’s correct on your own book. Run verified addresses in shadow mode before anyone quotes a percentage.
+    </div>
+  </div>
+</div>
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: linear-gradient(135deg, rgba(95,207,208,0.10), rgba(67,173,193,0.05)); border: 1px solid #D0DAEB; border-left: 4px solid #43ADC1; border-radius: 12px; padding: 24px 28px; margin: 2em 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+  <div style="flex: 1 1 280px; min-width: 0;">
+    <div style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 17px; font-weight: 700; color: #0E1935; margin-bottom: 6px;">
+      Address Baseline
+    </div>
+    <p style="font-size: 14px; line-height: 1.6; color: #466587; margin: 0;">
+      Measure how many of your town and country fields are correct — by debtor and creditor, inbound and outbound. Free for the first twelve institutions.
+    </p>
+  </div>
+  <a href="https://ionova.ai/readiness-assessment" style="flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 600; color: #0E1935; background: linear-gradient(135deg, #5FCFD0, #43ADC1); border-radius: 8px; padding: 12px 22px; text-decoration: none; white-space: nowrap;">
+    Request the baseline →
+  </a>
+</div>
+<p>One address record runs through sanctions screening, AML monitoring, KYC and FATF R.16. A tag in a payment message is a claim. Verified, it becomes evidence for all four.</p>
+<p>Take one address: 169 Cuba Street, Wellington, New Zealand. It’s on a shopping street in New Zealand’s capital.</p>
+<p>Four financial crime controls look at that address, and each sees something different. Sanctions screening sees the word “Cuba” and raises an alert. Transaction monitoring needs a country to score, and has to work one out from a line of text. KYC holds the address as someone typed it at onboarding. And FATF Recommendation 16 asks for the town and country to travel with the payment, all the way along the chain.</p>
+<p>One address, four controls, four versions of the truth.</p>
+<p>The usual answer is to structure the address. Ask Google’s AI how structured addresses help financial crime compliance, and it says the switch to structured data transforms how banks detect risk. Some of our own writing said much the same. I now think that overstates what a tag can do, and understates what a verified field can.</p>
+<p>My position is this: a structured address helps financial crime compliance only once it’s verified. Then the same record helps all four controls at once.</p>
+<div style="font-family:'Figtree', 'Segoe UI', sans-serif;background:rgba(95,207,208,0.06);border:1px solid rgba(95,207,208,0.20);border-left:4px solid #43ADC1;border-radius:12px;padding:24px 28px;margin:2em 0;">
+  <div style="font-family:'Outfit', 'Segoe UI', sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#43ADC1;margin-bottom:10px;">Resolved!</div>
+  <p style="font-size:15px;line-height:1.7;color:#0E1935;margin:0;">I track what FATF, Swift and the schemes publish in Resolved!, with every position sourced and dated. <a href="https://newsletter.ionova.ai/">Subscribe →</a></p>
+</div>
+<h2 id="four-controls-read-the-same-address">Four controls read the same address</h2>
+<p>Names get matched and accounts get checked. The address is the one attribute that four financial crime controls all rely on, each for its own reason.</p>
+<p>Sanctions screening asks whether this party, or this place, is sanctioned.</p>
+<p>AML transaction monitoring asks whether the activity fits the customer, and where the risk is.</p>
+<p>KYC and customer due diligence ask who the customer is, and whether the record is still current.</p>
+<p>FATF Recommendation 16 (R.16), the global standard for payment transparency, asks whether the right party data travelled with the payment.</p>
+<figure class="kg-card kg-image-card kg-card-hascaption"><img src="/assets/blog/24-01/fig-four-controls.webp" class="kg-image" alt="One verified address record read by four controls: sanctions screening, AML monitoring, KYC and FATF R.16, each asking a different question" loading="lazy" width="960" height="540" srcset="/assets/blog/24-01/fig-four-controls-w600.webp 600w, /assets/blog/24-01/fig-four-controls-w1000.webp 1000w, /assets/blog/24-01/fig-four-controls-w1600.webp 1600w, /assets/blog/24-01/fig-four-controls.webp 1920w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Figure 1 · One verified address, four controls, four questions.</span></figcaption></figure>
+<p>In September, 51% of debtor addresses and 53% of creditor addresses on the Swift network were not properly structured, according to Swift data cited at Sibos 2026. Every one of them can reach all four controls.</p>
+<p>So can every fix. That’s why I treat the address as a compliance control in its own right, not a field on a form. Fix it once, and four controls start from the same record.</p>
+<h2 id="structured-is-not-the-same-as-correct">Structured is not the same as correct</h2>
+<p>In 30 years of payments technology, I’ve seen the data side ignored every time the format changed. Whatever sat in the old field gets poured into the new one, and the new format takes the credit.</p>
+<p>A schema check confirms the shape of an address. It can’t tell you whether the content is true. Here are three ways a structured address passes every format check and still lets a control down.</p>
+<figure class="kg-card kg-image-card kg-card-hascaption"><img src="/assets/blog/24-02/fig-three-failures.webp" class="kg-image" alt="Three ways a structured address still fails, and which of sanctions screening, AML monitoring, KYC and FATF R.16 each one lets down" loading="lazy" width="960" height="540" srcset="/assets/blog/24-02/fig-three-failures-w600.webp 600w, /assets/blog/24-02/fig-three-failures-w1000.webp 1000w, /assets/blog/24-02/fig-three-failures-w1600.webp 1600w, /assets/blog/24-02/fig-three-failures.webp 1920w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Figure 2 · Three ways a structured address still fails.</span></figcaption></figure>
+<p><strong>A place in the wrong field.</strong> Put Sevastopol, a sanctioned place, in the street field, beside Wellington and New Zealand. Swift’s screening principles match town, district, subdivision and country against embargo data, and leave the street name out. That’s what ends the Cuba Street alert. It also means the tag decides what gets screened. Swift itself calls the principles a “target state” that rests on stable data quality.</p>
+<p><strong>Facts that don’t agree.</strong> A UK country code with a four-digit postcode. A town in one country, with another country’s code beside it. GeoNames lists 28 places called Paris, so a town without the right country means very little. This is the failure that reaches all four controls. Screening checks the wrong country, monitoring scores the wrong risk, KYC records stop matching, and the originator data R.16 asks for isn’t accurate.</p>
+<p>A tag is a claim. A verified field is evidence.</p>
+<h3 id="why-i-wouldn-t-settle-for-hybrid">Why I wouldn’t settle for hybrid</h3>
+<p>The third failure is a choice. The industry is focusing on hybrid addresses as a compromise: town and country in their own fields, and the rest in address lines. Hybrid is allowed, and it beats free text. It’s still not the right thing to do.</p>
+<p>Look at where Cuba Street ends up. It’s back in an address line, and Swift’s principles screen the whole of an address line against embargo data. They were written before hybrid reached cross-border payments, but the logic carries over: “Cuba” can raise the alert again. The street and building also stay as text, which is harder for monitoring to group and for KYC to compare.</p>
+<p>Hybrid passes the check. Evidence passes the exam.</p>
+<figure class="kg-card kg-image-card kg-card-hascaption"><a href="https://www.youtube.com/watch?v=7hk-irQqIFE"><img src="/assets/blog/24-03/nl-video-card.webp" class="kg-image" alt="Watch: hybrid or structured, 13 minutes" loading="lazy" width="960" height="540" srcset="/assets/blog/24-03/nl-video-card-w600.webp 600w, /assets/blog/24-03/nl-video-card-w1000.webp 1000w, /assets/blog/24-03/nl-video-card-w1600.webp 1600w, /assets/blog/24-03/nl-video-card.webp 1920w" sizes="(min-width: 720px) 720px"></a><figcaption><span style="white-space: pre-wrap;">Watch · Hybrid or structured — 13 minutes on why the compromise still leaves street lines as searchable text.</span></figcaption></figure>
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: linear-gradient(135deg, rgba(95,207,208,0.10), rgba(67,173,193,0.05)); border: 1px solid #D0DAEB; border-left: 4px solid #43ADC1; border-radius: 12px; padding: 24px 28px; margin: 2em 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+  <div style="flex: 1 1 280px; min-width: 0;">
+    <div style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 17px; font-weight: 700; color: #0E1935; margin-bottom: 6px;">
+      Address Baseline
+    </div>
+    <p style="font-size: 14px; line-height: 1.6; color: #466587; margin: 0;">
+      Measure how many of your town and country fields are correct — by debtor and creditor, inbound and outbound. Free for the first twelve institutions.
+    </p>
+  </div>
+  <a href="https://ionova.ai/readiness-assessment" style="flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 14px; font-weight: 600; color: #0E1935; background: linear-gradient(135deg, #5FCFD0, #43ADC1); border-radius: 8px; padding: 12px 22px; text-decoration: none; white-space: nowrap;">
+    Request the baseline →
+  </a>
+</div>
+<h2 id="what-a-verified-record-changes-in-each-control">What a verified record changes in each control</h2>
+<h3 id="sanctions-screening">Sanctions screening</h3>
+<p>Between 95% and 99% of sanctions alerts are false positives, and names cause most of them. Address data is one driver, and it gets the least attention.</p>
+<p>Verification is what makes targeted screening safe. Screen the town, subdivision and country once they’re shown to agree, and keep a low-weight scan of the street field for places in the wrong one. “Cuba” followed by “Street”, in an address that holds together, should score low. A bare “Sevastopol” where a street should be shouldn’t.</p>
+<p>The address then corroborates a name match. It doesn’t clear one. Take a payment from Ahmed Hassan Mohammed, a common name, with a verified London address. It weakens a match against a listed man in Damascus, but people move. OFAC tells screeners to compare the full list entry, and an analyst decides.</p>
+<figure class="kg-card kg-image-card kg-card-hascaption"><img src="/assets/blog/24-04/fig-corroboration.webp" class="kg-image" alt="A verified address corroborates a name match in sanctions screening without clearing the alert — the analyst still decides" loading="lazy" width="960" height="540" srcset="/assets/blog/24-04/fig-corroboration-w600.webp 600w, /assets/blog/24-04/fig-corroboration-w1000.webp 1000w, /assets/blog/24-04/fig-corroboration-w1600.webp 1600w, /assets/blog/24-04/fig-corroboration.webp 1920w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Figure 3 · Corroboration, not clearance. The address supports the decision; it doesn’t make it.</span></figcaption></figure>
+<p>Studies cited at Sibos 2026 expect 25–30% fewer false positives from address fields alone. Our ladder adds 40–60% with structured party data screened alongside, and up to 70% at best. Those are expectations, not measurements. At one mid-tier European bank, sanctions false positives fell 31% over a 14-week rollout.</p>
+<h3 id="aml-transaction-monitoring">AML transaction monitoring</h3>
+<p>Geography sits in nearly every AML risk model. When a party’s country is missing, monitoring often falls back on the country of its bank. That tells you where the bank is, not where the party is.</p>
+<p>A verified address gives the model a resolved town and country, so a payment to Paris, Texas isn’t scored as France. It also lets variants of one address be grouped, and patterns appear: one account paid from five countries in a month, or dozens of companies sharing one office. A location is an input to a typology, never the typology itself. Monitoring can’t be more precise about geography than the address it’s given.</p>
+<h3 id="kyc-and-customer-due-diligence">KYC and customer due diligence</h3>
+<p>Verified means coherent, not proven. Address verification tells you the town, postcode and country belong together. It doesn’t tell you the customer lives there. That’s still KYC’s job, using reliable, independent sources.</p>
+<p>What changes is everything after onboarding. The address KYC holds is carried into every payment unchanged, not re-keyed. Every address a customer has is kept, so a company registered in Dublin and trading in London matches either one. And when incoming payments keep showing a different town, that’s a reason to refresh the record.</p>
+<figure class="kg-card kg-image-card kg-card-hascaption"><img src="/assets/blog/24-05/fig-onboarding-to-payment.webp" class="kg-image" alt="One address record captured at onboarding, verified, carried unchanged into every payment, read by screening and monitoring, and refreshed when incoming payments disagree" loading="lazy" width="960" height="540" srcset="/assets/blog/24-05/fig-onboarding-to-payment-w600.webp 600w, /assets/blog/24-05/fig-onboarding-to-payment-w1000.webp 1000w, /assets/blog/24-05/fig-onboarding-to-payment-w1600.webp 1600w, /assets/blog/24-05/fig-onboarding-to-payment.webp 1920w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Figure 4 · Capture once at onboarding, verify, carry into every payment, refresh when payments disagree.</span></figcaption></figure>
+<h3 id="fatf-recommendation-16">FATF Recommendation 16</h3>
+<p>For cross-border payments above the threshold, R.16 asks for the originator’s address and the beneficiary’s town and country, “structured to the extent possible”. Only the originator’s information must be accurate, and that accuracy comes from KYC.</p>
+<p>R.16 doesn’t tell you to screen payments. Footnote 51 of its interpretive note says so, and the duty to screen comes from sanctions law. What R.16 does is make each bank in the chain answer for the party data it sends, passes on and receives. It turns party data from a screening input into an accountability record.</p>
+<h2 id="town-and-country-carry-the-most-weight">Town and country carry the most weight</h2>
+<p>Put the four controls side by side and two fields keep coming up. Town name and country are the minimum for a hybrid address. They’re what R.16 asks for on the beneficiary side, and its fallback for the originator. They’re what Swift’s principles match against embargo data, and the basis of geographic risk in AML models.</p>
+<figure class="kg-card kg-image-card kg-card-hascaption"><img src="/assets/blog/24-06/fig-town-and-country.webp" class="kg-image" alt="Town name and country as the smallest unit of compliance value across sanctions screening, AML monitoring, KYC and FATF Recommendation 16" loading="lazy" width="960" height="540" srcset="/assets/blog/24-06/fig-town-and-country-w600.webp 600w, /assets/blog/24-06/fig-town-and-country-w1000.webp 1000w, /assets/blog/24-06/fig-town-and-country-w1600.webp 1600w, /assets/blog/24-06/fig-town-and-country.webp 1920w" sizes="(min-width: 720px) 720px"><figcaption><span style="white-space: pre-wrap;">Figure 5 · Town and country — the smallest unit of compliance value in a cross-border payment.</span></figcaption></figure>
+<p>I believe a correct town and country is the smallest unit of compliance value in a cross-border payment. Correct, not merely populated.</p>
+<h2 id="what-i-d-do-first">What I’d do first</h2>
+<ul><li>Count what’s correct, not what’s populated. Measure town and country for debtor and creditor, inbound and outbound.</li><li>Map each control to its fields and their owners. Name the fields screening, monitoring, KYC and payments rely on, where each is born, and who fixes it.</li><li>Write two policies before you change a rule. One sets which address fields are screened and how street lines are weighted. The other sets how an address corroborates a match, without clearing it.</li><li>Fix KYC records at rest once, and payments in flight now. The first makes the second smaller every month.</li><li>Measure on your own data. Run verified addresses in shadow mode beside screening and monitoring before anyone quotes a percentage, including mine.</li></ul>
+<p>Few banks have measured how many alerts, and how many monitoring misses, their address data causes. Start there.</p>
+<h2 id="where-the-address-stops">Where the address stops</h2>
+<p>A verified address won’t fix a match that rests on the name alone. It won’t reveal who owns a company, so it can’t help with OFAC’s 50 percent rule. It won’t catch a fake identity using a real address, and it can’t prove that a bank has a real presence where it’s licensed.</p>
+<p>Two things are also still open as I write in December 2026: FATF’s final guidance on R.16, and Swift’s new timetable for structured addresses.</p>
+<p>You should know that ioNova builds address resolution software, called ARS. Judge it, and any alternative, against the Payments Market Practice Group’s repair principles and our published <a href="https://www.ionova.ai/blog/how-to-evaluate-iso-20022-address-solution">25 criteria</a>, not my word. ARS doesn’t make the compliance decision. It makes the decision defensible.</p>
+<h2 id="back-to-cuba-street">Back to Cuba Street</h2>
+<p>Four controls looked at 169 Cuba Street and saw four different things. With one verified record, they see the same address, and each can show why it decided what it did. Structure gets you the first part. Only verification gets you the second.</p>
+<p>I don’t know when your jurisdiction will move, and I won’t guess. The records you’ll need are the same either way.</p>
+<p>Find out how many of your town and country fields are correct, not just populated. Our address baseline measures them by debtor and creditor, inbound and outbound. It’s free for the first twelve institutions that ask. Request it through <a href="https://ionova.ai/">ionova.ai</a>, or reply to any issue of <a href="https://newsletter.ionova.ai/">Resolved!</a></p>
+<p>Parth Desai is Founder and Chairman of ioNova AI, with 30+ years of enterprise AI in payments and financial services. He writes Resolved! — Address Intelligence Insights.</p>
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: #F8FAFB; border: 1px solid #D0DAEB; border-radius: 12px; padding: 28px 32px; margin: 2em 0;">
+  <h3 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 18px; font-weight: 700; color: #0E1935; margin: 0 0 20px 0; display: flex; align-items: center; gap: 8px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#43ADC1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    Key Takeaways
+  </h3>
+  <div style="display: flex; flex-direction: column; gap: 14px;">
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">01</span>
+      A structured address helps financial crime compliance only once it’s verified — then the same record helps sanctions screening, AML monitoring, KYC and FATF R.16 at once.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">02</span>
+      A schema check confirms the shape of an address. It can’t tell you whether the content is true. A tag is a claim; a verified field is evidence.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">03</span>
+      Hybrid beats free text, but street lines stay searchable text — “Cuba” can raise the alert again. Hybrid passes the check; evidence passes the exam.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">04</span>
+      Town name and country are the smallest unit of compliance value in a cross-border payment — correct, not merely populated.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">05</span>
+      Verification corroborates a name match; it doesn’t clear one. OFAC still expects the full list entry, and an analyst decides.
+    </div>
+    <div style="font-size: 15px; line-height: 1.65; color: #0E1935; padding-left: 40px; position: relative;">
+      <span style="position: absolute; left: 0; top: 1px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 13px; color: #43ADC1; width: 26px; height: 26px; border-radius: 50%; background: rgba(67,173,193,0.1); display: flex; align-items: center; justify-content: center;">06</span>
+      Fix KYC records at rest once, and payments in flight now. Measure town and country correctness on your own data before quoting percentages.
+    </div>
+  </div>
+</div>
+<h2 id="frequently-asked-questions"><strong>Frequently Asked Questions</strong></h2>
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; margin: 2em 0; display: flex; flex-direction: column; gap: 10px;">
+  <details open style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      How do structured addresses help financial crime compliance?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">They put each part of an address in its own ISO 20022 field. Once those fields are verified, sanctions screening can target the geographic fields, AML monitoring gets reliable geography, KYC keeps one coherent record per customer, and R.16 gets the party data it asks for. The address supports each control’s decision. It doesn’t make it.</p>
+    </div>
+  </details>
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      How does address data affect AML compliance?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">Geography drives much of AML risk scoring and monitoring. If a party’s country is missing or wrong, the model scores the wrong risk, or falls back on the country of the party’s bank. Verified, consistent addresses also let monitoring group variants of the same address, so shared-address and mule-account patterns show up.</p>
+    </div>
+  </details>
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Does address verification prove where a customer lives?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">No. Address verification confirms that the town, postcode and country belong together and match reference data. Where a customer lives is established through KYC, using reliable, independent sources. A verified address is a coherent one, not proof of residence.</p>
+    </div>
+  </details>
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Can an address mismatch clear a sanctions alert?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">Not on its own. A verified address that conflicts with every address on the list entry weakens a name match. OFAC tells screeners to compare the full entry with everything they know about the party. Whether that’s enough to close the alert is the bank’s policy and the analyst’s decision.</p>
+    </div>
+  </details>
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      What address data does FATF Recommendation 16 require?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">For cross-border payments above the threshold: the originator’s full address, or town and country where no standard postal address exists, and the beneficiary’s town and country. Only the originator’s information must be verified for accuracy. R.16 asks for it structured to the extent possible.</p>
+    </div>
+  </details>
+  <details style="border: 1px solid #D0DAEB; border-radius: 12px; overflow: hidden;">
+    <summary style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15.5px; font-weight: 600; color: #0E1935; padding: 16px 24px; cursor: pointer; background: #FFFFFF; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+      Is FATF Recommendation 16 the travel rule?
+      <span style="font-size: 18px; color: #8796A7;">▾</span>
+    </summary>
+    <div style="padding: 0 24px 20px; font-size: 15px; line-height: 1.7; color: #466587;">
+      <p style="margin:0 0 12px;">Broadly, yes. “Travel rule” describes the requirement that originator and beneficiary information travel with a transfer. FATF’s standard for payments is Recommendation 16, now titled payment transparency. FATF applies the same requirements to virtual-asset transfers through Recommendation 15, which is why the term is now linked mostly with crypto.</p>
+    </div>
+  </details>
+</div>
+<h2 id="book-your-readiness-assessment"><strong>Request Your Address Baseline</strong></h2>
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0E1935 0%, #1a2847 100%); border: 1px solid rgba(95,207,208,0.25); border-radius: 16px; padding: 32px 36px; margin: 2em 0; text-align: center;">
+  <div style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.2; background: linear-gradient(135deg, #6ED9DA, #5FCFD0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px;">
+    Count What’s Correct, Not What’s Populated
+  </div>
+  <p style="font-size: 15px; line-height: 1.65; color: rgba(226,232,244,0.72); margin: 0 auto 24px; max-width: 560px;">
+    Our address baseline measures town and country by debtor and creditor, inbound and outbound. Free for the first twelve institutions that ask.
+  </p>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+    <a href="https://ionova.ai/readiness-assessment" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 15px; font-weight: 600; color: #0E1935; background: linear-gradient(135deg, #5FCFD0, #43ADC1); border-radius: 8px; padding: 14px 28px; text-decoration: none; box-shadow: 0 4px 14px rgba(67,173,193,0.35);">
+      Request the baseline →
+    </a>
+  </div>
+</div>
+<div style="font-family: 'Figtree', 'Segoe UI', sans-serif; margin: 3em 0;">
+<style>.cr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 900px) {.cr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {.cr-grid { grid-template-columns: 1fr; gap: 14px; }.cr-card { padding: 18px !important; }.cr-title { font-size: 14px !important; }.cr-desc { font-size: 13px !important; }
+    }.cr-card { min-width: 0; }.cr-title,.cr-desc { overflow-wrap: anywhere; }
+  </style>
+<h2 style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #0E1935; margin: 0 0 24px; border: none; padding: 0;">
+    Continue Reading
+  </h2>
+<div class="cr-grid"><a class="cr-card" href="https://www.ionova.ai/blog/compliance-dividend-iso-20022-structured-addresses" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+<span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Compliance</span>
+<span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">The Compliance Dividend of ISO 20022 Structured Addresses</span>
+<span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Why structured addresses cut false positives — the published ladder from 25–30% to 70%, and why compliance sees the return first.</span>
+<span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+</a>
+<a class="cr-card" href="https://www.ionova.ai/blog/iso-20022-structured-address-deadline" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+<span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">ISO 20022</span>
+<span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">ISO 20022 structured addresses: postponed, not paused</span>
+<span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">Swift moved the date and told banks not to wait. Use the time to do it right, once and fully — compliance gains most.</span>
+<span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+</a>
+<a class="cr-card" href="https://www.ionova.ai/blog/how-to-evaluate-iso-20022-address-solution" style="background: #FFFFFF; border: 1px solid #DFE8F2; border-radius: 14px; padding: 24px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; color: inherit;">
+<span style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #43ADC1;">Evaluation</span>
+<span class="cr-title" style="font-family: 'Outfit', 'Segoe UI', sans-serif; font-weight: 700; font-size: 15px; color: #0E1935; line-height: 1.35;">How to Evaluate an ISO 20022 Address Solution: The 25-Criterion Framework</span>
+<span class="cr-desc" style="font-size: 13px; color: #8796A7; line-height: 1.6;">The open 25-criterion framework — with a 70-question evidence protocol — to evaluate any address solution.</span>
+<span style="margin-top: auto; display: flex; align-items: center; gap: 5px; font-family: 'Outfit', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 600; color: #3C75B5;">Read article →</span>
+</a>
+</div>
+</div>
